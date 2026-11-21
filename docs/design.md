@@ -116,9 +116,207 @@ Recipes keep commands and queries apart. `RecipeCommandService` changes recipes 
 
 ### Folder structure
 
+The five layers are the top-level folders, and each layer is split into feature subfolders.
+
+```
+src/
+├── api/                               API / Controller layer
+│   ├── recipes/                       RecipeController, recipeRoutes, recipeSchemas (Joi)
+│   ├── ratings/                       RatingController, ratingSchemas
+│   ├── ingredients/                   IngredientController, ingredientSchemas
+│   ├── auth/                          AuthController, authSchemas
+│   ├── middleware/                    requestLogger, authMiddleware, requireAdmin, validate, errorHandler
+│   └── app.ts                         builds the Express app and mounts the routes
+├── application/                       Application layer
+│   ├── recipes/                       RecipeCommandService, RecipeQueryService, RecipeMapper,
+│   │                                  RecipeReadRepository + RecipeCache (interfaces), read models, DTOs
+│   ├── ratings/                       RatingService, RatingMapper, DTOs
+│   ├── ingredients/                   IngredientService, IngredientMapper, DTOs
+│   ├── auth/                          AuthService, UserMapper, PasswordHasher + TokenService (interfaces), DTOs
+│   └── shared/                        EmailSender + RecipeImportSource (interfaces), ErrorDto
+├── domain/                            Domain layer (no Express, no TypeORM)
+│   ├── recipes/                       Recipe, RecipeIngredient, Unit, Difficulty, RecipeRepository (interface)
+│   ├── ingredients/                   Ingredient, IngredientCategory, IngredientRepository (interface)
+│   ├── ratings/                       Rating, RatingRepository (interface)
+│   ├── users/                         User, Role, UserRepository (interface)
+│   └── errors/                        DomainError
+├── communication/                     Communication layer
+│   ├── email/                         NodemailerEmailSender, templates/welcome.hbs
+│   └── mealdb/                        MealDbClient
+├── infrastructure/                    Infrastructure layer
+│   ├── persistence/
+│   │   ├── recipes/                   RecipeEntity, RecipeIngredientEntity, RecipePersistenceMapper,
+│   │   │                              TypeOrmRecipeRepository, TypeOrmRecipeReadRepository
+│   │   ├── ingredients/               IngredientEntity, IngredientPersistenceMapper, TypeOrmIngredientRepository
+│   │   ├── ratings/                   RatingEntity, RatingPersistenceMapper, TypeOrmRatingRepository
+│   │   ├── users/                     UserEntity, UserPersistenceMapper, TypeOrmUserRepository
+│   │   └── dataSource.ts              the TypeORM connection
+│   ├── cache/                         RedisCache
+│   ├── security/                      BcryptPasswordHasher, JwtTokenService
+│   ├── config/                        env (reads and checks the environment variables)
+│   └── logging/                       logger
+├── container.ts                       creates the implementations and wires them into the services
+└── server.ts                          starts the HTTP server
+```
+
 ### Creating a resource (sequence)
 
+Creating a recipe: `POST /api/v1/recipes`.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client (Cookta app)
+    participant AM as authMiddleware
+    participant VM as validate(createRecipeSchema)
+    participant RC as RecipeController
+    participant CS as RecipeCommandService
+    participant IR as IngredientRepository
+    participant R as Recipe (domain)
+    participant RR as RecipeRepository
+    participant DB as Database
+    participant RRR as RecipeReadRepository
+    participant RCa as RecipeCache (Redis)
+
+    C->>AM: POST /api/v1/recipes (JSON body, Bearer token)
+    Note over AM: 401 if the token is missing or invalid
+    AM->>VM: next(), with req.user
+    Note over VM: Joi checks the body, 400 if it's invalid
+    VM->>RC: next()
+    RC->>CS: create(CreateRecipeRequest, user)
+    CS->>IR: findByIds(ingredient IDs)
+    IR-->>CS: ingredients (400 if one is unknown)
+    CS->>R: Recipe.create(…)
+    Note over R: checks its rules: at least one line,<br/>an ingredient once per group, amounts with units
+    R-->>CS: recipe
+    CS->>RR: save(recipe)
+    RR->>DB: INSERT recipe + recipe_ingredient (one transaction)
+    DB-->>RR: ok
+    CS->>RCa: invalidate the cached recipe lists
+    CS->>RRR: findDetails(id)
+    RRR->>DB: SELECT recipe, lines, ingredient names, author
+    RRR-->>CS: RecipeDetails
+    Note over CS: RecipeMapper.toDto(details)
+    CS-->>RC: RecipeDto
+    RC-->>C: 201 Created, RecipeDto as JSON
+```
+
+Errors thrown at any step reach the central `errorHandler`, which answers with `{ "error": { "code", "message" } }` and the matching status code.
+
 ### DTOs and mappers
+
+**Request DTOs** (checked by the Joi schemas):
+
+| DTO | Fields |
+|---|---|
+| `RegisterRequest` | email, displayName, password |
+| `LoginRequest` | email, password |
+| `CreateRecipeRequest` | title, description, instructions, servings, totalTimeMinutes, difficulty, imageUrl?, ingredients (`RecipeIngredientInput[]`) |
+| `RecipeIngredientInput` | ingredientId, amount?, unit?, note?, isOptional, group? (the order in the array is the lines' position) |
+| `UpdateRecipeRequest` | the same fields as `CreateRecipeRequest`; the whole recipe is replaced |
+| `RecipeSearchQuery` | search? (matches the title or an ingredient name) |
+| `CreateIngredientRequest` | name, category |
+| `UpdateIngredientRequest` | name, category |
+| `RateRecipeRequest` | stars, comment? |
+
+**Response DTOs:**
+
+| DTO | Fields |
+|---|---|
+| `UserDto` | id, email, displayName, role (never the password hash) |
+| `AuthResponse` | token, user (`UserDto`) |
+| `AuthorDto` | id, displayName |
+| `RecipeSummaryDto` | id, title, description, servings, totalTimeMinutes, difficulty, imageUrl, author (`AuthorDto`), averageRating, ratingCount |
+| `RecipeDto` | the `RecipeSummaryDto` fields, plus instructions, ingredients (`RecipeIngredientDto[]`), createdAt, updatedAt |
+| `RecipeIngredientDto` | ingredient (`IngredientDto`), amount, unit, note, isOptional, group |
+| `IngredientDto` | id, name, category |
+| `RatingDto` | id, recipeId, author (`AuthorDto`), stars, comment, createdAt, updatedAt |
+| `ErrorDto` | error: { code, message } |
+
+The import request and response follow with the endpoint in section 5.
+
+**Mappers:**
+- **Application layer, between domain or read models and DTOs:**
+  - `UserMapper`: `User` → `UserDto`.
+  - `RecipeMapper`: `RecipeSummary` → `RecipeSummaryDto`, `RecipeDetails` → `RecipeDto`, and `CreateRecipeRequest` → input for `Recipe.create`.
+  - `IngredientMapper` and `RatingMapper`.
+- **Infrastructure, between domain objects and TypeORM entities:**
+  - `RecipePersistenceMapper`: `Recipe` ↔ `RecipeEntity` + `RecipeIngredientEntity`.
+  - `IngredientPersistenceMapper`, `RatingPersistenceMapper` and `UserPersistenceMapper`.
+
+`RecipeSummary` and `RecipeDetails` are **read models**: plain objects in the shape `RecipeReadRepository` returns, already containing names and average ratings.
+
+### Class diagram (recipes)
+
+The recipe feature. The other features follow the same pattern, with one service each.
+
+```mermaid
+classDiagram
+    class RecipeController {
+        +list(req, res)
+        +get(req, res)
+        +create(req, res)
+        +update(req, res)
+        +delete(req, res)
+    }
+    class RecipeCommandService {
+        +create(request, user) RecipeDto
+        +update(id, request, user) RecipeDto
+        +delete(id, user) void
+    }
+    class RecipeQueryService {
+        +list(query) List~RecipeSummaryDto~
+        +get(id) RecipeDto
+    }
+    class Recipe {
+        -lines: List~RecipeIngredient~
+        +create(…)$ Recipe
+        +replaceContent(…) void
+        +canBeChangedBy(user) boolean
+    }
+    class RecipeIngredient
+    class RecipeRepository {
+        <<interface>>
+        +findById(id) Recipe
+        +save(recipe) void
+        +delete(id) void
+    }
+    class IngredientRepository {
+        <<interface>>
+        +findByIds(ids) List~Ingredient~
+    }
+    class RecipeReadRepository {
+        <<interface>>
+        +search(query) List~RecipeSummary~
+        +findDetails(id) RecipeDetails
+    }
+    class RecipeCache {
+        <<interface>>
+        +get(key)
+        +set(key, value, ttlSeconds)
+        +invalidateLists()
+    }
+    class RecipeMapper
+    class TypeOrmRecipeRepository
+    class TypeOrmRecipeReadRepository
+    class RedisCache
+
+    RecipeController --> RecipeCommandService
+    RecipeController --> RecipeQueryService
+    RecipeCommandService --> RecipeRepository
+    RecipeCommandService --> IngredientRepository
+    RecipeCommandService --> RecipeReadRepository
+    RecipeCommandService --> RecipeCache
+    RecipeQueryService --> RecipeReadRepository
+    RecipeQueryService --> RecipeCache
+    RecipeCommandService ..> Recipe
+    RecipeCommandService ..> RecipeMapper
+    RecipeQueryService ..> RecipeMapper
+    Recipe "1" *-- "1..*" RecipeIngredient
+    TypeOrmRecipeRepository ..|> RecipeRepository
+    TypeOrmRecipeReadRepository ..|> RecipeReadRepository
+    RedisCache ..|> RecipeCache
+```
 
 ## 4. System design and database
 
