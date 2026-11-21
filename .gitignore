@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+
+# Secrets stay in the environment; .env.example is committed instead.
+.env
+
+# The course's task description, not a deliverable.
+/Feleves_beadando_levelezo.pdf
+
+.DS_Store
