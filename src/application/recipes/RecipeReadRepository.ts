@@ -47,4 +47,6 @@ export interface Page<T> {
 export interface RecipeReadRepository {
   search(query: { search: string | null; page: number; pageSize: number }): Promise<Page<RecipeSummary>>;
   findDetails(id: string): Promise<RecipeDetails | null>;
+  /** Every recipe in full, for the app's catalog. */
+  findAllDetails(): Promise<RecipeDetails[]>;
 }

@@ -6,6 +6,7 @@ import type { AuthController } from "./auth/AuthController";
 import { authRoutes } from "./auth/authRoutes";
 import type { IngredientController } from "./ingredients/IngredientController";
 import { ingredientRoutes } from "./ingredients/ingredientRoutes";
+import { catalogRoutes } from "./catalog/catalogRoutes";
 import { authMiddleware } from "./middleware/authMiddleware";
 import { errorHandler, notFound } from "./middleware/errorHandler";
 import { requestLogger } from "./middleware/requestLogger";
@@ -39,6 +40,7 @@ export function createApp({ logger, corsOrigin, tokens, controllers }: AppDepend
   app.use("/api/v1/recipes", recipeRoutes(controllers.recipes, controllers.ratings, auth));
   app.use("/api/v1/ratings", ratingRoutes(controllers.ratings, auth));
   app.use("/api/v1/ingredients", ingredientRoutes(controllers.ingredients, auth));
+  app.use("/api/v1/catalog", catalogRoutes(controllers.recipes));
 
   app.use(notFound);
   app.use(errorHandler(logger));

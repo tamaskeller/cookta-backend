@@ -47,6 +47,16 @@ describe("RecipeQueryService (cache-aside)", () => {
     assert.equal(reads.searches, 3);
   });
 
+  it("returns the whole catalog in full, without caching it", async () => {
+    const commands = new RecipeCommandService(recipes, new FakeIngredients(onion), reads, cache, new FakeImportSource(null));
+    await commands.create(soup, author);
+    await commands.create({ ...soup, title: "Second soup", steps: [{ description: "Simmer.", waitingSeconds: 600 }] }, author);
+    const catalog = await queries.catalog();
+    assert.deepEqual(catalog.map((recipe) => recipe.title).sort(), ["Onion soup", "Second soup"]);
+    assert.equal(catalog.find((recipe) => recipe.title === "Second soup")?.steps[0].waitingSeconds, 600);
+    assert.equal(cache.values.size, 0);
+  });
+
   it("answers NotFound for an unknown recipe", async () => {
     await assert.rejects(queries.get("missing"), NotFoundError);
   });

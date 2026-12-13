@@ -734,6 +734,42 @@
           }
         },
         {
+          "name": "The app's catalog: every recipe in full",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"An array of full recipes, with lines and steps\", () => {",
+                  "  const recipes = pm.response.json();",
+                  "  pm.expect(recipes).to.be.an(\"array\").that.is.not.empty;",
+                  "  pm.expect(recipes[0]).to.include.keys(\"ingredients\", \"steps\", \"term\", \"cuisines\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/catalog/recipes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "catalog",
+                "recipes"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
           "name": "Search recipes",
           "event": [
             {

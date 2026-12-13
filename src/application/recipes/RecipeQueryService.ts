@@ -38,4 +38,12 @@ export class RecipeQueryService {
     if (!details) throw new NotFoundError("Recipe not found.");
     return RecipeMapper.toDto(details);
   }
+
+  /**
+   * Every recipe in full, in one response: the app mirrors this list into its local
+   * catalog. Not cached, since the app asks for it only on launch and on refresh.
+   */
+  async catalog(): Promise<RecipeDto[]> {
+    return (await this.reads.findAllDetails()).map(RecipeMapper.toDto);
+  }
 }

@@ -89,6 +89,11 @@ export class FakeReads implements RecipeReadRepository {
     };
   }
 
+  async findAllDetails(): Promise<RecipeDetails[]> {
+    const details = await Promise.all([...this.recipes.items.keys()].map((id) => this.findDetails(id)));
+    return details.filter((recipe) => recipe !== null);
+  }
+
   private summary(recipe: Recipe): RecipeSummary {
     const { content } = recipe;
     return {

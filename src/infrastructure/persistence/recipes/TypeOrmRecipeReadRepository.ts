@@ -106,6 +106,10 @@ export class TypeOrmRecipeReadRepository implements RecipeReadRepository {
     return details ?? null;
   }
 
+  async findAllDetails(): Promise<RecipeDetails[]> {
+    return this.details(null);
+  }
+
   /**
    * Full recipes: one query each for the recipes, their lines, steps and step ingredients,
    * put together in memory. `ids` null means every recipe.

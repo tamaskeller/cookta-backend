@@ -15,6 +15,10 @@ export class RecipeController {
     res.json(await this.queries.list(res.locals.query as RecipeSearchQuery));
   };
 
+  catalog = async (_req: Request, res: Response) => {
+    res.json(await this.queries.catalog());
+  };
+
   get = async (req: Request<{ id: string }>, res: Response) => {
     res.json(await this.queries.get(req.params.id));
   };
