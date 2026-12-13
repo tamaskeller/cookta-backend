@@ -520,9 +520,114 @@ The rule "an ingredient at most once per group" is enforced by the Recipe aggreg
 
 ### Endpoints
 
+Every URL starts with `/api/v1`. "user" means any logged-in user. Reading is public; writing needs a login (a JWT in the `Authorization: Bearer …` header). Every endpoint can also answer 500.
+
+| Method | URL | Description | Role | Success | Errors |
+|---|---|---|---|---|---|
+| POST | `/api/v1/auth/register` | Register and log in at once; sends the welcome email | public | 201 `AuthResponse` | 400, 409 (email taken) |
+| POST | `/api/v1/auth/login` | Log in | public | 200 `AuthResponse` | 400, 401 |
+| GET | `/api/v1/auth/me` | The logged-in user | user | 200 `UserDto` | 401 |
+| GET | `/api/v1/recipes?search=&page=&pageSize=` | Search and list recipes, a page at a time (cached in Redis) | public | 200 `PagedResponse<RecipeSummaryDto>` | 400 |
+| GET | `/api/v1/recipes/{id}` | One recipe with its lines | public | 200 `RecipeDto` | 404 |
+| POST | `/api/v1/recipes` | Share a recipe | user | 201 `RecipeDto` | 400, 401 |
+| PATCH | `/api/v1/recipes/{id}` | Change a recipe (only the fields sent) | author or admin | 200 `RecipeDto` | 400, 401, 403, 404 |
+| DELETE | `/api/v1/recipes/{id}` | Delete a recipe with its lines and ratings | author or admin | 204 | 401, 403, 404 |
+| POST | `/api/v1/recipes/import` | Import a recipe from TheMealDB | user | 201 `RecipeDto` | 400, 401, 404 (no such meal), 502 (TheMealDB failed) |
+| GET | `/api/v1/recipes/{id}/ratings` | A recipe's ratings | public | 200 `RatingDto[]` | 404 |
+| PUT | `/api/v1/recipes/{id}/rating` | Set my rating: creates it or replaces my earlier one | user | 200 `RatingDto` | 400, 401, 404 |
+| DELETE | `/api/v1/ratings/{id}` | Remove a rating (moderation) | admin | 204 | 401, 403, 404 |
+| GET | `/api/v1/ingredients?search=` | List or search the shared ingredients | public | 200 `IngredientDto[]` | 400 |
+| POST | `/api/v1/ingredients` | Add a missing ingredient | user | 201 `IngredientDto` | 400, 401, 409 (name taken) |
+| PATCH | `/api/v1/ingredients/{id}` | Rename or recategorise an ingredient | admin | 200 `IngredientDto` | 400, 401, 403, 404, 409 |
+| DELETE | `/api/v1/ingredients/{id}` | Delete an ingredient no recipe uses | admin | 204 | 401, 403, 404, 409 (in use) |
+
+**Recipes are the main resource:** list, one item, create, update and delete, plus `register`, `login` and `me`.
+
+**User stories covered:**
+
+| Story | Endpoint |
+|---|---|
+| 1 | `GET /recipes?search=` |
+| 2 | `POST /recipes` |
+| 3 | `PATCH /recipes/{id}` and `DELETE /recipes/{id}` |
+| 4 | `PUT /recipes/{id}/rating` |
+| 5 | `POST /ingredients` |
+| 6 | `POST /recipes/import` |
+| 7 | `PATCH /ingredients/{id}` and `DELETE /ingredients/{id}` |
+| 8 | `DELETE /recipes/{id}` (as admin) and `DELETE /ratings/{id}` |
+
+**Importing from TheMealDB:**
+- Each ingredient is matched by name, ignoring letter case. If it isn't found, it's created with the category `other`.
+- Measures like "200g" or "1 tsp" become an amount and a unit.
+- Any other measure becomes "to taste", with the original text kept in the line's note.
+- The title, instructions and image come from the meal.
+
 ### Example request and response
 
+```http
+POST /api/v1/recipes
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs…
+Content-Type: application/json
+
+{
+  "title": "Mushroom cream soup",
+  "instructions": "Fry the onion, add the mushrooms, simmer, blend, finish with cream.",
+  "servings": 4,
+  "totalTimeMinutes": 40,
+  "difficulty": "easy",
+  "ingredients": [
+    { "ingredientId": "8c1d…", "amount": 50, "unit": "dkg", "group": "Soup" },
+    { "ingredientId": "8c1d…", "amount": 10, "unit": "dkg", "group": "Topping", "note": "sliced, kept whole" },
+    { "ingredientId": "2f9a…", "amount": 2, "unit": "dl", "group": "Soup" },
+    { "ingredientId": "77b0…", "isOptional": false, "group": "Soup" }
+  ]
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": "5b6e…",
+  "title": "Mushroom cream soup",
+  "description": null,
+  "servings": 4,
+  "totalTimeMinutes": 40,
+  "difficulty": "easy",
+  "imageUrl": null,
+  "author": { "id": "a41c…", "displayName": "Tamás K." },
+  "averageRating": null,
+  "ratingCount": 0,
+  "instructions": "Fry the onion, add the mushrooms, simmer, blend, finish with cream.",
+  "ingredients": [
+    { "ingredient": { "id": "8c1d…", "name": "Mushroom", "category": "vegetables" }, "amount": 50, "unit": "dkg", "note": null, "isOptional": false, "group": "Soup" },
+    { "ingredient": { "id": "8c1d…", "name": "Mushroom", "category": "vegetables" }, "amount": 10, "unit": "dkg", "note": "sliced, kept whole", "isOptional": false, "group": "Topping" },
+    { "ingredient": { "id": "2f9a…", "name": "Cream", "category": "dairyAndEggs" }, "amount": 2, "unit": "dl", "note": null, "isOptional": false, "group": "Soup" },
+    { "ingredient": { "id": "77b0…", "name": "Salt", "category": "herbsAndSpices" }, "amount": null, "unit": null, "note": null, "isOptional": false, "group": "Soup" }
+  ],
+  "createdAt": "2026-12-13T10:00:00.000Z",
+  "updatedAt": "2026-12-13T10:00:00.000Z"
+}
+```
+
 ### Error format
+
+Every error has the same shape:
+
+```json
+{ "error": { "code": "VALIDATION_ERROR", "message": "\"ingredients\" must contain at least 1 item" } }
+```
+
+| Status | Code | When |
+|---|---|---|
+| 400 | `VALIDATION_ERROR` | The body or query fails its Joi schema, or a domain rule is broken |
+| 401 | `UNAUTHORIZED` | The token is missing, invalid or expired, or the login is wrong |
+| 403 | `FORBIDDEN` | Logged in, but not allowed: not the author, or not an admin |
+| 404 | `NOT_FOUND` | The resource doesn't exist |
+| 409 | `CONFLICT` | A duplicate (email, ingredient name), or an ingredient still in use |
+| 502 | `EXTERNAL_SERVICE_ERROR` | TheMealDB failed or couldn't be reached |
+| 500 | `INTERNAL_ERROR` | Anything unexpected. The details go to the log, never to the client. |
 
 ## 6. Authentication
 
