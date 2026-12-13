@@ -31,7 +31,7 @@ Admins moderate the content and keep the ingredient list tidy. The backend holds
 | Entity | Attributes |
 |---|---|
 | **User** | id, email (unique; used to log in), displayName, passwordHash, role (`user` or `admin`), createdAt |
-| **Recipe** | id, author (User), title, description, instructions, servings, totalTimeMinutes, difficulty (`easy`, `medium` or `hard`), imageUrl (optional), createdAt, updatedAt |
+| **Recipe** | id, author (User), title, instructions, description (optional), servings (optional), totalTimeMinutes (optional), difficulty (optional: `easy`, `medium` or `hard`), imageUrl (optional), createdAt, updatedAt |
 | **RecipeIngredient** | id, recipe (Recipe), ingredient (Ingredient), amount (optional; empty means "to taste"), unit (required with an amount), note (optional, e.g. "finely chopped"), isOptional, group (optional, e.g. "Topping"), position |
 | **Ingredient** | id, name (unique), category |
 | **Rating** | id, recipe (Recipe), user (User), stars (1–5), comment (optional), createdAt, updatedAt |
@@ -211,10 +211,11 @@ Errors thrown at any step reach the central `errorHandler`, which answers with `
 |---|---|
 | `RegisterRequest` | email, displayName, password |
 | `LoginRequest` | email, password |
-| `CreateRecipeRequest` | title, description, instructions, servings, totalTimeMinutes, difficulty, imageUrl?, ingredients (`RecipeIngredientInput[]`) |
+| `CreateRecipeRequest` | title, instructions, description?, servings?, totalTimeMinutes?, difficulty?, imageUrl?, ingredients (`RecipeIngredientInput[]`, at least one) |
 | `RecipeIngredientInput` | ingredientId, amount?, unit?, note?, isOptional, group? (the order in the array is the lines' position) |
-| `UpdateRecipeRequest` | the same fields as `CreateRecipeRequest`; the whole recipe is replaced |
-| `RecipeSearchQuery` | search? (matches the title or an ingredient name) |
+| `UpdateRecipeRequest` | the same fields as `CreateRecipeRequest`, all optional; only the fields sent change, and `ingredients`, if sent, replaces all lines |
+| `RecipeSearchQuery` | search? (matches the title or an ingredient name), page? (default 1), pageSize? (default 20, at most 100) |
+| `ImportRecipeRequest` | mealDbId (TheMealDB's meal ID) |
 | `CreateIngredientRequest` | name, category |
 | `UpdateIngredientRequest` | name, category |
 | `RateRecipeRequest` | stars, comment? |
@@ -231,9 +232,10 @@ Errors thrown at any step reach the central `errorHandler`, which answers with `
 | `RecipeIngredientDto` | ingredient (`IngredientDto`), amount, unit, note, isOptional, group |
 | `IngredientDto` | id, name, category |
 | `RatingDto` | id, recipeId, author (`AuthorDto`), stars, comment, createdAt, updatedAt |
+| `PagedResponse<T>` | items (`T[]`), page, pageSize, totalItems |
 | `ErrorDto` | error: { code, message } |
 
-The import request and response follow with the endpoint in section 5.
+An import answers with a `RecipeDto`, like creating a recipe.
 
 **Mappers:**
 - **Application layer, between domain or read models and DTOs:**
@@ -263,9 +265,10 @@ classDiagram
         +create(request, user) RecipeDto
         +update(id, request, user) RecipeDto
         +delete(id, user) void
+        +importFromMealDb(mealDbId, user) RecipeDto
     }
     class RecipeQueryService {
-        +list(query) List~RecipeSummaryDto~
+        +list(query) PagedResponse~RecipeSummaryDto~
         +get(id) RecipeDto
     }
     class Recipe {
@@ -287,7 +290,7 @@ classDiagram
     }
     class RecipeReadRepository {
         <<interface>>
-        +search(query) List~RecipeSummary~
+        +search(query) Page~RecipeSummary~
         +findDetails(id) RecipeDetails
     }
     class RecipeCache {
@@ -296,10 +299,15 @@ classDiagram
         +set(key, value, ttlSeconds)
         +invalidateLists()
     }
+    class RecipeImportSource {
+        <<interface>>
+        +findMeal(mealDbId) ImportedMeal
+    }
     class RecipeMapper
     class TypeOrmRecipeRepository
     class TypeOrmRecipeReadRepository
     class RedisCache
+    class MealDbClient
 
     RecipeController --> RecipeCommandService
     RecipeController --> RecipeQueryService
@@ -307,6 +315,7 @@ classDiagram
     RecipeCommandService --> IngredientRepository
     RecipeCommandService --> RecipeReadRepository
     RecipeCommandService --> RecipeCache
+    RecipeCommandService --> RecipeImportSource
     RecipeQueryService --> RecipeReadRepository
     RecipeQueryService --> RecipeCache
     RecipeCommandService ..> Recipe
@@ -316,6 +325,7 @@ classDiagram
     TypeOrmRecipeRepository ..|> RecipeRepository
     TypeOrmRecipeReadRepository ..|> RecipeReadRepository
     RedisCache ..|> RecipeCache
+    MealDbClient ..|> RecipeImportSource
 ```
 
 ## 4. System design and database
