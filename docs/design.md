@@ -31,12 +31,15 @@ Admins moderate the content and keep the ingredient list tidy. The backend holds
 | Entity | Attributes |
 |---|---|
 | **User** | id, email (unique; used to log in), displayName, passwordHash, role (`user` or `admin`), createdAt |
-| **Recipe** | id, author (User), title, instructions, description (optional), servings (optional), totalTimeMinutes (optional), difficulty (optional: `easy`, `medium` or `hard`), imageUrl (optional), createdAt, updatedAt |
+| **Recipe** | id, author (User), title, instructions (optional), description (optional), servings (optional), totalTimeMinutes (optional), difficulty (optional: `easy`, `medium` or `hard`), term (optional: `short`, or `long` for recipes that span days), cuisines, imageUrl (optional), createdAt, updatedAt |
 | **RecipeIngredient** | id, recipe (Recipe), ingredient (Ingredient), amount (optional; empty means "to taste"), unit (required with an amount), note (optional, e.g. "finely chopped"), isOptional, group (optional, e.g. "Topping"), position |
-| **Ingredient** | id, name (unique), category |
+| **RecipeStep** | id, recipe (Recipe), position, description, tips (optional), activeSeconds (optional; hands-on time), waitingSeconds (optional; e.g. simmering) |
+| **RecipeStepIngredient** | id, step (RecipeStep), ingredient (Ingredient), amount (optional), unit (required with an amount), position |
+| **Ingredient** | id, name (unique), category, unit (optional; the default unit), parent (Ingredient, optional; the ingredient it's a variant of), cuisines, dietaryClass (optional), allergens |
 | **Rating** | id, recipe (Recipe), user (User), stars (1–5), comment (optional), createdAt, updatedAt |
 
-- **Units:** a fixed list: g, dkg, kg, ml, dl, l, tsp, tbsp, piece, pinch, clove, slice, bunch, can.
+- **Units:** a fixed list: g, dkg, kg, ml, dl, l, tsp, tbsp, piece, pinch, clove, slice, bunch, can. They convert only within a family: mass (g, dkg, kg), volume (ml, dl, l, tsp, tbsp), or a count unit on its own. An ingredient's default unit fixes its family.
+- **Tags:** cuisines (hungarian, centralEuropean, italian, french, mediterranean, middleEastern, indian, eastAsian, southeastAsian, mexican, american, other), dietary class (plantBased, vegetarian, meatOrFish) and the 14 EU allergens.
 - **Categories:** vegetables, fruit, dairyAndEggs, meat, fishAndSeafood, grainsAndLegumes, baking, herbsAndSpices, oilsAndFats, condimentsAndSauces, cannedAndJarred, nutsAndSeeds, beverages, brewing, other.
 - **Group:** lines with the same group are listed together, in the order the groups first appear, with ungrouped lines first. For example, in a mushroom cream soup some mushrooms are blended into the soup and some are kept whole as a "Topping".
 
@@ -44,17 +47,22 @@ Admins moderate the content and keep the ingredient list tidy. The backend holds
 
 - User 1–N Recipe: a user authors recipes.
 - Recipe 1–N RecipeIngredient: a recipe's ingredient lines.
+- Recipe 1–N RecipeStep, and RecipeStep 1–N RecipeStepIngredient: a recipe's method, step by step.
 - Ingredient 1–N RecipeIngredient: through the lines, Recipe and Ingredient are in an N:M relationship.
 - User 1–N Rating and Recipe 1–N Rating.
+- Ingredient 1–N Ingredient: variants ("Red onion" is a variant of "Onion").
 
 #### Aggregates
 
-- **Recipe** is the aggregate root, and its RecipeIngredient lines belong to it. Lines are created, changed and removed only through the recipe, which guards these rules:
-  - a recipe has at least one line;
+- **Recipe** is the aggregate root, and its RecipeIngredient lines and RecipeSteps belong to it. They are created, changed and removed only through the recipe, which guards these rules:
+  - a recipe has at least one line, and instructions or at least one step;
   - an ingredient appears at most once per group;
-  - an amount is positive and has a unit.
+  - an amount is positive and has a unit;
+  - a step has a description, positive times, and uses only the recipe's own ingredients.
+  
+  `RecipeCommandService` also checks that every unit fits its ingredient's unit family, since that needs the ingredients.
 - **Rating** is a separate aggregate. Ratings are made by other users and have their own lifecycle, so they refer to a recipe and a user by ID and never change the recipe.
-- **User** and **Ingredient** are separate aggregates of a single entity each.
+- **User** and **Ingredient** are separate aggregates of a single entity each. Variants form a tree at most three levels deep, and a variant's unit is in its parent's family; `IngredientService` checks this against the whole list.
 
 ### Business rules
 
@@ -140,13 +148,14 @@ A feature folder holds that layer's classes for the feature. For example, `api/r
 |---|---|
 | `RegisterRequest` | email, displayName, password |
 | `LoginRequest` | email, password |
-| `CreateRecipeRequest` | title, instructions, description?, servings?, totalTimeMinutes?, difficulty?, imageUrl?, ingredients (`RecipeIngredientInput[]`, at least one) |
+| `CreateRecipeRequest` | title, instructions?, description?, servings?, totalTimeMinutes?, difficulty?, term?, cuisines?, imageUrl?, ingredients (`RecipeIngredientInput[]`, at least one), steps? (`RecipeStepInput[]`) |
 | `RecipeIngredientInput` | ingredientId, amount?, unit?, note?, isOptional, group? (the order in the array is the lines' position) |
-| `UpdateRecipeRequest` | the same fields as `CreateRecipeRequest`, all optional; only the fields sent change, and `ingredients`, if sent, replaces all lines |
+| `RecipeStepInput` | description, tips?, activeSeconds?, waitingSeconds?, ingredients? (`StepIngredientInput[]`: ingredientId, amount?, unit?) |
+| `UpdateRecipeRequest` | the same fields as `CreateRecipeRequest`, all optional; only the fields sent change, and `ingredients` or `steps`, if sent, replace all of them |
 | `RecipeSearchQuery` | search? (matches the title or an ingredient name), page? (default 1), pageSize? (default 20, at most 100) |
 | `ImportRecipeRequest` | mealDbId (TheMealDB's meal ID) |
-| `CreateIngredientRequest` | name, category |
-| `UpdateIngredientRequest` | name, category |
+| `CreateIngredientRequest` | name, category?, unit?, parentId?, cuisines?, dietaryClass?, allergens? |
+| `UpdateIngredientRequest` | the same fields, all optional |
 | `RateRecipeRequest` | stars, comment? |
 
 **Response DTOs:**
@@ -157,9 +166,10 @@ A feature folder holds that layer's classes for the feature. For example, `api/r
 | `AuthResponse` | token, user (`UserDto`) |
 | `AuthorDto` | id, displayName |
 | `RecipeSummaryDto` | id, title, description, servings, totalTimeMinutes, difficulty, imageUrl, author (`AuthorDto`), averageRating, ratingCount |
-| `RecipeDto` | the `RecipeSummaryDto` fields, plus instructions, ingredients (`RecipeIngredientDto[]`), createdAt, updatedAt |
+| `RecipeDto` | the `RecipeSummaryDto` fields, plus instructions, term, cuisines, ingredients (`RecipeIngredientDto[]`), steps (`RecipeStepDto[]`), createdAt, updatedAt |
 | `RecipeIngredientDto` | ingredient (`IngredientDto`), amount, unit, note, isOptional, group |
-| `IngredientDto` | id, name, category |
+| `RecipeStepDto` | id, description, tips, activeSeconds, waitingSeconds, ingredients (ingredientId, amount, unit) |
+| `IngredientDto` | id, name, category, unit, parentId, cuisines, dietaryClass, allergens |
 | `RatingDto` | id, recipeId, author (`AuthorDto`), stars, comment, createdAt, updatedAt |
 | `PagedResponse<T>` | items (`T[]`), page, pageSize, totalItems |
 | `ErrorDto` | error: { code, message } |
@@ -172,7 +182,7 @@ An import answers with a `RecipeDto`, like creating a recipe.
   - `RecipeMapper`: `RecipeSummary` → `RecipeSummaryDto`, `RecipeDetails` → `RecipeDto`, and `CreateRecipeRequest` → input for `Recipe.create`.
   - `IngredientMapper` and `RatingMapper`.
 - **Infrastructure, between domain objects and TypeORM entities:**
-  - `RecipePersistenceMapper`: `Recipe` ↔ `RecipeEntity` + `RecipeIngredientEntity`.
+  - `RecipePersistenceMapper`: `Recipe` ↔ `RecipeEntity` + `RecipeIngredientEntity` + `RecipeStepEntity` + `RecipeStepIngredientEntity`.
   - `IngredientPersistenceMapper`, `RatingPersistenceMapper` and `UserPersistenceMapper`.
 
 `RecipeSummary` and `RecipeDetails` are **read models**: plain objects in the shape `RecipeReadRepository` returns, already containing names and average ratings.
@@ -256,6 +266,10 @@ erDiagram
     recipes ||--|{ recipe_ingredients : "has"
     ingredients ||--o{ recipe_ingredients : "used in"
     recipes ||--o{ ratings : "receives"
+    recipes ||--o{ recipe_steps : "has"
+    recipe_steps ||--o{ recipe_step_ingredients : "uses"
+    ingredients ||--o{ recipe_step_ingredients : "used in"
+    ingredients |o--o{ ingredients : "variants"
 
     users {
         uuid id PK
@@ -274,6 +288,8 @@ erDiagram
         integer servings
         integer total_time_minutes
         recipe_difficulty difficulty
+        recipe_term term
+        text_array cuisines
         varchar image_url
         timestamptz created_at
         timestamptz updated_at
@@ -293,6 +309,28 @@ erDiagram
         uuid id PK
         varchar name UK
         ingredient_category category
+        measurement_unit unit
+        uuid parent_id FK
+        text_array cuisines
+        dietary_class dietary_class
+        text_array allergens
+    }
+    recipe_steps {
+        uuid id PK
+        uuid recipe_id FK
+        integer position
+        text description
+        text tips
+        integer active_seconds
+        integer waiting_seconds
+    }
+    recipe_step_ingredients {
+        uuid id PK
+        uuid step_id FK
+        uuid ingredient_id FK
+        integer position
+        double_precision amount
+        measurement_unit unit
     }
     ratings {
         uuid id PK
@@ -312,6 +350,10 @@ The enum types are PostgreSQL enums:
 - `recipe_difficulty`: `easy`, `medium`, `hard`.
 - `measurement_unit`: the units in section 1.
 - `ingredient_category`: the categories in section 1.
+- `recipe_term`: `short`, `long`.
+- `dietary_class`: `plantBased`, `vegetarian`, `meatOrFish`.
+
+Cuisines and allergens are `text[]` arrays (default empty) of the values in section 1.
 
 **users**
 
@@ -332,10 +374,12 @@ The enum types are PostgreSQL enums:
 | author_id | uuid | yes | no | users.id |
 | title | varchar(200) | yes | no | |
 | description | text | no | no | |
-| instructions | text | yes | no | |
+| instructions | text | no (a recipe has instructions or steps) | no | |
 | servings | integer (> 0) | no | no | |
 | total_time_minutes | integer (> 0) | no | no | |
 | difficulty | recipe_difficulty | no | no | |
+| term | recipe_term | no | no | |
+| cuisines | text[], default empty | yes | no | |
 | image_url | varchar(500) | no | no | |
 | created_at | timestamptz, default now() | yes | no | |
 | updated_at | timestamptz, default now() | yes | no | |
@@ -363,6 +407,34 @@ The rule "an ingredient at most once per group" is enforced by the Recipe aggreg
 | id | uuid | yes | yes (PK) | |
 | name | varchar(100) | yes | yes; the service also rejects names that differ only in letter case | |
 | category | ingredient_category, default `other` | yes | no | |
+| unit | measurement_unit | no (users add ingredients without one; the app skips them until an admin completes them) | no | |
+| parent_id | uuid | no | no | ingredients.id |
+| cuisines | text[], default empty | yes | no | |
+| dietary_class | dietary_class | no | no | |
+| allergens | text[], default empty | yes | no | |
+
+**recipe_steps**
+
+| Column | Type | Required | Unique | Foreign key |
+|---|---|---|---|---|
+| id | uuid | yes | yes (PK) | |
+| recipe_id | uuid | yes | together with position | recipes.id |
+| position | integer | yes | together with recipe_id | |
+| description | text | yes | no | |
+| tips | text | no | no | |
+| active_seconds | integer (> 0) | no | no | |
+| waiting_seconds | integer (> 0) | no | no | |
+
+**recipe_step_ingredients**
+
+| Column | Type | Required | Unique | Foreign key |
+|---|---|---|---|---|
+| id | uuid | yes | yes (PK) | |
+| step_id | uuid | yes | together with position | recipe_steps.id |
+| ingredient_id | uuid | yes | no | ingredients.id |
+| position | integer | yes | together with step_id | |
+| amount | double precision (> 0) | no | no | |
+| unit | measurement_unit | only with an amount | no | |
 
 **ratings**
 
@@ -382,7 +454,11 @@ The rule "an ingredient at most once per group" is enforced by the Recipe aggreg
 |---|---|---|
 | recipe_ingredients.recipe_id → recipes | CASCADE | Lines are part of the Recipe aggregate and have no meaning without it. |
 | ratings.recipe_id → recipes | CASCADE | A rating belongs to the recipe it rates. |
+| recipe_steps.recipe_id → recipes | CASCADE | Steps are part of the Recipe aggregate. |
+| recipe_step_ingredients.step_id → recipe_steps | CASCADE | A step's ingredients belong to the step. |
 | recipe_ingredients.ingredient_id → ingredients | RESTRICT | Business rule 3: an ingredient can't be deleted while a recipe uses it. |
+| recipe_step_ingredients.ingredient_id → ingredients | RESTRICT | The same rule, for steps. |
+| ingredients.parent_id → ingredients | RESTRICT | An ingredient with variants can't be deleted. |
 | recipes.author_id → users | RESTRICT | The API doesn't delete users. RESTRICT protects their recipes. |
 | ratings.user_id → users | RESTRICT | The same reason. |
 
@@ -391,8 +467,9 @@ The rule "an ingredient at most once per group" is enforced by the Recipe aggreg
 - unique `users.email` (used to log in);
 - unique `ingredients.name`;
 - unique `(ratings.recipe_id, ratings.user_id)`, which enforces business rule 1 and also serves lookups by recipe;
-- unique `(recipe_ingredients.recipe_id, recipe_ingredients.position)`;
-- `recipe_ingredients.ingredient_id`, for the "is this ingredient in use?" check and the search by ingredient;
+- unique `(recipe_ingredients.recipe_id, recipe_ingredients.position)`, and the same for `recipe_steps` and `recipe_step_ingredients` (by step);
+- `recipe_ingredients.ingredient_id` and `recipe_step_ingredients.ingredient_id`, for the "is this ingredient in use?" check and the search by ingredient;
+- `ingredients.parent_id`, for finding an ingredient's variants;
 - `recipes.author_id`.
 
 ### Environment variables
@@ -423,7 +500,8 @@ Every URL starts with `/api/v1`. "user" means any logged-in user. Reading is pub
 | POST | `/api/v1/auth/login` | Log in | public | 200 `AuthResponse` | 400, 401 |
 | GET | `/api/v1/auth/me` | The logged-in user | user | 200 `UserDto` | 401 |
 | GET | `/api/v1/recipes?search=&page=&pageSize=` | Search and list recipes, a page at a time (cached in Redis) | public | 200 `PagedResponse<RecipeSummaryDto>` | 400 |
-| GET | `/api/v1/recipes/{id}` | One recipe with its lines | public | 200 `RecipeDto` | 404 |
+| GET | `/api/v1/recipes/{id}` | One recipe with its lines and steps | public | 200 `RecipeDto` | 404 |
+| GET | `/api/v1/catalog/recipes` | Every recipe in full, unpaginated: the catalog the Cookta app mirrors | public | 200 `RecipeDto[]` | |
 | POST | `/api/v1/recipes` | Share a recipe | user | 201 `RecipeDto` | 400, 401 |
 | PATCH | `/api/v1/recipes/{id}` | Change a recipe (only the fields sent) | author or admin | 200 `RecipeDto` | 400, 401, 403, 404 |
 | DELETE | `/api/v1/recipes/{id}` | Delete a recipe with its lines and ratings | author or admin | 204 | 401, 403, 404 |
@@ -433,8 +511,8 @@ Every URL starts with `/api/v1`. "user" means any logged-in user. Reading is pub
 | DELETE | `/api/v1/ratings/{id}` | Remove a rating (moderation) | admin | 204 | 401, 403, 404 |
 | GET | `/api/v1/ingredients?search=` | List or search the shared ingredients | public | 200 `IngredientDto[]` | 400 |
 | POST | `/api/v1/ingredients` | Add a missing ingredient | user | 201 `IngredientDto` | 400, 401, 409 (name taken) |
-| PATCH | `/api/v1/ingredients/{id}` | Rename or recategorise an ingredient | admin | 200 `IngredientDto` | 400, 401, 403, 404, 409 |
-| DELETE | `/api/v1/ingredients/{id}` | Delete an ingredient no recipe uses | admin | 204 | 401, 403, 404, 409 (in use) |
+| PATCH | `/api/v1/ingredients/{id}` | Curate an ingredient: rename, recategorise, complete its unit and tags, make it a variant | admin | 200 `IngredientDto` | 400, 401, 403, 404, 409 |
+| DELETE | `/api/v1/ingredients/{id}` | Delete an ingredient no recipe uses and no variant depends on | admin | 204 | 401, 403, 404, 409 (in use, or has variants) |
 
 **Recipes are the main resource:** list, one item, create, update and delete, plus `register`, `login` and `me`.
 
@@ -510,6 +588,10 @@ Authentication (AUTH) answers who the caller is: a user proves their identity wi
 
 The prototype follows the design's layers, entities and endpoints, with a few small differences. PostgreSQL is mapped to port 5433 on the host, because a locally installed PostgreSQL already used 5432, and passwords are hashed with bcryptjs, the same bcrypt algorithm in plain JavaScript, so nothing native has to build. Rating changes also clear the cached recipe lists, since the lists show average ratings, and if Redis is down the API keeps working without the cache. A few helpers were added that the design didn't list: an `exists` check on `RecipeRepository` (so rating doesn't load a whole recipe), a parameter check that answers 404 for malformed IDs, the measure parser for imports and the seed script with the test users.
 
+## 8. After the course: the Cookta app's catalog
+
+Sections 1–7 describe the prototype submitted for the course. Afterwards the backend became the Cookta app's catalog server, so the model above was extended with what the app's catalog needs: an ingredient's default unit, variants and tags, and a recipe's term, cuisines and steps. `GET /api/v1/catalog/recipes` lets the app load every recipe in one request. `npm run seed` loads the app's own catalog (213 ingredients, 9 recipes) with IDs derived from each item's slug, so a fresh database always gets the same IDs. The new fields are optional: ingredients users add and TheMealDB imports stay valid, and the app skips them until an admin completes them.
+
 ## Appendix: class diagram (recipes)
 
 The recipe feature. The other features follow the same pattern, with one service each.
@@ -518,6 +600,7 @@ The recipe feature. The other features follow the same pattern, with one service
 classDiagram
     class RecipeController {
         +list(req, res)
+        +catalog(req, res)
         +get(req, res)
         +create(req, res)
         +update(req, res)
@@ -532,14 +615,16 @@ classDiagram
     class RecipeQueryService {
         +list(query) PagedResponse~RecipeSummaryDto~
         +get(id) RecipeDto
+        +catalog() List~RecipeDto~
     }
     class Recipe {
         -lines: List~RecipeIngredient~
         +create(…)$ Recipe
-        +replaceContent(…) void
+        +update(changes, now) void
         +canBeChangedBy(user) boolean
     }
     class RecipeIngredient
+    class RecipeStep
     class RecipeRepository {
         <<interface>>
         +findById(id) Recipe
@@ -555,6 +640,7 @@ classDiagram
         <<interface>>
         +search(query) Page~RecipeSummary~
         +findDetails(id) RecipeDetails
+        +findAllDetails() List~RecipeDetails~
     }
     class RecipeCache {
         <<interface>>
@@ -585,6 +671,7 @@ classDiagram
     RecipeCommandService ..> RecipeMapper
     RecipeQueryService ..> RecipeMapper
     Recipe "1" *-- "1..*" RecipeIngredient
+    Recipe "1" *-- "0..*" RecipeStep
     TypeOrmRecipeRepository ..|> RecipeRepository
     TypeOrmRecipeReadRepository ..|> RecipeReadRepository
     RedisCache ..|> RecipeCache
