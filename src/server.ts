@@ -24,6 +24,16 @@ async function main() {
 
 main().catch((error) => {
   // The logger may not exist yet (for example, a missing environment variable).
-  console.error("The server couldn't start:", error instanceof Error ? error.message : error);
+  console.error("The server couldn't start:", describe(error));
+  if ((error as { code?: string }).code === "ECONNREFUSED") {
+    console.error("Is the database running? Start it with: docker compose up -d");
+  }
   process.exit(1);
 });
+
+/** A refused connection is an AggregateError with an empty message; its causes say what failed. */
+function describe(error: unknown): string {
+  if (error instanceof AggregateError) return error.errors.map(describe).join("; ") || "connection failed";
+  if (error instanceof Error) return error.message || error.name;
+  return String(error);
+}
