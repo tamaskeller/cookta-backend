@@ -6,7 +6,7 @@ Submitted as a PDF in `docs/` (`design-vN.pdf`, the highest N is the latest).
 
 ### System description
 
-The Cookta backend lets users of the Cookta cooking app share recipes and take part in a cooking community. Today the app keeps every recipe on the user's phone. Recipes can't be shared, and there is no common format for recipes and ingredients. The backend provides that format and a place to share:
+The Cookta backend lets users of the Cookta cooking app share recipes and take part in a cooking community. Today the app keeps every recipe on the user's phone, so recipes can't be shared, and there is no common format for recipes and ingredients. The backend provides that format and a place to share:
 - a shared list of ingredients, which recipes use with a fixed set of units;
 - starter recipes imported from TheMealDB;
 - community ratings that show which recipes are worth cooking.
@@ -110,7 +110,7 @@ Solid arrows show calls, and dashed arrows show which interfaces a layer impleme
 - listing ingredients;
 - `me`.
 
-Recipes keep commands and queries apart. `RecipeCommandService` changes recipes through the Recipe aggregate, which enforces its rules. `RecipeQueryService` reads the shape the API needs (search results with average ratings), and that's what the Redis cache stores. Both use the same database. Ingredients and ratings are read and written in the same simple shape, so each has a single service.
+Recipes keep them apart: `RecipeCommandService` changes recipes through the Recipe aggregate, which enforces its rules, while `RecipeQueryService` reads the shape the API needs (search results with average ratings), which is what the Redis cache stores. Both use the same database. Ingredients and ratings are read and written in the same simple shape, so each has a single service.
 
 ## 3. Software design
 
@@ -429,7 +429,7 @@ Every URL starts with `/api/v1`. "user" means any logged-in user. Reading is pub
 | DELETE | `/api/v1/recipes/{id}` | Delete a recipe with its lines and ratings | author or admin | 204 | 401, 403, 404 |
 | POST | `/api/v1/recipes/import` | Import a recipe from TheMealDB | user | 201 `RecipeDto` | 400, 401, 404 (no such meal), 502 (TheMealDB failed) |
 | GET | `/api/v1/recipes/{id}/ratings` | A recipe's ratings | public | 200 `RatingDto[]` | 404 |
-| PUT | `/api/v1/recipes/{id}/rating` | Set my rating: creates it or replaces my earlier one | user | 200 `RatingDto` | 400, 401, 404 |
+| PUT | `/api/v1/recipes/{id}/ratings/me` | Set my rating (`me` is the caller, from the token): creates it or replaces my earlier one | user | 200 `RatingDto` | 400, 401, 404 |
 | DELETE | `/api/v1/ratings/{id}` | Remove a rating (moderation) | admin | 204 | 401, 403, 404 |
 | GET | `/api/v1/ingredients?search=` | List or search the shared ingredients | public | 200 `IngredientDto[]` | 400 |
 | POST | `/api/v1/ingredients` | Add a missing ingredient | user | 201 `IngredientDto` | 400, 401, 409 (name taken) |
