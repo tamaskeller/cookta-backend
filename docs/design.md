@@ -1,6 +1,6 @@
 # Cookta backend: design document
 
-Exported to `docs/design.pdf` for submission.
+Submitted as a PDF in `docs/` (`design-vN.pdf`, the highest N is the latest).
 
 ## 1. Requirements and domain model
 
@@ -125,10 +125,10 @@ src/
 │   ├── ratings/                       RatingController, ratingSchemas
 │   ├── ingredients/                   IngredientController, ingredientSchemas
 │   ├── auth/                          AuthController, authSchemas
-│   ├── middleware/                    requestLogger, authMiddleware, requireAdmin, validate, errorHandler
+│   ├── middleware/                    requestLogger, authMiddleware, requireAdmin, validate, uuidParam, errorHandler
 │   └── app.ts                         builds the Express app and mounts the routes
 ├── application/                       Application layer
-│   ├── recipes/                       RecipeCommandService, RecipeQueryService, RecipeMapper,
+│   ├── recipes/                       RecipeCommandService, RecipeQueryService, RecipeMapper, measureParser,
 │   │                                  RecipeReadRepository + RecipeCache (interfaces), read models, DTOs
 │   ├── ratings/                       RatingService, RatingMapper, DTOs
 │   ├── ingredients/                   IngredientService, IngredientMapper, DTOs
@@ -156,7 +156,8 @@ src/
 │   ├── config/                        env (reads and checks the environment variables)
 │   └── logging/                       logger
 ├── container.ts                       creates the implementations and wires them into the services
-└── server.ts                          starts the HTTP server
+├── server.ts                          starts the HTTP server
+└── seed.ts                            test users, ingredients and a sample recipe (npm run seed)
 ```
 
 ### Creating a resource (sequence)
@@ -187,7 +188,7 @@ sequenceDiagram
     CS->>IR: findByIds(ingredient IDs)
     IR-->>CS: ingredients (400 if one is unknown)
     CS->>R: Recipe.create(…)
-    Note over R: checks its rules: at least one line,<br/>an ingredient once per group, amounts with units
+    Note over CS,R: Recipe checks its rules: at least one line,<br/>an ingredient once per group, amounts with units
     R-->>CS: recipe
     CS->>RR: save(recipe)
     RR->>DB: INSERT recipe + recipe_ingredient (one transaction)
@@ -281,6 +282,7 @@ classDiagram
     class RecipeRepository {
         <<interface>>
         +findById(id) Recipe
+        +exists(id) boolean
         +save(recipe) void
         +delete(id) void
     }
@@ -350,7 +352,7 @@ flowchart LR
 
 - **HTTP and HTTPS.** Locally the server speaks plain HTTP on `localhost`. In a deployment it runs behind HTTPS, which the iOS app requires for anything other than localhost.
 - **CORS.** The `cors()` middleware allows one origin, set in `CORS_ORIGIN`. Browser-based clients need this; the iOS app isn't affected by CORS.
-- **Docker.** `docker-compose.yml` runs PostgreSQL and Redis. The API runs with `npm run dev`.
+- **Docker.** `docker-compose.yml` runs PostgreSQL (on host port 5433) and Redis. The API runs with `npm run dev`.
 
 ### Entity–relationship diagram
 
@@ -631,4 +633,8 @@ Every error has the same shape:
 
 ## 6. Authentication
 
+Authentication (AUTH) answers who the caller is: a user proves their identity with an email and password, the server checks the password against its bcrypt hash, and it issues a login token. OAuth2 is an authorization framework: it lets an application act for a user at another service ("Sign in with Google") through access tokens from that service's authorization server, without the application ever seeing the user's password there. This prototype uses its own email-and-password authentication, not OAuth2. After a successful login the server issues a JWT, signed with HS256, that holds the user's ID and role and expires after one hour; the client sends it in the `Authorization: Bearer` header, and `authMiddleware` checks the signature on every protected request. JWT was chosen over server-side sessions because the main client is a mobile app, which stores a token easily and uses no cookies; the server stays stateless (no session store), and the role in the token lets `requireAdmin` decide without a database lookup. The trade-off is that a token can't be revoked before it expires, which the short one-hour lifetime limits.
+
 ## 7. Prototype compared with the design
+
+The prototype follows the design's layers, entities and endpoints, with a few small differences. PostgreSQL is mapped to port 5433 on the host, because a locally installed PostgreSQL already used 5432, and passwords are hashed with bcryptjs, the same bcrypt algorithm in plain JavaScript, so nothing native has to build. Rating changes also clear the cached recipe lists, since the lists show average ratings, and if Redis is down the API keeps working without the cache. A few helpers were added that the design didn't list: an `exists` check on `RecipeRepository` (so rating doesn't load a whole recipe), a parameter check that answers 404 for malformed IDs, the measure parser for imports and the seed script with the test users.
