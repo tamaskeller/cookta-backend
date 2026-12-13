@@ -1,0 +1,123 @@
+import { randomUUID } from "node:crypto";
+import { Ingredient } from "../../domain/ingredients/Ingredient";
+import type { IngredientRepository } from "../../domain/ingredients/IngredientRepository";
+import { DomainError } from "../../domain/errors/DomainError";
+import { Recipe, type RecipeContent } from "../../domain/recipes/Recipe";
+import type { RecipeRepository } from "../../domain/recipes/RecipeRepository";
+import type { AuthUser } from "../auth/AuthUser";
+import type { RecipeImportSource } from "../shared/RecipeImportSource";
+import { ForbiddenError, NotFoundError } from "../shared/errors";
+import type { CreateRecipeRequest, RecipeDto, UpdateRecipeRequest } from "./dto";
+import { parseMeasure } from "./measureParser";
+import type { RecipeCache } from "./RecipeCache";
+import { RecipeMapper } from "./RecipeMapper";
+import type { RecipeReadRepository } from "./RecipeReadRepository";
+
+/** The command side for recipes: every change goes through the Recipe aggregate. */
+export class RecipeCommandService {
+  constructor(
+    private readonly recipes: RecipeRepository,
+    private readonly ingredients: IngredientRepository,
+    private readonly reads: RecipeReadRepository,
+    private readonly cache: RecipeCache,
+    private readonly importSource: RecipeImportSource,
+  ) {}
+
+  async create(request: CreateRecipeRequest, user: AuthUser): Promise<RecipeDto> {
+    const content = RecipeMapper.toContent(request);
+    await this.requireIngredients(content.lines);
+    const recipe = Recipe.create({ id: randomUUID(), authorId: user.id, content, now: new Date() });
+    return this.store(recipe);
+  }
+
+  async update(id: string, request: UpdateRecipeRequest, user: AuthUser): Promise<RecipeDto> {
+    const recipe = await this.requireChangeable(id, user);
+    const { ingredients, ...fields } = request;
+    const changes: Partial<RecipeContent> = { ...fields };
+    if (ingredients !== undefined) {
+      changes.lines = RecipeMapper.toLines(ingredients);
+      await this.requireIngredients(changes.lines);
+    }
+    recipe.update(changes, new Date());
+    return this.store(recipe);
+  }
+
+  async delete(id: string, user: AuthUser): Promise<void> {
+    await this.requireChangeable(id, user);
+    await this.recipes.delete(id);
+    await this.cache.invalidateLists();
+  }
+
+  /**
+   * Imports a TheMealDB meal as the user's recipe. Ingredients are matched by name, ignoring
+   * case, or created with the category "other"; measures like "200g" become an amount and a
+   * unit, anything else becomes "to taste" with the original text in the note.
+   */
+  async importFromMealDb(mealDbId: string, user: AuthUser): Promise<RecipeDto> {
+    const meal = await this.importSource.findMeal(mealDbId);
+    if (!meal) throw new NotFoundError(`TheMealDB has no meal with the ID ${mealDbId}.`);
+
+    const lines: RecipeContent["lines"] = [];
+    const used = new Set<string>();
+    for (const { name, measure } of meal.ingredients) {
+      const ingredient = await this.findOrCreateIngredient(name);
+      if (used.has(ingredient.id)) continue; // TheMealDB sometimes lists an ingredient twice
+      used.add(ingredient.id);
+      const parsed = parseMeasure(measure);
+      lines.push({
+        ingredientId: ingredient.id,
+        amount: parsed?.amount ?? null,
+        unit: parsed?.unit ?? null,
+        note: parsed ? null : measure.trim() || null,
+        isOptional: false,
+        group: null,
+      });
+    }
+
+    const recipe = Recipe.create({
+      id: randomUUID(),
+      authorId: user.id,
+      now: new Date(),
+      content: {
+        title: meal.title,
+        instructions: meal.instructions || "No instructions were provided.",
+        description: [meal.category, meal.area].filter(Boolean).join(", ") || null,
+        servings: null,
+        totalTimeMinutes: null,
+        difficulty: null,
+        imageUrl: meal.imageUrl,
+        lines,
+      },
+    });
+    return this.store(recipe);
+  }
+
+  private async store(recipe: Recipe): Promise<RecipeDto> {
+    await this.recipes.save(recipe);
+    await this.cache.invalidateLists();
+    const details = await this.reads.findDetails(recipe.id);
+    if (!details) throw new NotFoundError("Recipe not found.");
+    return RecipeMapper.toDto(details);
+  }
+
+  private async requireChangeable(id: string, user: AuthUser): Promise<Recipe> {
+    const recipe = await this.recipes.findById(id);
+    if (!recipe) throw new NotFoundError("Recipe not found.");
+    if (!recipe.canBeChangedBy(user)) throw new ForbiddenError("Only the recipe's author or an admin can change it.");
+    return recipe;
+  }
+
+  private async requireIngredients(lines: RecipeContent["lines"]): Promise<void> {
+    const ids = [...new Set(lines.map((line) => line.ingredientId))];
+    const found = await this.ingredients.findByIds(ids);
+    if (found.length !== ids.length) throw new DomainError("A recipe line refers to an unknown ingredient.");
+  }
+
+  private async findOrCreateIngredient(name: string): Promise<Ingredient> {
+    const existing = await this.ingredients.findByName(name);
+    if (existing) return existing;
+    const ingredient = Ingredient.create({ id: randomUUID(), name, category: "other" });
+    await this.ingredients.save(ingredient);
+    return ingredient;
+  }
+}

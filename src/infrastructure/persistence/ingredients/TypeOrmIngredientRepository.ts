@@ -1,0 +1,55 @@
+import { ILike, In, type DataSource, type Repository } from "typeorm";
+import type { Ingredient } from "../../../domain/ingredients/Ingredient";
+import type { IngredientRepository } from "../../../domain/ingredients/IngredientRepository";
+import { escapeLike } from "../sql";
+import { RecipeIngredientEntity } from "../recipes/RecipeIngredientEntity";
+import { IngredientEntity } from "./IngredientEntity";
+import { IngredientPersistenceMapper } from "./IngredientPersistenceMapper";
+
+export class TypeOrmIngredientRepository implements IngredientRepository {
+  private readonly repository: Repository<IngredientEntity>;
+  private readonly lines: Repository<RecipeIngredientEntity>;
+
+  constructor(dataSource: DataSource) {
+    this.repository = dataSource.getRepository(IngredientEntity);
+    this.lines = dataSource.getRepository(RecipeIngredientEntity);
+  }
+
+  async findById(id: string): Promise<Ingredient | null> {
+    const entity = await this.repository.findOneBy({ id });
+    return entity && IngredientPersistenceMapper.toDomain(entity);
+  }
+
+  async findByIds(ids: string[]): Promise<Ingredient[]> {
+    if (ids.length === 0) return [];
+    return (await this.repository.findBy({ id: In(ids) })).map(IngredientPersistenceMapper.toDomain);
+  }
+
+  async findByName(name: string): Promise<Ingredient | null> {
+    const entity = await this.repository
+      .createQueryBuilder("ingredient")
+      .where("LOWER(ingredient.name) = LOWER(:name)", { name })
+      .getOne();
+    return entity && IngredientPersistenceMapper.toDomain(entity);
+  }
+
+  async list(search?: string): Promise<Ingredient[]> {
+    const entities = await this.repository.find({
+      where: search ? { name: ILike(`%${escapeLike(search)}%`) } : {},
+      order: { name: "ASC" },
+    });
+    return entities.map(IngredientPersistenceMapper.toDomain);
+  }
+
+  async isInUse(id: string): Promise<boolean> {
+    return this.lines.existsBy({ ingredientId: id });
+  }
+
+  async save(ingredient: Ingredient): Promise<void> {
+    await this.repository.save(IngredientPersistenceMapper.toEntity(ingredient));
+  }
+
+  async delete(id: string): Promise<void> {
+    await this.repository.delete({ id });
+  }
+}

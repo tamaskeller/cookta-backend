@@ -1,0 +1,25 @@
+import { Router, type RequestHandler } from "express";
+import type { RatingController } from "../ratings/RatingController";
+import { rateRecipeSchema } from "../ratings/ratingSchemas";
+import { uuidParam } from "../middleware/uuidParam";
+import { validate } from "../middleware/validate";
+import type { RecipeController } from "./RecipeController";
+import { createRecipeSchema, importRecipeSchema, recipeSearchSchema, updateRecipeSchema } from "./recipeSchemas";
+
+/** /api/v1/recipes: reading is public, writing needs a login (`auth`). */
+export function recipeRoutes(recipes: RecipeController, ratings: RatingController, auth: RequestHandler): Router {
+  const router = Router();
+  router.param("id", uuidParam);
+
+  router.get("/", validate(recipeSearchSchema, "query"), recipes.list);
+  router.post("/", auth, validate(createRecipeSchema), recipes.create);
+  router.post("/import", auth, validate(importRecipeSchema), recipes.importFromMealDb);
+  router.get("/:id", recipes.get);
+  router.patch("/:id", auth, validate(updateRecipeSchema), recipes.update);
+  router.delete("/:id", auth, recipes.delete);
+
+  router.get("/:id/ratings", ratings.list);
+  router.put("/:id/rating", auth, validate(rateRecipeSchema), ratings.rate);
+
+  return router;
+}
