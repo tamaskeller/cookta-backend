@@ -1,24 +1,32 @@
 import { DomainError } from "../errors/DomainError";
 import type { Role } from "../users/Role";
+import { distinct, type Cuisine } from "../ingredients/Tags";
 import type { Difficulty } from "./Difficulty";
 import type { RecipeIngredient } from "./RecipeIngredient";
+import type { RecipeStep, StepIngredient } from "./RecipeStep";
+import type { Term } from "./Term";
 
 /** Everything about a recipe that its author can change. */
 export interface RecipeContent {
   title: string;
-  instructions: string;
+  /** The method as one text. A recipe has instructions, steps, or both. */
+  instructions: string | null;
   description: string | null;
   servings: number | null;
   totalTimeMinutes: number | null;
   difficulty: Difficulty | null;
+  term: Term | null;
+  cuisines: Cuisine[];
   imageUrl: string | null;
   /** In the order the author entered them; the order is the lines' position. */
   lines: RecipeIngredient[];
+  /** The method step by step, in order. */
+  steps: RecipeStep[];
 }
 
 /**
- * The aggregate root: a recipe and its ingredient lines change together, only through
- * this class, which guards their rules.
+ * The aggregate root: a recipe, its ingredient lines and its steps change together, only
+ * through this class, which guards their rules.
  */
 export class Recipe {
   private constructor(
@@ -54,7 +62,7 @@ export class Recipe {
     return this._updatedAt;
   }
 
-  /** Changes only the given fields. A given `lines` list replaces all lines. */
+  /** Changes only the given fields. A given `lines` or `steps` list replaces all of them. */
   update(changes: Partial<RecipeContent>, now: Date): void {
     this._content = Recipe.validated({ ...this._content, ...changes });
     this._updatedAt = now;
@@ -67,9 +75,11 @@ export class Recipe {
 
   private static validated(content: RecipeContent): RecipeContent {
     const title = content.title.trim();
-    const instructions = content.instructions.trim();
+    const instructions = content.instructions?.trim() || null;
     if (title.length === 0) throw new DomainError("A recipe needs a title.");
-    if (instructions.length === 0) throw new DomainError("A recipe needs instructions.");
+    if (instructions === null && content.steps.length === 0) {
+      throw new DomainError("A recipe needs instructions or at least one step.");
+    }
     for (const [name, value] of [["servings", content.servings], ["totalTimeMinutes", content.totalTimeMinutes]] as const) {
       if (value !== null && (!Number.isInteger(value) || value <= 0)) {
         throw new DomainError(`"${name}" must be a positive whole number.`);
@@ -81,15 +91,29 @@ export class Recipe {
     const lines = content.lines.map((line) => {
       const group = line.group?.trim() || null;
       const note = line.note?.trim() || null;
-      if (line.amount !== null && !(Number.isFinite(line.amount) && line.amount > 0)) {
-        throw new DomainError("An amount must be a positive number.");
-      }
-      if (line.amount !== null && line.unit === null) throw new DomainError("An amount needs a unit.");
-      if (line.amount === null && line.unit !== null) throw new DomainError("A unit needs an amount.");
+      Recipe.validateAmount(line);
       const key = `${group ?? ""}|${line.ingredientId}`;
       if (seen.has(key)) throw new DomainError("An ingredient can appear only once per group.");
       seen.add(key);
       return { ...line, group, note };
+    });
+
+    const lineIngredients = new Set(lines.map((line) => line.ingredientId));
+    const steps = content.steps.map((step) => {
+      const description = step.description.trim();
+      if (description.length === 0) throw new DomainError("A step needs a description.");
+      for (const seconds of [step.activeSeconds, step.waitingSeconds]) {
+        if (seconds !== null && (!Number.isInteger(seconds) || seconds <= 0)) {
+          throw new DomainError("A step's time must be a positive whole number of seconds.");
+        }
+      }
+      for (const ingredient of step.ingredients) {
+        if (!lineIngredients.has(ingredient.ingredientId)) {
+          throw new DomainError("A step can only use ingredients from the recipe's list.");
+        }
+        Recipe.validateAmount(ingredient);
+      }
+      return { ...step, description, tips: step.tips?.trim() || null };
     });
 
     return {
@@ -98,7 +122,18 @@ export class Recipe {
       instructions,
       description: content.description?.trim() || null,
       imageUrl: content.imageUrl?.trim() || null,
+      cuisines: distinct(content.cuisines),
       lines,
+      steps,
     };
+  }
+
+  /** An amount is positive and has a unit; no amount ("to taste") has no unit either. */
+  private static validateAmount(item: Pick<StepIngredient, "amount" | "unit">): void {
+    if (item.amount !== null && !(Number.isFinite(item.amount) && item.amount > 0)) {
+      throw new DomainError("An amount must be a positive number.");
+    }
+    if (item.amount !== null && item.unit === null) throw new DomainError("An amount needs a unit.");
+    if (item.amount === null && item.unit !== null) throw new DomainError("A unit needs an amount.");
   }
 }

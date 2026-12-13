@@ -1,5 +1,7 @@
 import { Check, Column, Entity, Index, JoinColumn, ManyToOne, OneToMany, PrimaryColumn } from "typeorm";
+import type { Cuisine } from "../../../domain/ingredients/Tags";
 import { DIFFICULTIES, type Difficulty } from "../../../domain/recipes/Difficulty";
+import { TERMS, type Term } from "../../../domain/recipes/Term";
 import { UserEntity } from "../users/UserEntity";
 import { RecipeIngredientEntity } from "./RecipeIngredientEntity";
 
@@ -24,8 +26,8 @@ export class RecipeEntity {
   @Column({ type: "text", nullable: true })
   description!: string | null;
 
-  @Column({ type: "text" })
-  instructions!: string;
+  @Column({ type: "text", nullable: true })
+  instructions!: string | null;
 
   @Column({ type: "integer", nullable: true })
   servings!: number | null;
@@ -35,6 +37,12 @@ export class RecipeEntity {
 
   @Column({ type: "enum", enum: [...DIFFICULTIES], enumName: "recipe_difficulty", nullable: true })
   difficulty!: Difficulty | null;
+
+  @Column({ type: "enum", enum: [...TERMS], enumName: "recipe_term", nullable: true })
+  term!: Term | null;
+
+  @Column({ type: "text", array: true, default: () => "'{}'" })
+  cuisines!: Cuisine[];
 
   @Column({ name: "image_url", type: "varchar", length: 500, nullable: true })
   imageUrl!: string | null;

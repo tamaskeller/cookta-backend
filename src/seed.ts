@@ -82,6 +82,8 @@ async function seed() {
         servings: 4,
         totalTimeMinutes: 40,
         difficulty: "easy",
+        term: "short",
+        cuisines: [],
         imageUrl: null,
         lines: [
           { ingredientId: id("Mushroom"), amount: 50, unit: "dkg", note: null, isOptional: false, group: "Soup" },
@@ -92,6 +94,7 @@ async function seed() {
           { ingredientId: id("Mushroom"), amount: 10, unit: "dkg", note: "sliced, kept whole", isOptional: false, group: "Topping" },
           { ingredientId: id("Parsley"), amount: 1, unit: "bunch", note: "chopped", isOptional: true, group: "Topping" },
         ],
+        steps: [],
       },
     });
     await recipes.save(recipe);

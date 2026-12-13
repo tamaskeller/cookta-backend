@@ -3,16 +3,19 @@ import type { Ingredient } from "../../../domain/ingredients/Ingredient";
 import type { IngredientRepository } from "../../../domain/ingredients/IngredientRepository";
 import { escapeLike } from "../sql";
 import { RecipeIngredientEntity } from "../recipes/RecipeIngredientEntity";
+import { RecipeStepIngredientEntity } from "../recipes/RecipeStepIngredientEntity";
 import { IngredientEntity } from "./IngredientEntity";
 import { IngredientPersistenceMapper } from "./IngredientPersistenceMapper";
 
 export class TypeOrmIngredientRepository implements IngredientRepository {
   private readonly repository: Repository<IngredientEntity>;
   private readonly lines: Repository<RecipeIngredientEntity>;
+  private readonly stepIngredients: Repository<RecipeStepIngredientEntity>;
 
   constructor(dataSource: DataSource) {
     this.repository = dataSource.getRepository(IngredientEntity);
     this.lines = dataSource.getRepository(RecipeIngredientEntity);
+    this.stepIngredients = dataSource.getRepository(RecipeStepIngredientEntity);
   }
 
   async findById(id: string): Promise<Ingredient | null> {
@@ -42,7 +45,11 @@ export class TypeOrmIngredientRepository implements IngredientRepository {
   }
 
   async isInUse(id: string): Promise<boolean> {
-    return this.lines.existsBy({ ingredientId: id });
+    return (await this.lines.existsBy({ ingredientId: id })) || this.stepIngredients.existsBy({ ingredientId: id });
+  }
+
+  async hasVariants(id: string): Promise<boolean> {
+    return this.repository.existsBy({ parentId: id });
   }
 
   async save(ingredient: Ingredient): Promise<void> {

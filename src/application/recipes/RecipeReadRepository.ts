@@ -1,6 +1,9 @@
+import type { Cuisine } from "../../domain/ingredients/Tags";
 import type { Difficulty } from "../../domain/recipes/Difficulty";
+import type { RecipeStep } from "../../domain/recipes/RecipeStep";
+import type { Term } from "../../domain/recipes/Term";
 import type { Unit } from "../../domain/recipes/Unit";
-import type { IngredientCategory } from "../../domain/ingredients/IngredientCategory";
+import type { IngredientData } from "../ingredients/dto";
 
 // Read models: plain objects already shaped for responses, with names and average ratings
 // joined in. Only the query side uses them.
@@ -19,15 +22,18 @@ export interface RecipeSummary {
 }
 
 export interface RecipeDetails extends RecipeSummary {
-  instructions: string;
+  instructions: string | null;
+  term: Term | null;
+  cuisines: Cuisine[];
   lines: {
-    ingredient: { id: string; name: string; category: IngredientCategory };
+    ingredient: IngredientData;
     amount: number | null;
     unit: Unit | null;
     note: string | null;
     isOptional: boolean;
     group: string | null;
   }[];
+  steps: RecipeStep[];
   createdAt: Date;
   updatedAt: Date;
 }

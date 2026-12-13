@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { DomainError } from "../../src/domain/errors/DomainError";
 import { Recipe, type RecipeContent } from "../../src/domain/recipes/Recipe";
 import type { RecipeIngredient } from "../../src/domain/recipes/RecipeIngredient";
+import type { RecipeStep } from "../../src/domain/recipes/RecipeStep";
 
 const now = new Date("2026-12-13T10:00:00Z");
 
@@ -18,10 +19,17 @@ function content(changes: Partial<RecipeContent> = {}): RecipeContent {
     servings: 4,
     totalTimeMinutes: 30,
     difficulty: "easy",
+    term: "short",
+    cuisines: [],
     imageUrl: null,
     lines: [line("onion")],
+    steps: [],
     ...changes,
   };
+}
+
+function step(changes: Partial<RecipeStep> = {}): RecipeStep {
+  return { id: "s1", description: "Chop the onion.", tips: null, activeSeconds: 60, waitingSeconds: null, ingredients: [], ...changes };
 }
 
 const create = (changes: Partial<RecipeContent> = {}) =>
@@ -37,6 +45,32 @@ describe("Recipe (aggregate root)", () => {
 
   it("needs at least one ingredient line", () => {
     assert.throws(() => create({ lines: [] }), DomainError);
+  });
+
+  it("needs instructions or at least one step", () => {
+    assert.throws(() => create({ instructions: null, steps: [] }), DomainError);
+    assert.equal(create({ instructions: "  ", steps: [step()] }).content.instructions, null);
+  });
+
+  it("tidies steps and checks their description and times", () => {
+    const recipe = create({ steps: [step({ description: " Chop. ", tips: "  " })] });
+    assert.equal(recipe.content.steps[0].description, "Chop.");
+    assert.equal(recipe.content.steps[0].tips, null);
+    assert.throws(() => create({ steps: [step({ description: " " })] }), DomainError);
+    for (const seconds of [0, -5, 1.5]) {
+      assert.throws(() => create({ steps: [step({ activeSeconds: seconds })] }), DomainError);
+      assert.throws(() => create({ steps: [step({ waitingSeconds: seconds })] }), DomainError);
+    }
+  });
+
+  it("lets a step use only the recipe's own ingredients, with valid amounts", () => {
+    assert.doesNotThrow(() => create({ steps: [step({ ingredients: [{ ingredientId: "onion", amount: 1, unit: "piece" }] })] }));
+    assert.throws(() => create({ steps: [step({ ingredients: [{ ingredientId: "garlic", amount: null, unit: null }] })] }), DomainError);
+    assert.throws(() => create({ steps: [step({ ingredients: [{ ingredientId: "onion", amount: 1, unit: null }] })] }), DomainError);
+  });
+
+  it("lists each cuisine once", () => {
+    assert.deepEqual(create({ cuisines: ["hungarian", "hungarian", "italian"] }).content.cuisines, ["hungarian", "italian"]);
   });
 
   it("needs a title and instructions", () => {

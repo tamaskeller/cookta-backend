@@ -32,7 +32,9 @@ export class FakeIngredients implements IngredientRepository {
     return [...this.items.values()].find((i) => i.name.toLowerCase() === name.toLowerCase()) ?? null;
   }
   async list() { return [...this.items.values()]; }
-  async isInUse() { return false; }
+  inUse = new Set<string>();
+  async isInUse(id: string) { return this.inUse.has(id); }
+  async hasVariants(id: string) { return [...this.items.values()].some((i) => i.parentId === id); }
   async save(ingredient: Ingredient) { this.items.set(ingredient.id, ingredient); }
   async delete(id: string) { this.items.delete(id); }
 }
@@ -62,10 +64,22 @@ export class FakeReads implements RecipeReadRepository {
     return {
       ...this.summary(recipe),
       instructions: recipe.content.instructions,
+      term: recipe.content.term,
+      cuisines: recipe.content.cuisines,
+      steps: recipe.content.steps,
       createdAt: recipe.createdAt,
       updatedAt: recipe.updatedAt,
       lines: recipe.content.lines.map((line) => ({
-        ingredient: { id: line.ingredientId, name: line.ingredientId, category: "other" as const },
+        ingredient: {
+          id: line.ingredientId,
+          name: line.ingredientId,
+          category: "other" as const,
+          unit: null,
+          parentId: null,
+          cuisines: [],
+          dietaryClass: null,
+          allergens: [],
+        },
         amount: line.amount,
         unit: line.unit,
         note: line.note,

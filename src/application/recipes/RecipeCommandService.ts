@@ -4,6 +4,7 @@ import type { IngredientRepository } from "../../domain/ingredients/IngredientRe
 import { DomainError } from "../../domain/errors/DomainError";
 import { Recipe, type RecipeContent } from "../../domain/recipes/Recipe";
 import type { RecipeRepository } from "../../domain/recipes/RecipeRepository";
+import { unitFamily, type Unit } from "../../domain/recipes/Unit";
 import type { AuthUser } from "../auth/AuthUser";
 import type { RecipeImportSource } from "../shared/RecipeImportSource";
 import { ForbiddenError, NotFoundError } from "../shared/errors";
@@ -24,21 +25,24 @@ export class RecipeCommandService {
   ) {}
 
   async create(request: CreateRecipeRequest, user: AuthUser): Promise<RecipeDto> {
-    const content = RecipeMapper.toContent(request);
-    await this.requireIngredients(content.lines);
-    const recipe = Recipe.create({ id: randomUUID(), authorId: user.id, content, now: new Date() });
+    const recipe = Recipe.create({
+      id: randomUUID(),
+      authorId: user.id,
+      content: RecipeMapper.toContent(request),
+      now: new Date(),
+    });
+    await this.requireIngredients(recipe.content);
     return this.store(recipe);
   }
 
   async update(id: string, request: UpdateRecipeRequest, user: AuthUser): Promise<RecipeDto> {
     const recipe = await this.requireChangeable(id, user);
-    const { ingredients, ...fields } = request;
+    const { ingredients, steps, ...fields } = request;
     const changes: Partial<RecipeContent> = { ...fields };
-    if (ingredients !== undefined) {
-      changes.lines = RecipeMapper.toLines(ingredients);
-      await this.requireIngredients(changes.lines);
-    }
+    if (ingredients !== undefined) changes.lines = RecipeMapper.toLines(ingredients);
+    if (steps !== undefined) changes.steps = RecipeMapper.toSteps(steps);
     recipe.update(changes, new Date());
+    if (ingredients !== undefined || steps !== undefined) await this.requireIngredients(recipe.content);
     return this.store(recipe);
   }
 
@@ -85,8 +89,11 @@ export class RecipeCommandService {
         servings: null,
         totalTimeMinutes: null,
         difficulty: null,
+        term: null,
+        cuisines: [],
         imageUrl: meal.imageUrl,
         lines,
+        steps: [],
       },
     });
     return this.store(recipe);
@@ -107,10 +114,25 @@ export class RecipeCommandService {
     return recipe;
   }
 
-  private async requireIngredients(lines: RecipeContent["lines"]): Promise<void> {
-    const ids = [...new Set(lines.map((line) => line.ingredientId))];
-    const found = await this.ingredients.findByIds(ids);
-    if (found.length !== ids.length) throw new DomainError("A recipe line refers to an unknown ingredient.");
+  /**
+   * The lines' ingredients exist (the steps can only use those), and every unit fits its
+   * ingredient's unit family: no grams of eggs if eggs are counted in pieces.
+   */
+  private async requireIngredients(content: Readonly<RecipeContent>): Promise<void> {
+    const ids = [...new Set(content.lines.map((line) => line.ingredientId))];
+    const found = new Map((await this.ingredients.findByIds(ids)).map((ingredient) => [ingredient.id, ingredient]));
+    if (found.size !== ids.length) throw new DomainError("A recipe line refers to an unknown ingredient.");
+
+    const measured: { ingredientId: string; unit: Unit | null }[] = [
+      ...content.lines,
+      ...content.steps.flatMap((step) => step.ingredients),
+    ];
+    for (const { ingredientId, unit } of measured) {
+      const ingredient = found.get(ingredientId)!;
+      if (unit !== null && ingredient.unit !== null && unitFamily(unit) !== unitFamily(ingredient.unit)) {
+        throw new DomainError(`"${unit}" doesn't fit ${ingredient.name}, which is measured in "${ingredient.unit}".`);
+      }
+    }
   }
 
   private async findOrCreateIngredient(name: string): Promise<Ingredient> {

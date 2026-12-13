@@ -1,5 +1,7 @@
+import { randomUUID } from "node:crypto";
 import type { RecipeContent } from "../../domain/recipes/Recipe";
-import type { CreateRecipeRequest, RecipeDto, RecipeIngredientInput, RecipeSummaryDto } from "./dto";
+import { IngredientMapper } from "../ingredients/IngredientMapper";
+import type { CreateRecipeRequest, RecipeDto, RecipeIngredientInput, RecipeStepInput, RecipeSummaryDto } from "./dto";
 import type { RecipeDetails, RecipeSummary } from "./RecipeReadRepository";
 
 /** Converts between recipe read models, requests and DTOs. */
@@ -23,13 +25,27 @@ export const RecipeMapper = {
     return {
       ...RecipeMapper.toSummaryDto(details),
       instructions: details.instructions,
+      term: details.term,
+      cuisines: details.cuisines,
       ingredients: details.lines.map((line) => ({
-        ingredient: { id: line.ingredient.id, name: line.ingredient.name, category: line.ingredient.category },
+        ingredient: IngredientMapper.fromData(line.ingredient),
         amount: line.amount,
         unit: line.unit,
         note: line.note,
         isOptional: line.isOptional,
         group: line.group,
+      })),
+      steps: details.steps.map((step) => ({
+        id: step.id,
+        description: step.description,
+        tips: step.tips,
+        activeSeconds: step.activeSeconds,
+        waitingSeconds: step.waitingSeconds,
+        ingredients: step.ingredients.map((ingredient) => ({
+          ingredientId: ingredient.ingredientId,
+          amount: ingredient.amount,
+          unit: ingredient.unit,
+        })),
       })),
       createdAt: details.createdAt.toISOString(),
       updatedAt: details.updatedAt.toISOString(),
@@ -39,14 +55,33 @@ export const RecipeMapper = {
   toContent(request: CreateRecipeRequest): RecipeContent {
     return {
       title: request.title,
-      instructions: request.instructions,
+      instructions: request.instructions ?? null,
       description: request.description ?? null,
       servings: request.servings ?? null,
       totalTimeMinutes: request.totalTimeMinutes ?? null,
       difficulty: request.difficulty ?? null,
+      term: request.term ?? null,
+      cuisines: request.cuisines ?? [],
       imageUrl: request.imageUrl ?? null,
       lines: RecipeMapper.toLines(request.ingredients),
+      steps: RecipeMapper.toSteps(request.steps ?? []),
     };
+  },
+
+  /** New steps get new IDs: a sent list replaces the recipe's steps. */
+  toSteps(inputs: RecipeStepInput[]): RecipeContent["steps"] {
+    return inputs.map((input) => ({
+      id: randomUUID(),
+      description: input.description,
+      tips: input.tips ?? null,
+      activeSeconds: input.activeSeconds ?? null,
+      waitingSeconds: input.waitingSeconds ?? null,
+      ingredients: (input.ingredients ?? []).map((ingredient) => ({
+        ingredientId: ingredient.ingredientId,
+        amount: ingredient.amount ?? null,
+        unit: ingredient.unit ?? null,
+      })),
+    }));
   },
 
   toLines(inputs: RecipeIngredientInput[]): RecipeContent["lines"] {

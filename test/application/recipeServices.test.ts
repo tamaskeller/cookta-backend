@@ -71,6 +71,18 @@ describe("RecipeCommandService", () => {
     assert.equal(cache.invalidations, 1);
   });
 
+  it("rejects a unit from another family than the ingredient's", async () => {
+    ingredients.items.set(onion.id, Ingredient.create({ id: onion.id, name: "Onion", unit: "piece" }));
+    await assert.rejects(commands().create({ ...soup, ingredients: [{ ingredientId: onion.id, amount: 200, unit: "g" }] }, author), DomainError);
+    const withStep = {
+      ...soup,
+      steps: [{ description: "Chop.", ingredients: [{ ingredientId: onion.id, amount: 1, unit: "clove" as const }] }],
+    };
+    await assert.rejects(commands().create(withStep, author), DomainError);
+    const dto = await commands().create({ ...soup, steps: [{ description: "Chop.", activeSeconds: 60 }] }, author);
+    assert.equal(dto.steps.length, 1);
+  });
+
   it("rejects a line with an unknown ingredient", async () => {
     const request = { ...soup, ingredients: [{ ingredientId: "00000000-0000-4000-8000-000000000000" }] };
     await assert.rejects(commands().create(request, author), DomainError);
