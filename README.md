@@ -2,7 +2,9 @@
 
 The recipe-sharing backend of the Cookta cooking app: a REST API built with Express and TypeScript, using PostgreSQL (TypeORM) and Redis. Users share and rate recipes, add ingredients to a shared list and import recipes from TheMealDB. Admins moderate the content.
 
-The design document is in [`docs/`](docs/).
+The design document is in [`docs/`](docs/), as two PDFs with the same content:
+- `design-vN.pdf`: the compact version, sized to the course's 6–8 pages;
+- the `-extended` PDF next to it: the same text in a roomier layout (larger type, a contents list, landscape diagrams), for easier reading.
 
 ## Requirements
 
