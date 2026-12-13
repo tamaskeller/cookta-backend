@@ -1,0 +1,2238 @@
+[
+  {
+    "id": "onion",
+    "name": "Onion",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "red-onion",
+    "name": "Red onion",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "shallot",
+    "name": "Shallot",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "french"
+    ]
+  },
+  {
+    "id": "carrot",
+    "name": "Carrot",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "parsnip",
+    "name": "Parsnip",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "celery-stalk",
+    "name": "Celery stalk",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "celery"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "tomato",
+    "name": "Tomato",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "hungarian-wax-pepper",
+    "name": "Hungarian wax pepper",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "hungarian"
+    ]
+  },
+  {
+    "id": "chili-pepper",
+    "name": "Chili pepper",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "cucumber",
+    "name": "Cucumber",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "zucchini",
+    "name": "Zucchini",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "mediterranean"
+    ]
+  },
+  {
+    "id": "eggplant",
+    "name": "Eggplant",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "mediterranean"
+    ]
+  },
+  {
+    "id": "leek",
+    "name": "Leek",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "spring-onion",
+    "name": "Spring onion",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "eastAsian"
+    ]
+  },
+  {
+    "id": "kohlrabi",
+    "name": "Kohlrabi",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "centralEuropean",
+      "hungarian"
+    ]
+  },
+  {
+    "id": "beetroot",
+    "name": "Beetroot",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "centralEuropean",
+      "hungarian"
+    ]
+  },
+  {
+    "id": "lettuce",
+    "name": "Lettuce",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "garlic",
+    "name": "Garlic",
+    "category": "vegetables",
+    "unit": "clove",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "potato",
+    "name": "Potato",
+    "category": "vegetables",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "sweet-potato",
+    "name": "Sweet potato",
+    "category": "vegetables",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "celeriac",
+    "name": "Celeriac",
+    "category": "vegetables",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "celery"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "cherry-tomatoes",
+    "name": "Cherry tomatoes",
+    "category": "vegetables",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "cabbage",
+    "name": "Cabbage",
+    "category": "vegetables",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "spinach",
+    "name": "Spinach",
+    "category": "vegetables",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "broccoli",
+    "name": "Broccoli",
+    "category": "vegetables",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "cauliflower",
+    "name": "Cauliflower",
+    "category": "vegetables",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "mushrooms",
+    "name": "Mushrooms",
+    "category": "vegetables",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "green-peas",
+    "name": "Green peas",
+    "category": "vegetables",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "green-beans",
+    "name": "Green beans",
+    "category": "vegetables",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "sweet-corn",
+    "name": "Sweet corn",
+    "category": "vegetables",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "pumpkin",
+    "name": "Pumpkin",
+    "category": "vegetables",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "lemon",
+    "name": "Lemon",
+    "category": "fruit",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "lime",
+    "name": "Lime",
+    "category": "fruit",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "mexican",
+      "southeastAsian"
+    ]
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "category": "fruit",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "category": "fruit",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "category": "fruit",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "pear",
+    "name": "Pear",
+    "category": "fruit",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "avocado",
+    "name": "Avocado",
+    "category": "fruit",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "mexican"
+    ]
+  },
+  {
+    "id": "strawberries",
+    "name": "Strawberries",
+    "category": "fruit",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "blueberries",
+    "name": "Blueberries",
+    "category": "fruit",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "raspberries",
+    "name": "Raspberries",
+    "category": "fruit",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "sour-cherries",
+    "name": "Sour cherries",
+    "category": "fruit",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "plums",
+    "name": "Plums",
+    "category": "fruit",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "apricots",
+    "name": "Apricots",
+    "category": "fruit",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "raisins",
+    "name": "Raisins",
+    "category": "fruit",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "egg",
+    "name": "Egg",
+    "category": "dairyAndEggs",
+    "unit": "piece",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "eggs"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "milk",
+    "name": "Milk",
+    "category": "dairyAndEggs",
+    "unit": "milliliter",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "heavy-cream",
+    "name": "Heavy cream",
+    "category": "dairyAndEggs",
+    "unit": "milliliter",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "butter",
+    "name": "Butter",
+    "category": "dairyAndEggs",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "sour-cream",
+    "name": "Sour cream",
+    "category": "dairyAndEggs",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk"
+    ],
+    "cuisines": [
+      "hungarian"
+    ]
+  },
+  {
+    "id": "cream-cheese",
+    "name": "Cream cheese",
+    "category": "dairyAndEggs",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "turo",
+    "name": "Túró (farmer's cheese)",
+    "category": "dairyAndEggs",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk"
+    ],
+    "cuisines": [
+      "hungarian"
+    ]
+  },
+  {
+    "id": "cheddar",
+    "name": "Cheddar",
+    "category": "dairyAndEggs",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk"
+    ],
+    "cuisines": [
+      "american"
+    ]
+  },
+  {
+    "id": "mozzarella",
+    "name": "Mozzarella",
+    "category": "dairyAndEggs",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk"
+    ],
+    "cuisines": [
+      "italian"
+    ]
+  },
+  {
+    "id": "parmesan",
+    "name": "Parmesan",
+    "category": "dairyAndEggs",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk"
+    ],
+    "cuisines": [
+      "italian"
+    ]
+  },
+  {
+    "id": "feta",
+    "name": "Feta",
+    "category": "dairyAndEggs",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk"
+    ],
+    "cuisines": [
+      "mediterranean"
+    ]
+  },
+  {
+    "id": "trappista-cheese",
+    "name": "Trappista cheese",
+    "category": "dairyAndEggs",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk"
+    ],
+    "cuisines": [
+      "hungarian"
+    ]
+  },
+  {
+    "id": "ricotta",
+    "name": "Ricotta",
+    "category": "dairyAndEggs",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk"
+    ],
+    "cuisines": [
+      "italian"
+    ]
+  },
+  {
+    "id": "plain-yogurt",
+    "name": "Plain yogurt",
+    "category": "dairyAndEggs",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "mascarpone",
+    "name": "Mascarpone",
+    "category": "dairyAndEggs",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk"
+    ],
+    "cuisines": [
+      "italian"
+    ]
+  },
+  {
+    "id": "chicken-breast",
+    "name": "Chicken breast",
+    "category": "meat",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "chicken-thighs",
+    "name": "Chicken thighs",
+    "category": "meat",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "ground-beef",
+    "name": "Ground beef",
+    "category": "meat",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "beef-shin",
+    "name": "Beef shin",
+    "category": "meat",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "beef-sirloin",
+    "name": "Beef sirloin",
+    "category": "meat",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "pork-shoulder",
+    "name": "Pork shoulder",
+    "category": "meat",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "pork-chops",
+    "name": "Pork chops",
+    "category": "meat",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "ground-pork",
+    "name": "Ground pork",
+    "category": "meat",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "smoked-bacon",
+    "name": "Smoked bacon",
+    "category": "meat",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "kolbasz",
+    "name": "Kolbász (Hungarian sausage)",
+    "category": "meat",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": [
+      "hungarian"
+    ]
+  },
+  {
+    "id": "ham",
+    "name": "Ham",
+    "category": "meat",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "turkey-breast",
+    "name": "Turkey breast",
+    "category": "meat",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "lamb-shoulder",
+    "name": "Lamb shoulder",
+    "category": "meat",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "whole-chicken",
+    "name": "Whole chicken",
+    "category": "meat",
+    "unit": "piece",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "duck-legs",
+    "name": "Duck legs",
+    "category": "meat",
+    "unit": "piece",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "salmon-fillet",
+    "name": "Salmon fillet",
+    "category": "fishAndSeafood",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [
+      "fish"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "cod-fillet",
+    "name": "Cod fillet",
+    "category": "fishAndSeafood",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [
+      "fish"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "carp",
+    "name": "Carp",
+    "category": "fishAndSeafood",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [
+      "fish"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "shrimp",
+    "name": "Shrimp",
+    "category": "fishAndSeafood",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [
+      "crustaceans"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "mussels",
+    "name": "Mussels",
+    "category": "fishAndSeafood",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [
+      "molluscs"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "rice",
+    "name": "Rice",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "eastAsian"
+    ]
+  },
+  {
+    "id": "spaghetti",
+    "name": "Spaghetti",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": [
+      "italian"
+    ]
+  },
+  {
+    "id": "penne",
+    "name": "Penne",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": [
+      "italian"
+    ]
+  },
+  {
+    "id": "egg-noodles",
+    "name": "Egg noodles",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "eggs",
+      "gluten"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "lasagna-sheets",
+    "name": "Lasagna sheets",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": [
+      "italian"
+    ]
+  },
+  {
+    "id": "wide-egg-noodles",
+    "name": "Wide egg noodles",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "eggs",
+      "gluten"
+    ],
+    "cuisines": [
+      "hungarian"
+    ]
+  },
+  {
+    "id": "couscous",
+    "name": "Couscous",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": [
+      "middleEastern"
+    ]
+  },
+  {
+    "id": "rolled-oats",
+    "name": "Rolled oats",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "quinoa",
+    "name": "Quinoa",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "breadcrumbs",
+    "name": "Breadcrumbs",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "red-lentils",
+    "name": "Red lentils",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "indian"
+    ]
+  },
+  {
+    "id": "dried-white-beans",
+    "name": "Dried white beans",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "cornmeal",
+    "name": "Cornmeal",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "mexican"
+    ]
+  },
+  {
+    "id": "bread",
+    "name": "Bread",
+    "category": "grainsAndLegumes",
+    "unit": "slice",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "tortillas",
+    "name": "Tortillas",
+    "category": "grainsAndLegumes",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": [
+      "mexican"
+    ]
+  },
+  {
+    "id": "granulated-sugar",
+    "name": "Granulated sugar",
+    "category": "baking",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "powdered-sugar",
+    "name": "Powdered sugar",
+    "category": "baking",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "brown-sugar",
+    "name": "Brown sugar",
+    "category": "baking",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "american"
+    ]
+  },
+  {
+    "id": "vanilla-sugar",
+    "name": "Vanilla sugar",
+    "category": "baking",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "dry-yeast",
+    "name": "Dry yeast",
+    "category": "baking",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "fresh-yeast",
+    "name": "Fresh yeast",
+    "category": "baking",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "cocoa-powder",
+    "name": "Cocoa powder",
+    "category": "baking",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "dark-chocolate",
+    "name": "Dark chocolate",
+    "category": "baking",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "gelatin",
+    "name": "Gelatin",
+    "category": "baking",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "puff-pastry",
+    "name": "Puff pastry",
+    "category": "baking",
+    "unit": "gram",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "gluten",
+      "milk"
+    ],
+    "cuisines": [
+      "french"
+    ]
+  },
+  {
+    "id": "vanilla-extract",
+    "name": "Vanilla extract",
+    "category": "baking",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "baking-powder",
+    "name": "Baking powder",
+    "category": "baking",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "baking-soda",
+    "name": "Baking soda",
+    "category": "baking",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "cornstarch",
+    "name": "Cornstarch",
+    "category": "baking",
+    "unit": "tablespoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "salt",
+    "name": "Salt",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "black-pepper",
+    "name": "Black pepper",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "caraway-seeds",
+    "name": "Caraway seeds",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "centralEuropean",
+      "hungarian"
+    ]
+  },
+  {
+    "id": "ground-cumin",
+    "name": "Ground cumin",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "indian",
+      "middleEastern"
+    ]
+  },
+  {
+    "id": "dried-marjoram",
+    "name": "Dried marjoram",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "centralEuropean",
+      "hungarian"
+    ]
+  },
+  {
+    "id": "dried-oregano",
+    "name": "Dried oregano",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "italian",
+      "mediterranean"
+    ]
+  },
+  {
+    "id": "dried-thyme",
+    "name": "Dried thyme",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "french"
+    ]
+  },
+  {
+    "id": "dried-rosemary",
+    "name": "Dried rosemary",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "mediterranean"
+    ]
+  },
+  {
+    "id": "ground-cinnamon",
+    "name": "Cinnamon",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "chili-flakes",
+    "name": "Chili flakes",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "garlic-powder",
+    "name": "Garlic powder",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "curry-powder",
+    "name": "Curry powder",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "indian",
+      "southeastAsian"
+    ]
+  },
+  {
+    "id": "ground-turmeric",
+    "name": "Ground turmeric",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "indian"
+    ]
+  },
+  {
+    "id": "ground-nutmeg",
+    "name": "Ground nutmeg",
+    "category": "herbsAndSpices",
+    "unit": "pinch",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "ground-cloves",
+    "name": "Ground cloves",
+    "category": "herbsAndSpices",
+    "unit": "pinch",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "bay-leaf",
+    "name": "Bay leaf",
+    "category": "herbsAndSpices",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "fresh-dill",
+    "name": "Fresh dill",
+    "category": "herbsAndSpices",
+    "unit": "bunch",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "centralEuropean",
+      "hungarian"
+    ]
+  },
+  {
+    "id": "fresh-parsley",
+    "name": "Fresh parsley",
+    "category": "herbsAndSpices",
+    "unit": "bunch",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "fresh-basil",
+    "name": "Fresh basil",
+    "category": "herbsAndSpices",
+    "unit": "bunch",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "italian"
+    ]
+  },
+  {
+    "id": "fresh-cilantro",
+    "name": "Fresh cilantro",
+    "category": "herbsAndSpices",
+    "unit": "bunch",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "indian",
+      "mexican",
+      "southeastAsian"
+    ]
+  },
+  {
+    "id": "fresh-chives",
+    "name": "Fresh chives",
+    "category": "herbsAndSpices",
+    "unit": "bunch",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "fresh-ginger",
+    "name": "Fresh ginger",
+    "category": "herbsAndSpices",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "eastAsian",
+      "indian"
+    ]
+  },
+  {
+    "id": "olive-oil",
+    "name": "Olive oil",
+    "category": "oilsAndFats",
+    "unit": "tablespoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "mediterranean"
+    ]
+  },
+  {
+    "id": "sesame-oil",
+    "name": "Sesame oil",
+    "category": "oilsAndFats",
+    "unit": "tablespoon",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "sesame"
+    ],
+    "cuisines": [
+      "eastAsian"
+    ]
+  },
+  {
+    "id": "vegetable-oil",
+    "name": "Vegetable oil",
+    "category": "oilsAndFats",
+    "unit": "milliliter",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "lard",
+    "name": "Lard",
+    "category": "oilsAndFats",
+    "unit": "gram",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": [
+      "hungarian"
+    ]
+  },
+  {
+    "id": "soy-sauce",
+    "name": "Soy sauce",
+    "category": "condimentsAndSauces",
+    "unit": "tablespoon",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten",
+      "soybeans"
+    ],
+    "cuisines": [
+      "eastAsian"
+    ]
+  },
+  {
+    "id": "balsamic-vinegar",
+    "name": "Balsamic vinegar",
+    "category": "condimentsAndSauces",
+    "unit": "tablespoon",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "sulphites"
+    ],
+    "cuisines": [
+      "italian"
+    ]
+  },
+  {
+    "id": "ketchup",
+    "name": "Ketchup",
+    "category": "condimentsAndSauces",
+    "unit": "tablespoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "american"
+    ]
+  },
+  {
+    "id": "mayonnaise",
+    "name": "Mayonnaise",
+    "category": "condimentsAndSauces",
+    "unit": "tablespoon",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "eggs"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "honey",
+    "name": "Honey",
+    "category": "condimentsAndSauces",
+    "unit": "tablespoon",
+    "dietaryClass": "vegetarian",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "maple-syrup",
+    "name": "Maple syrup",
+    "category": "condimentsAndSauces",
+    "unit": "tablespoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "american"
+    ]
+  },
+  {
+    "id": "tomato-paste",
+    "name": "Tomato paste",
+    "category": "condimentsAndSauces",
+    "unit": "tablespoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "pesto",
+    "name": "Pesto",
+    "category": "condimentsAndSauces",
+    "unit": "tablespoon",
+    "dietaryClass": "vegetarian",
+    "allergens": [
+      "milk",
+      "treeNuts"
+    ],
+    "cuisines": [
+      "italian"
+    ]
+  },
+  {
+    "id": "apricot-jam",
+    "name": "Apricot jam",
+    "category": "condimentsAndSauces",
+    "unit": "tablespoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "peanut-butter",
+    "name": "Peanut butter",
+    "category": "condimentsAndSauces",
+    "unit": "tablespoon",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "peanuts"
+    ],
+    "cuisines": [
+      "american"
+    ]
+  },
+  {
+    "id": "mustard",
+    "name": "Mustard",
+    "category": "condimentsAndSauces",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "mustard"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "worcestershire-sauce",
+    "name": "Worcestershire sauce",
+    "category": "condimentsAndSauces",
+    "unit": "teaspoon",
+    "dietaryClass": "meatOrFish",
+    "allergens": [
+      "fish"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "hot-sauce",
+    "name": "Hot sauce",
+    "category": "condimentsAndSauces",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "hungarian-paprika-paste",
+    "name": "Hungarian paprika paste",
+    "category": "condimentsAndSauces",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "hungarian"
+    ]
+  },
+  {
+    "id": "chopped-tomatoes",
+    "name": "Chopped tomatoes",
+    "category": "cannedAndJarred",
+    "unit": "can",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "coconut-milk",
+    "name": "Coconut milk",
+    "category": "cannedAndJarred",
+    "unit": "can",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "indian",
+      "southeastAsian"
+    ]
+  },
+  {
+    "id": "canned-tuna",
+    "name": "Canned tuna",
+    "category": "cannedAndJarred",
+    "unit": "can",
+    "dietaryClass": "meatOrFish",
+    "allergens": [
+      "fish"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "chickpeas",
+    "name": "Chickpeas",
+    "category": "cannedAndJarred",
+    "unit": "can",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "middleEastern"
+    ]
+  },
+  {
+    "id": "kidney-beans",
+    "name": "Kidney beans",
+    "category": "cannedAndJarred",
+    "unit": "can",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "mexican"
+    ]
+  },
+  {
+    "id": "passata",
+    "name": "Passata",
+    "category": "cannedAndJarred",
+    "unit": "milliliter",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "chicken-stock",
+    "name": "Chicken stock",
+    "category": "cannedAndJarred",
+    "unit": "milliliter",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "vegetable-stock",
+    "name": "Vegetable stock",
+    "category": "cannedAndJarred",
+    "unit": "milliliter",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "beef-stock",
+    "name": "Beef stock",
+    "category": "cannedAndJarred",
+    "unit": "milliliter",
+    "dietaryClass": "meatOrFish",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "sauerkraut",
+    "name": "Sauerkraut",
+    "category": "cannedAndJarred",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "centralEuropean",
+      "hungarian"
+    ]
+  },
+  {
+    "id": "olives",
+    "name": "Olives",
+    "category": "cannedAndJarred",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "mediterranean"
+    ]
+  },
+  {
+    "id": "pickled-cucumbers",
+    "name": "Pickled cucumbers",
+    "category": "cannedAndJarred",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "capers",
+    "name": "Capers",
+    "category": "cannedAndJarred",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "mediterranean"
+    ]
+  },
+  {
+    "id": "walnuts",
+    "name": "Walnuts",
+    "category": "nutsAndSeeds",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "treeNuts"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "almonds",
+    "name": "Almonds",
+    "category": "nutsAndSeeds",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "treeNuts"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "hazelnuts",
+    "name": "Hazelnuts",
+    "category": "nutsAndSeeds",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "treeNuts"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "poppy-seeds",
+    "name": "Poppy seeds",
+    "category": "nutsAndSeeds",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "centralEuropean",
+      "hungarian"
+    ]
+  },
+  {
+    "id": "sunflower-seeds",
+    "name": "Sunflower seeds",
+    "category": "nutsAndSeeds",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "pine-nuts",
+    "name": "Pine nuts",
+    "category": "nutsAndSeeds",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "treeNuts"
+    ],
+    "cuisines": [
+      "italian"
+    ]
+  },
+  {
+    "id": "sesame-seeds",
+    "name": "Sesame seeds",
+    "category": "nutsAndSeeds",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "sesame"
+    ],
+    "cuisines": [
+      "middleEastern"
+    ]
+  },
+  {
+    "id": "white-wine",
+    "name": "White wine",
+    "category": "beverages",
+    "unit": "milliliter",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "sulphites"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "red-wine",
+    "name": "Red wine",
+    "category": "beverages",
+    "unit": "milliliter",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "sulphites"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "beer",
+    "name": "Beer",
+    "category": "beverages",
+    "unit": "milliliter",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "sparkling-water",
+    "name": "Sparkling water",
+    "category": "beverages",
+    "unit": "milliliter",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "espresso",
+    "name": "Espresso",
+    "category": "beverages",
+    "unit": "milliliter",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "light-dry-malt-extract",
+    "name": "Light dry malt extract",
+    "category": "brewing",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "liquid-malt-extract",
+    "name": "Liquid malt extract",
+    "category": "brewing",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "pale-ale-malt",
+    "name": "Pale ale malt",
+    "category": "brewing",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "crystal-malt",
+    "name": "Crystal malt",
+    "category": "brewing",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "priming-sugar",
+    "name": "Priming sugar",
+    "category": "brewing",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "ale-yeast",
+    "name": "Ale yeast (packet)",
+    "category": "brewing",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "lager-yeast",
+    "name": "Lager yeast (packet)",
+    "category": "brewing",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "paprika",
+    "name": "Paprika",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "hungarian"
+    ]
+  },
+  {
+    "id": "wheat-flour",
+    "name": "Wheat flour",
+    "category": "baking",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "vinegar",
+    "name": "Vinegar",
+    "category": "condimentsAndSauces",
+    "unit": "tablespoon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "bell-pepper",
+    "name": "Bell pepper",
+    "category": "vegetables",
+    "unit": "piece",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "hops",
+    "name": "Hops",
+    "category": "brewing",
+    "unit": "gram",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "red-bell-pepper",
+    "name": "Red bell pepper",
+    "category": "vegetables",
+    "unit": "piece",
+    "parentId": "bell-pepper",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "green-bell-pepper",
+    "name": "Green bell pepper",
+    "category": "vegetables",
+    "unit": "piece",
+    "parentId": "bell-pepper",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "arborio-rice",
+    "name": "Arborio rice",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "parentId": "rice",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "italian"
+    ]
+  },
+  {
+    "id": "all-purpose-flour",
+    "name": "All-purpose flour",
+    "category": "baking",
+    "unit": "gram",
+    "parentId": "wheat-flour",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "bread-flour",
+    "name": "Bread flour",
+    "category": "baking",
+    "unit": "gram",
+    "parentId": "wheat-flour",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "whole-wheat-flour",
+    "name": "Whole wheat flour",
+    "category": "baking",
+    "unit": "gram",
+    "parentId": "wheat-flour",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "gluten"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "hot-paprika",
+    "name": "Hot paprika",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "parentId": "paprika",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "hungarian"
+    ]
+  },
+  {
+    "id": "smoked-paprika",
+    "name": "Smoked paprika",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "parentId": "paprika",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "mediterranean"
+    ]
+  },
+  {
+    "id": "sweet-paprika",
+    "name": "Sweet paprika",
+    "category": "herbsAndSpices",
+    "unit": "tablespoon",
+    "parentId": "paprika",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "hungarian"
+    ]
+  },
+  {
+    "id": "sunflower-oil",
+    "name": "Sunflower oil",
+    "category": "oilsAndFats",
+    "unit": "tablespoon",
+    "parentId": "vegetable-oil",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "white-wine-vinegar",
+    "name": "White wine vinegar",
+    "category": "condimentsAndSauces",
+    "unit": "tablespoon",
+    "parentId": "vinegar",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "sulphites"
+    ],
+    "cuisines": []
+  },
+  {
+    "id": "apple-cider-vinegar",
+    "name": "Apple cider vinegar",
+    "category": "condimentsAndSauces",
+    "unit": "tablespoon",
+    "parentId": "vinegar",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "dijon-mustard",
+    "name": "Dijon mustard",
+    "category": "condimentsAndSauces",
+    "unit": "teaspoon",
+    "parentId": "mustard",
+    "dietaryClass": "plantBased",
+    "allergens": [
+      "mustard"
+    ],
+    "cuisines": [
+      "french"
+    ]
+  },
+  {
+    "id": "cascade-hops",
+    "name": "Cascade hops",
+    "category": "brewing",
+    "unit": "gram",
+    "parentId": "hops",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "saaz-hops",
+    "name": "Saaz hops",
+    "category": "brewing",
+    "unit": "gram",
+    "parentId": "hops",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "ceylon-cinnamon",
+    "name": "Ceylon cinnamon",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "parentId": "ground-cinnamon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "cassia-cinnamon",
+    "name": "Cassia cinnamon",
+    "category": "herbsAndSpices",
+    "unit": "teaspoon",
+    "parentId": "ground-cinnamon",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "mexican-chili-pepper",
+    "name": "Mexican chili pepper",
+    "category": "vegetables",
+    "unit": "piece",
+    "parentId": "chili-pepper",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "mexican"
+    ]
+  },
+  {
+    "id": "asian-chili-pepper",
+    "name": "Asian chili pepper",
+    "category": "vegetables",
+    "unit": "piece",
+    "parentId": "chili-pepper",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "southeastAsian"
+    ]
+  },
+  {
+    "id": "hungarian-chili-pepper",
+    "name": "Hungarian chili pepper",
+    "category": "vegetables",
+    "unit": "piece",
+    "parentId": "chili-pepper",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "hungarian"
+    ]
+  },
+  {
+    "id": "basmati-rice",
+    "name": "Basmati rice",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "parentId": "rice",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "indian"
+    ]
+  },
+  {
+    "id": "jasmine-rice",
+    "name": "Jasmine rice",
+    "category": "grainsAndLegumes",
+    "unit": "gram",
+    "parentId": "rice",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "southeastAsian"
+    ]
+  },
+  {
+    "id": "yellow-bell-pepper",
+    "name": "Yellow bell pepper",
+    "category": "vegetables",
+    "unit": "piece",
+    "parentId": "bell-pepper",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": []
+  },
+  {
+    "id": "jalapeno",
+    "name": "Jalapeño",
+    "category": "vegetables",
+    "unit": "piece",
+    "parentId": "mexican-chili-pepper",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "mexican"
+    ]
+  },
+  {
+    "id": "serrano-pepper",
+    "name": "Serrano pepper",
+    "category": "vegetables",
+    "unit": "piece",
+    "parentId": "mexican-chili-pepper",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "mexican"
+    ]
+  },
+  {
+    "id": "birds-eye-chili",
+    "name": "Bird's eye chili",
+    "category": "vegetables",
+    "unit": "piece",
+    "parentId": "asian-chili-pepper",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "southeastAsian"
+    ]
+  },
+  {
+    "id": "hungarian-cherry-pepper",
+    "name": "Hungarian cherry pepper",
+    "category": "vegetables",
+    "unit": "piece",
+    "parentId": "hungarian-chili-pepper",
+    "dietaryClass": "plantBased",
+    "allergens": [],
+    "cuisines": [
+      "hungarian"
+    ]
+  }
+]

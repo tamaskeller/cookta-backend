@@ -334,7 +334,7 @@
           }
         },
         {
-          "name": "Search ingredients (finds Mushroom and Onion)",
+          "name": "Search ingredients (finds Mushrooms and Onion)",
           "event": [
             {
               "listen": "test",
@@ -342,10 +342,10 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
-                  "// The seeded recipe uses both, so later requests can rely on them being in use.",
+                  "// Catalog recipes use both (Gulyásleves uses Onion), so later requests can rely on them being in use.",
                   "const byName = (name) => pm.response.json().find((i) => i.name === name);",
-                  "pm.test(\"Seeded ingredients exist (run npm run seed)\", () => { pm.expect(byName(\"Mushroom\")).to.be.an(\"object\"); pm.expect(byName(\"Onion\")).to.be.an(\"object\"); });",
-                  "pm.collectionVariables.set(\"ingredientId\", byName(\"Mushroom\").id);",
+                  "pm.test(\"Seeded ingredients exist (run npm run seed)\", () => { pm.expect(byName(\"Mushrooms\")).to.be.an(\"object\"); pm.expect(byName(\"Onion\")).to.be.an(\"object\"); });",
+                  "pm.collectionVariables.set(\"ingredientId\", byName(\"Mushrooms\").id);",
                   "pm.collectionVariables.set(\"secondIngredientId\", byName(\"Onion\").id);"
                 ]
               }
@@ -613,7 +613,7 @@
           }
         },
         {
-          "name": "Delete an ingredient in use: Mushroom (409)",
+          "name": "Delete an ingredient in use: Mushrooms (409)",
           "event": [
             {
               "listen": "test",

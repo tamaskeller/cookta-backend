@@ -1,0 +1,1259 @@
+[
+  {
+    "id": "gulyas",
+    "title": "Gulyásleves",
+    "summary": "Hungary's hearty beef and paprika soup, slow-simmered with root vegetables.",
+    "servings": 6,
+    "difficulty": "medium",
+    "term": "short",
+    "totalTimeMinutes": null,
+    "cuisines": [
+      "hungarian"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "beef-shin",
+        "amount": 80,
+        "unit": "dekagram",
+        "note": "in 2 cm cubes"
+      },
+      {
+        "ingredientId": "onion",
+        "amount": 2,
+        "note": "finely chopped"
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": 2
+      },
+      {
+        "ingredientId": "lard",
+        "amount": 3,
+        "unit": "dekagram"
+      },
+      {
+        "ingredientId": "sweet-paprika",
+        "amount": 2
+      },
+      {
+        "ingredientId": "caraway-seeds",
+        "amount": 1
+      },
+      {
+        "ingredientId": "carrot",
+        "amount": 2
+      },
+      {
+        "ingredientId": "parsnip",
+        "amount": 1
+      },
+      {
+        "ingredientId": "potato",
+        "amount": 60,
+        "unit": "dekagram",
+        "note": "diced"
+      },
+      {
+        "ingredientId": "salt"
+      },
+      {
+        "ingredientId": "bread",
+        "amount": 6,
+        "optional": true,
+        "group": "To serve"
+      },
+      {
+        "ingredientId": "hungarian-paprika-paste",
+        "amount": 1,
+        "optional": true,
+        "group": "To serve"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Dice the beef into 2 cm cubes and finely chop the onions and garlic.",
+        "ingredients": [
+          {
+            "ingredientId": "beef-shin",
+            "amount": 80,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "onion",
+            "amount": 2,
+            "unit": "piece"
+          },
+          {
+            "ingredientId": "garlic",
+            "amount": 2,
+            "unit": "clove"
+          }
+        ],
+        "activeSeconds": 900,
+        "id": "gulyas-1"
+      },
+      {
+        "description": "Melt the lard and sweat the onions until soft and golden.",
+        "ingredients": [
+          {
+            "ingredientId": "lard",
+            "amount": 3,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "onion"
+          }
+        ],
+        "activeSeconds": 600,
+        "tips": "Low heat keeps the onions sweet instead of bitter.",
+        "id": "gulyas-2"
+      },
+      {
+        "description": "Take the pot off the heat and stir in the paprika and caraway.",
+        "ingredients": [
+          {
+            "ingredientId": "sweet-paprika",
+            "amount": 2,
+            "unit": "tablespoon"
+          },
+          {
+            "ingredientId": "caraway-seeds",
+            "amount": 1,
+            "unit": "teaspoon"
+          }
+        ],
+        "activeSeconds": 60,
+        "tips": "Paprika burns in seconds over a flame, which makes it bitter.",
+        "id": "gulyas-3"
+      },
+      {
+        "description": "Add the beef and garlic, brown briefly, then cover with water and simmer.",
+        "ingredients": [
+          {
+            "ingredientId": "beef-shin"
+          },
+          {
+            "ingredientId": "garlic"
+          }
+        ],
+        "activeSeconds": 300,
+        "waitingSeconds": 5100,
+        "tips": "Keep it at a gentle simmer so the meat stays tender.",
+        "id": "gulyas-4"
+      },
+      {
+        "description": "Add the diced carrots, parsnip and potatoes and cook until tender.",
+        "ingredients": [
+          {
+            "ingredientId": "carrot",
+            "amount": 2,
+            "unit": "piece"
+          },
+          {
+            "ingredientId": "parsnip",
+            "amount": 1,
+            "unit": "piece"
+          },
+          {
+            "ingredientId": "potato",
+            "amount": 60,
+            "unit": "dekagram"
+          }
+        ],
+        "activeSeconds": 300,
+        "waitingSeconds": 1200,
+        "id": "gulyas-5"
+      },
+      {
+        "description": "Season with salt and serve with fresh bread and paprika paste.",
+        "ingredients": [
+          {
+            "ingredientId": "salt"
+          },
+          {
+            "ingredientId": "bread"
+          },
+          {
+            "ingredientId": "hungarian-paprika-paste"
+          }
+        ],
+        "activeSeconds": 120,
+        "id": "gulyas-6"
+      }
+    ],
+    "updatedAt": "2026-10-01T12:00:00Z"
+  },
+  {
+    "id": "paprikas-csirke",
+    "title": "Paprikás csirke",
+    "summary": "Chicken braised in a creamy paprika sauce, traditionally served with nokedli.",
+    "servings": 4,
+    "difficulty": "medium",
+    "term": "short",
+    "totalTimeMinutes": null,
+    "cuisines": [
+      "hungarian"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "chicken-thighs",
+        "amount": 1,
+        "unit": "kilogram"
+      },
+      {
+        "ingredientId": "onion",
+        "amount": 1,
+        "note": "finely chopped"
+      },
+      {
+        "ingredientId": "sunflower-oil",
+        "amount": 2
+      },
+      {
+        "ingredientId": "sweet-paprika",
+        "amount": 2
+      },
+      {
+        "ingredientId": "tomato",
+        "amount": 1
+      },
+      {
+        "ingredientId": "hungarian-wax-pepper",
+        "amount": 1
+      },
+      {
+        "ingredientId": "sour-cream",
+        "amount": 20,
+        "unit": "dekagram",
+        "note": "at room temperature"
+      },
+      {
+        "ingredientId": "all-purpose-flour",
+        "amount": 1.5,
+        "unit": "dekagram"
+      },
+      {
+        "ingredientId": "salt"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Soften the chopped onion in the oil.",
+        "ingredients": [
+          {
+            "ingredientId": "onion",
+            "amount": 1,
+            "unit": "piece"
+          },
+          {
+            "ingredientId": "sunflower-oil",
+            "amount": 2,
+            "unit": "tablespoon"
+          }
+        ],
+        "activeSeconds": 120,
+        "waitingSeconds": 360,
+        "id": "paprikas-csirke-1"
+      },
+      {
+        "description": "Off the heat, stir in the paprika, then add the chicken, tomato and pepper.",
+        "ingredients": [
+          {
+            "ingredientId": "sweet-paprika",
+            "amount": 2,
+            "unit": "tablespoon"
+          },
+          {
+            "ingredientId": "chicken-thighs",
+            "amount": 1,
+            "unit": "kilogram"
+          },
+          {
+            "ingredientId": "tomato",
+            "amount": 1,
+            "unit": "piece"
+          },
+          {
+            "ingredientId": "hungarian-wax-pepper",
+            "amount": 1,
+            "unit": "piece"
+          }
+        ],
+        "activeSeconds": 180,
+        "id": "paprikas-csirke-2"
+      },
+      {
+        "description": "Add a splash of water, cover and braise.",
+        "ingredients": [],
+        "waitingSeconds": 2400,
+        "tips": "Turn the pieces halfway so they colour evenly.",
+        "id": "paprikas-csirke-3"
+      },
+      {
+        "description": "Whisk the sour cream with the flour, stir it into the sauce and simmer briefly.",
+        "ingredients": [
+          {
+            "ingredientId": "sour-cream",
+            "amount": 20,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "all-purpose-flour",
+            "amount": 1.5,
+            "unit": "dekagram"
+          }
+        ],
+        "activeSeconds": 180,
+        "tips": "Temper the cream with a little hot sauce first so it doesn't split.",
+        "id": "paprikas-csirke-4"
+      },
+      {
+        "description": "Season with salt.",
+        "ingredients": [
+          {
+            "ingredientId": "salt"
+          }
+        ],
+        "activeSeconds": 60,
+        "id": "paprikas-csirke-5"
+      }
+    ],
+    "updatedAt": "2026-10-02T12:00:00Z"
+  },
+  {
+    "id": "langos",
+    "title": "Lángos",
+    "summary": "Deep-fried potato dough topped with garlic, sour cream and cheese.",
+    "servings": 4,
+    "difficulty": "medium",
+    "term": "short",
+    "totalTimeMinutes": null,
+    "cuisines": [
+      "hungarian"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "all-purpose-flour",
+        "amount": 50,
+        "unit": "dekagram",
+        "group": "Dough"
+      },
+      {
+        "ingredientId": "potato",
+        "amount": 20,
+        "unit": "dekagram",
+        "group": "Dough"
+      },
+      {
+        "ingredientId": "dry-yeast",
+        "amount": 7,
+        "group": "Dough"
+      },
+      {
+        "ingredientId": "milk",
+        "amount": 2.5,
+        "unit": "deciliter",
+        "note": "lukewarm",
+        "group": "Dough"
+      },
+      {
+        "ingredientId": "salt",
+        "amount": 2,
+        "group": "Dough"
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": 5,
+        "unit": "deciliter",
+        "note": "for frying",
+        "group": "Dough"
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": 3,
+        "note": "crushed into a little water",
+        "group": "Topping"
+      },
+      {
+        "ingredientId": "sour-cream",
+        "amount": 20,
+        "unit": "dekagram",
+        "group": "Topping"
+      },
+      {
+        "ingredientId": "trappista-cheese",
+        "amount": 15,
+        "unit": "dekagram",
+        "note": "grated",
+        "group": "Topping"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Boil and mash the potatoes, then let them cool.",
+        "ingredients": [
+          {
+            "ingredientId": "potato",
+            "amount": 20,
+            "unit": "dekagram"
+          }
+        ],
+        "activeSeconds": 300,
+        "waitingSeconds": 1200,
+        "id": "langos-1"
+      },
+      {
+        "description": "Knead the flour, potato, yeast, warm milk and salt into a soft dough.",
+        "ingredients": [
+          {
+            "ingredientId": "all-purpose-flour",
+            "amount": 50,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "dry-yeast",
+            "amount": 7,
+            "unit": "gram"
+          },
+          {
+            "ingredientId": "milk",
+            "amount": 2.5,
+            "unit": "deciliter"
+          },
+          {
+            "ingredientId": "salt",
+            "amount": 2,
+            "unit": "teaspoon"
+          }
+        ],
+        "activeSeconds": 600,
+        "id": "langos-2"
+      },
+      {
+        "description": "Cover the dough and let it rise.",
+        "ingredients": [],
+        "waitingSeconds": 3600,
+        "tips": "A warm spot, like a switched-off oven with the light on, speeds this up.",
+        "id": "langos-3"
+      },
+      {
+        "description": "Stretch palm-sized pieces thin and fry them in hot oil until golden.",
+        "ingredients": [
+          {
+            "ingredientId": "vegetable-oil",
+            "amount": 5,
+            "unit": "deciliter"
+          }
+        ],
+        "activeSeconds": 1200,
+        "tips": "Oil at about 180 °C: a piece of dough should sizzle immediately.",
+        "id": "langos-4"
+      },
+      {
+        "description": "Brush with garlic water, then top with sour cream and grated cheese.",
+        "ingredients": [
+          {
+            "ingredientId": "garlic",
+            "amount": 3,
+            "unit": "clove"
+          },
+          {
+            "ingredientId": "sour-cream",
+            "amount": 20,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "trappista-cheese",
+            "amount": 15,
+            "unit": "dekagram"
+          }
+        ],
+        "activeSeconds": 300,
+        "id": "langos-5"
+      }
+    ],
+    "updatedAt": "2026-10-03T12:00:00Z"
+  },
+  {
+    "id": "turos-csusza",
+    "title": "Túrós csusza",
+    "summary": "Wide noodles tossed with túró, sour cream and crispy bacon. Cook the noodles, fry the diced bacon until crisp, toss the noodles in the bacon fat, then top with crumbled túró, sour cream and the bacon.",
+    "servings": 4,
+    "difficulty": "easy",
+    "term": "short",
+    "totalTimeMinutes": 30,
+    "cuisines": [
+      "hungarian"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "wide-egg-noodles",
+        "amount": 40,
+        "unit": "dekagram"
+      },
+      {
+        "ingredientId": "turo",
+        "amount": 25,
+        "unit": "dekagram",
+        "note": "crumbled"
+      },
+      {
+        "ingredientId": "sour-cream",
+        "amount": 20,
+        "unit": "dekagram"
+      },
+      {
+        "ingredientId": "smoked-bacon",
+        "amount": 15,
+        "unit": "dekagram",
+        "note": "diced"
+      },
+      {
+        "ingredientId": "salt"
+      },
+      {
+        "ingredientId": "fresh-dill",
+        "amount": 0.5,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "description": "Cook the noodles in plenty of salted boiling water until tender, then drain.",
+        "ingredients": [
+          {
+            "ingredientId": "wide-egg-noodles",
+            "amount": 40,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "salt"
+          }
+        ],
+        "activeSeconds": 120,
+        "waitingSeconds": 600,
+        "id": "turos-csusza-1"
+      },
+      {
+        "description": "Meanwhile, fry the diced bacon in a dry pan until crisp. Lift it out and keep the fat in the pan.",
+        "ingredients": [
+          {
+            "ingredientId": "smoked-bacon",
+            "amount": 15,
+            "unit": "dekagram"
+          }
+        ],
+        "activeSeconds": 420,
+        "id": "turos-csusza-2"
+      },
+      {
+        "description": "Toss the drained noodles in the bacon fat until coated and hot.",
+        "ingredients": [],
+        "activeSeconds": 120,
+        "id": "turos-csusza-3"
+      },
+      {
+        "description": "Top with the crumbled túró, the sour cream and the bacon, and scatter over the dill if you like.",
+        "ingredients": [
+          {
+            "ingredientId": "turo",
+            "amount": 25,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "sour-cream",
+            "amount": 20,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "fresh-dill",
+            "amount": 0.5,
+            "unit": "bunch"
+          }
+        ],
+        "activeSeconds": 120,
+        "tips": "Serve it straight away, while the noodles still warm the túró.",
+        "id": "turos-csusza-4"
+      }
+    ],
+    "updatedAt": "2026-10-04T12:00:00Z"
+  },
+  {
+    "id": "aglio-olio",
+    "title": "Spaghetti aglio e olio",
+    "summary": "A late-night classic: garlic, chilli, olive oil and parsley. Cook the spaghetti, gently fry sliced garlic and chilli in the oil until pale gold, toss in the pasta with a splash of its water and finish with parsley.",
+    "servings": 2,
+    "difficulty": "easy",
+    "term": "short",
+    "totalTimeMinutes": 20,
+    "cuisines": [
+      "italian"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "spaghetti",
+        "amount": 20,
+        "unit": "dekagram"
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": 4,
+        "note": "thinly sliced"
+      },
+      {
+        "ingredientId": "chili-flakes",
+        "amount": 0.5
+      },
+      {
+        "ingredientId": "olive-oil",
+        "amount": 5
+      },
+      {
+        "ingredientId": "fresh-parsley",
+        "amount": 0.5,
+        "optional": true,
+        "note": "chopped"
+      },
+      {
+        "ingredientId": "salt"
+      },
+      {
+        "ingredientId": "parmesan",
+        "amount": 3,
+        "unit": "dekagram",
+        "optional": true,
+        "note": "grated"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Cook the spaghetti in well-salted boiling water until al dente. Keep a cup of the pasta water before draining.",
+        "ingredients": [
+          {
+            "ingredientId": "spaghetti",
+            "amount": 20,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "salt"
+          }
+        ],
+        "activeSeconds": 60,
+        "waitingSeconds": 540,
+        "id": "aglio-olio-1"
+      },
+      {
+        "description": "Meanwhile, warm the oil over low heat and fry the garlic and chilli gently until the garlic is pale gold.",
+        "ingredients": [
+          {
+            "ingredientId": "olive-oil",
+            "amount": 5,
+            "unit": "tablespoon"
+          },
+          {
+            "ingredientId": "garlic",
+            "amount": 4,
+            "unit": "clove"
+          },
+          {
+            "ingredientId": "chili-flakes",
+            "amount": 0.5,
+            "unit": "teaspoon"
+          }
+        ],
+        "activeSeconds": 240,
+        "tips": "Keep the heat low: browned garlic turns bitter.",
+        "id": "aglio-olio-2"
+      },
+      {
+        "description": "Toss the spaghetti in the pan with a splash of the pasta water until glossy.",
+        "ingredients": [],
+        "activeSeconds": 120,
+        "id": "aglio-olio-3"
+      },
+      {
+        "description": "Finish with the parsley, and the parmesan if you like.",
+        "ingredients": [
+          {
+            "ingredientId": "fresh-parsley",
+            "amount": 0.5,
+            "unit": "bunch"
+          },
+          {
+            "ingredientId": "parmesan",
+            "amount": 3,
+            "unit": "dekagram"
+          }
+        ],
+        "activeSeconds": 60,
+        "id": "aglio-olio-4"
+      }
+    ],
+    "updatedAt": "2026-10-05T12:00:00Z"
+  },
+  {
+    "id": "shakshuka",
+    "title": "Shakshuka",
+    "summary": "Eggs poached in a spiced tomato and pepper sauce.",
+    "servings": 2,
+    "difficulty": "easy",
+    "term": "short",
+    "totalTimeMinutes": null,
+    "cuisines": [
+      "middleEastern",
+      "mediterranean"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "olive-oil",
+        "amount": 2
+      },
+      {
+        "ingredientId": "onion",
+        "amount": 1
+      },
+      {
+        "ingredientId": "red-bell-pepper",
+        "amount": 1,
+        "note": "sliced"
+      },
+      {
+        "ingredientId": "ground-cumin",
+        "amount": 1
+      },
+      {
+        "ingredientId": "smoked-paprika",
+        "amount": 1
+      },
+      {
+        "ingredientId": "chopped-tomatoes",
+        "amount": 1
+      },
+      {
+        "ingredientId": "egg",
+        "amount": 4
+      },
+      {
+        "ingredientId": "salt"
+      },
+      {
+        "ingredientId": "feta",
+        "amount": 5,
+        "unit": "dekagram",
+        "optional": true
+      },
+      {
+        "ingredientId": "fresh-cilantro",
+        "amount": 0.5,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "description": "Soften the onion and pepper in the oil.",
+        "ingredients": [
+          {
+            "ingredientId": "olive-oil",
+            "amount": 2,
+            "unit": "tablespoon"
+          },
+          {
+            "ingredientId": "onion",
+            "amount": 1,
+            "unit": "piece"
+          },
+          {
+            "ingredientId": "red-bell-pepper",
+            "amount": 1,
+            "unit": "piece"
+          }
+        ],
+        "activeSeconds": 120,
+        "waitingSeconds": 360,
+        "id": "shakshuka-1"
+      },
+      {
+        "description": "Add the spices, then the tomatoes, and simmer until thick.",
+        "ingredients": [
+          {
+            "ingredientId": "ground-cumin",
+            "amount": 1,
+            "unit": "teaspoon"
+          },
+          {
+            "ingredientId": "smoked-paprika",
+            "amount": 1,
+            "unit": "teaspoon"
+          },
+          {
+            "ingredientId": "chopped-tomatoes",
+            "amount": 1,
+            "unit": "can"
+          }
+        ],
+        "activeSeconds": 120,
+        "waitingSeconds": 480,
+        "id": "shakshuka-2"
+      },
+      {
+        "description": "Make four wells, crack in the eggs, cover and cook until the whites set.",
+        "ingredients": [
+          {
+            "ingredientId": "egg",
+            "amount": 4,
+            "unit": "piece"
+          }
+        ],
+        "activeSeconds": 120,
+        "waitingSeconds": 300,
+        "tips": "Take it off the heat while the yolks still wobble; they keep cooking.",
+        "id": "shakshuka-3"
+      },
+      {
+        "description": "Season with salt, crumble over the feta, scatter the cilantro and serve.",
+        "ingredients": [
+          {
+            "ingredientId": "salt"
+          },
+          {
+            "ingredientId": "feta",
+            "amount": 5,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "fresh-cilantro"
+          }
+        ],
+        "activeSeconds": 60,
+        "id": "shakshuka-4"
+      }
+    ],
+    "updatedAt": "2026-10-06T12:00:00Z"
+  },
+  {
+    "id": "palacsinta",
+    "title": "Palacsinta",
+    "summary": "Thin Hungarian pancakes, rolled with apricot jam.",
+    "servings": 4,
+    "difficulty": "easy",
+    "term": "short",
+    "totalTimeMinutes": null,
+    "cuisines": [
+      "hungarian",
+      "centralEuropean"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "all-purpose-flour",
+        "amount": 20,
+        "unit": "dekagram",
+        "group": "Batter"
+      },
+      {
+        "ingredientId": "egg",
+        "amount": 2,
+        "group": "Batter"
+      },
+      {
+        "ingredientId": "milk",
+        "amount": 4,
+        "unit": "deciliter",
+        "group": "Batter"
+      },
+      {
+        "ingredientId": "sparkling-water",
+        "amount": 1,
+        "unit": "deciliter",
+        "group": "Batter"
+      },
+      {
+        "ingredientId": "granulated-sugar",
+        "amount": 1.5,
+        "unit": "dekagram",
+        "group": "Batter"
+      },
+      {
+        "ingredientId": "salt",
+        "group": "Batter"
+      },
+      {
+        "ingredientId": "sunflower-oil",
+        "amount": 1,
+        "note": "for the pan",
+        "group": "Batter"
+      },
+      {
+        "ingredientId": "apricot-jam",
+        "amount": 8,
+        "group": "Filling"
+      },
+      {
+        "ingredientId": "powdered-sugar",
+        "amount": 2,
+        "unit": "dekagram",
+        "optional": true,
+        "group": "Filling"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Whisk the flour, eggs, milk, sugar and salt into a smooth batter, then thin it with the sparkling water.",
+        "ingredients": [
+          {
+            "ingredientId": "all-purpose-flour",
+            "amount": 20,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "egg",
+            "amount": 2,
+            "unit": "piece"
+          },
+          {
+            "ingredientId": "milk",
+            "amount": 4,
+            "unit": "deciliter"
+          },
+          {
+            "ingredientId": "granulated-sugar",
+            "amount": 1.5,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "salt"
+          },
+          {
+            "ingredientId": "sparkling-water",
+            "amount": 1,
+            "unit": "deciliter"
+          }
+        ],
+        "activeSeconds": 300,
+        "tips": "Sparkling water makes the pancakes lighter.",
+        "id": "palacsinta-1"
+      },
+      {
+        "description": "Let the batter rest.",
+        "ingredients": [],
+        "waitingSeconds": 1200,
+        "id": "palacsinta-2"
+      },
+      {
+        "description": "Fry thin pancakes in a lightly oiled pan.",
+        "ingredients": [
+          {
+            "ingredientId": "sunflower-oil",
+            "amount": 1,
+            "unit": "tablespoon"
+          }
+        ],
+        "activeSeconds": 1200,
+        "tips": "Pour, swirl and tip out any excess: the thinner, the better.",
+        "id": "palacsinta-3"
+      },
+      {
+        "description": "Spread with jam, roll up and dust with powdered sugar.",
+        "ingredients": [
+          {
+            "ingredientId": "apricot-jam",
+            "amount": 8,
+            "unit": "tablespoon"
+          },
+          {
+            "ingredientId": "powdered-sugar",
+            "amount": 2,
+            "unit": "dekagram"
+          }
+        ],
+        "activeSeconds": 300,
+        "id": "palacsinta-4"
+      }
+    ],
+    "updatedAt": "2026-10-07T12:00:00Z"
+  },
+  {
+    "id": "beef-wellington",
+    "title": "Beef Wellington",
+    "summary": "Beef wrapped in mushroom duxelles, ham and puff pastry.",
+    "servings": 6,
+    "difficulty": "hard",
+    "term": "short",
+    "totalTimeMinutes": null,
+    "cuisines": [
+      "french"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "beef-sirloin",
+        "amount": 1,
+        "unit": "kilogram",
+        "note": "trimmed, in one piece"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "amount": 2
+      },
+      {
+        "ingredientId": "salt"
+      },
+      {
+        "ingredientId": "black-pepper"
+      },
+      {
+        "ingredientId": "dijon-mustard",
+        "amount": 4
+      },
+      {
+        "ingredientId": "mushrooms",
+        "amount": 50,
+        "unit": "dekagram"
+      },
+      {
+        "ingredientId": "dried-thyme",
+        "amount": 1
+      },
+      {
+        "ingredientId": "ham",
+        "amount": 15,
+        "unit": "dekagram",
+        "note": "thinly sliced"
+      },
+      {
+        "ingredientId": "puff-pastry",
+        "amount": 50,
+        "unit": "dekagram"
+      },
+      {
+        "ingredientId": "egg",
+        "amount": 2,
+        "note": "beaten"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Season the beef and sear it on all sides in a very hot pan.",
+        "ingredients": [
+          {
+            "ingredientId": "beef-sirloin",
+            "amount": 1,
+            "unit": "kilogram"
+          },
+          {
+            "ingredientId": "olive-oil",
+            "amount": 2,
+            "unit": "tablespoon"
+          },
+          {
+            "ingredientId": "salt"
+          },
+          {
+            "ingredientId": "black-pepper"
+          }
+        ],
+        "activeSeconds": 480,
+        "id": "beef-wellington-1"
+      },
+      {
+        "description": "Brush the beef with mustard while it's still warm.",
+        "ingredients": [
+          {
+            "ingredientId": "dijon-mustard",
+            "amount": 4,
+            "unit": "teaspoon"
+          }
+        ],
+        "activeSeconds": 120,
+        "id": "beef-wellington-2"
+      },
+      {
+        "description": "Chop the mushrooms finely and cook them with the thyme until dry.",
+        "ingredients": [
+          {
+            "ingredientId": "mushrooms",
+            "amount": 50,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "dried-thyme",
+            "amount": 1,
+            "unit": "teaspoon"
+          }
+        ],
+        "activeSeconds": 900,
+        "tips": "The duxelles must be completely dry, or the pastry goes soggy.",
+        "id": "beef-wellington-3"
+      },
+      {
+        "description": "Wrap the beef in the ham and duxelles using cling film, then chill.",
+        "ingredients": [
+          {
+            "ingredientId": "ham",
+            "amount": 15,
+            "unit": "dekagram"
+          }
+        ],
+        "activeSeconds": 300,
+        "waitingSeconds": 900,
+        "id": "beef-wellington-4"
+      },
+      {
+        "description": "Wrap in pastry, brush with beaten egg and bake at 200 °C.",
+        "ingredients": [
+          {
+            "ingredientId": "puff-pastry",
+            "amount": 50,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "egg",
+            "amount": 2,
+            "unit": "piece"
+          }
+        ],
+        "activeSeconds": 300,
+        "waitingSeconds": 2100,
+        "tips": "A probe thermometer reading 52 °C gives medium-rare.",
+        "id": "beef-wellington-5"
+      },
+      {
+        "description": "Rest before slicing.",
+        "ingredients": [],
+        "waitingSeconds": 600,
+        "id": "beef-wellington-6"
+      }
+    ],
+    "updatedAt": "2026-10-08T12:00:00Z"
+  },
+  {
+    "id": "pale-ale",
+    "title": "Homebrewed pale ale",
+    "summary": "A simple extract pale ale. Brewing takes an afternoon; fermenting and conditioning take about four weeks.",
+    "servings": 40,
+    "difficulty": "medium",
+    "term": "long",
+    "totalTimeMinutes": null,
+    "cuisines": [],
+    "ingredients": [
+      {
+        "ingredientId": "crystal-malt",
+        "amount": 25,
+        "unit": "dekagram",
+        "note": "crushed"
+      },
+      {
+        "ingredientId": "light-dry-malt-extract",
+        "amount": 3,
+        "unit": "kilogram"
+      },
+      {
+        "ingredientId": "cascade-hops",
+        "amount": 6,
+        "unit": "dekagram"
+      },
+      {
+        "ingredientId": "ale-yeast",
+        "amount": 1
+      },
+      {
+        "ingredientId": "priming-sugar",
+        "amount": 12,
+        "unit": "dekagram"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Steep the crushed crystal malt in 10 l of water at 65–70 °C, then remove the grains.",
+        "ingredients": [
+          {
+            "ingredientId": "crystal-malt",
+            "amount": 25,
+            "unit": "dekagram"
+          }
+        ],
+        "activeSeconds": 300,
+        "waitingSeconds": 900,
+        "tips": "Use a grain bag; don't squeeze it, or the beer can turn astringent.",
+        "id": "pale-ale-1"
+      },
+      {
+        "description": "Bring to the boil, stir in the malt extract and add the first hops.",
+        "ingredients": [
+          {
+            "ingredientId": "light-dry-malt-extract",
+            "amount": 3,
+            "unit": "kilogram"
+          },
+          {
+            "ingredientId": "cascade-hops",
+            "amount": 3,
+            "unit": "dekagram"
+          }
+        ],
+        "activeSeconds": 600,
+        "waitingSeconds": 3000,
+        "tips": "Take the pot off the heat while adding extract so it doesn't scorch.",
+        "id": "pale-ale-2"
+      },
+      {
+        "description": "Add the remaining hops for the last minutes of the boil.",
+        "ingredients": [
+          {
+            "ingredientId": "cascade-hops",
+            "amount": 3,
+            "unit": "dekagram"
+          }
+        ],
+        "activeSeconds": 60,
+        "waitingSeconds": 540,
+        "id": "pale-ale-3"
+      },
+      {
+        "description": "Cool the wort quickly to about 20 °C and top up to 20 l in the sanitised fermenter.",
+        "ingredients": [],
+        "activeSeconds": 900,
+        "waitingSeconds": 900,
+        "tips": "Everything that touches the cooled wort must be sanitised.",
+        "id": "pale-ale-4"
+      },
+      {
+        "description": "Pitch the yeast and seal the fermenter with an airlock.",
+        "ingredients": [
+          {
+            "ingredientId": "ale-yeast",
+            "amount": 1,
+            "unit": "piece"
+          }
+        ],
+        "activeSeconds": 300,
+        "id": "pale-ale-5"
+      },
+      {
+        "description": "Ferment at 18–20 °C.",
+        "ingredients": [],
+        "waitingSeconds": 1209600,
+        "tips": "Bubbling slows down near the end; check that the gravity is stable for two days.",
+        "id": "pale-ale-6"
+      },
+      {
+        "description": "Dissolve the priming sugar, mix it into the beer and bottle.",
+        "ingredients": [
+          {
+            "ingredientId": "priming-sugar",
+            "amount": 12,
+            "unit": "dekagram"
+          }
+        ],
+        "activeSeconds": 7200,
+        "id": "pale-ale-7"
+      },
+      {
+        "description": "Condition the bottles at room temperature.",
+        "ingredients": [],
+        "waitingSeconds": 1209600,
+        "tips": "Chill a bottle to check carbonation before chilling the rest.",
+        "id": "pale-ale-8"
+      }
+    ],
+    "updatedAt": "2026-10-09T12:00:00Z"
+  }
+]
