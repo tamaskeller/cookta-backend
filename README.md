@@ -70,6 +70,22 @@ Import [`cookta-backend.postman_collection.json`](cookta-backend.postman_collect
 - the create requests store the IDs the later requests use;
 - every request checks its status code.
 
+## Tests
+
+`npm test` runs the unit tests with Node's built-in test runner. They cover:
+- the Recipe aggregate's rules;
+- ratings and ingredients;
+- the TheMealDB measure parser;
+- the recipe services, including the cache-aside logic;
+- registration and login.
+
+The services get in-memory fakes through their constructors, so no database, Redis or network is needed.
+
+The Postman collection doubles as an end-to-end test of the running API. To run it from the terminal, use Newman (downloaded on first use):
+```sh
+npx newman run cookta-backend.postman_collection.json
+```
+
 ## Scripts
 
 | Script | What it does |
@@ -78,6 +94,7 @@ Import [`cookta-backend.postman_collection.json`](cookta-backend.postman_collect
 | `npm run build` | Compiles the TypeScript into `dist/` |
 | `npm start` | Builds, then runs the compiled API |
 | `npm run seed` | Adds the test users, ingredients and a sample recipe; running it again changes nothing |
+| `npm test` | Runs the unit tests (no database needed) |
 
 ## Good to know
 
