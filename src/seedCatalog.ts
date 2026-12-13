@@ -6,9 +6,10 @@ import type { IngredientCategory } from "./domain/ingredients/IngredientCategory
 import type { Allergen, Cuisine, DietaryClass } from "./domain/ingredients/Tags";
 import { validateVariantTree } from "./domain/ingredients/variantTree";
 import type { Difficulty } from "./domain/recipes/Difficulty";
-import { Recipe } from "./domain/recipes/Recipe";
+import { Recipe, type RecipeContent } from "./domain/recipes/Recipe";
 import type { Term } from "./domain/recipes/Term";
 import type { Unit } from "./domain/recipes/Unit";
+import type { TranslatedLanguage, Translations } from "./domain/shared/Language";
 
 // The app's catalog, loaded from `seed/*.json`. The files are copies of the Cookta app's
 // mock server seed, so the real backend serves the same catalog the app was built with.
@@ -29,6 +30,7 @@ interface SeedIngredient {
   cuisines: Cuisine[];
   dietaryClass: DietaryClass;
   allergens: Allergen[];
+  translations?: Translations<"name">;
 }
 
 interface SeedAmount {
@@ -47,7 +49,14 @@ interface SeedRecipe {
   totalTimeMinutes: number | null;
   cuisines: Cuisine[];
   updatedAt: string;
-  ingredients: (SeedAmount & { note?: string; group?: string; optional?: boolean })[];
+  /** Like the app, the seed calls the description "summary". */
+  translations?: Translations<"title" | "summary">;
+  ingredients: (SeedAmount & {
+    note?: string;
+    group?: string;
+    optional?: boolean;
+    translations?: Translations<"note" | "group">;
+  })[];
   steps: {
     id: string;
     description: string;
@@ -55,6 +64,7 @@ interface SeedRecipe {
     activeSeconds?: number;
     waitingSeconds?: number;
     ingredients: SeedAmount[];
+    translations?: Translations<"description" | "tips">;
   }[];
 }
 
@@ -110,6 +120,7 @@ export function catalogIngredients(seed: SeedIngredient[]): Ingredient[] {
       cuisines: item.cuisines,
       dietaryClass: item.dietaryClass,
       allergens: item.allergens,
+      translations: item.translations ?? {},
     }),
   );
   for (const ingredient of ingredients) validateVariantTree(ingredient, ingredients);
@@ -148,11 +159,13 @@ export function catalogRecipes(seed: SeedRecipe[], ingredients: Ingredient[], au
         term: recipe.term,
         cuisines: recipe.cuisines,
         imageUrl: null,
+        translations: recipeTranslations(recipe.translations),
         lines: recipe.ingredients.map((line) => ({
           ...amount(line),
           note: line.note ?? null,
           isOptional: line.optional ?? false,
           group: line.group ?? null,
+          translations: line.translations ?? {},
         })),
         steps: recipe.steps.map((step) => ({
           id: catalogId("step", step.id),
@@ -161,8 +174,19 @@ export function catalogRecipes(seed: SeedRecipe[], ingredients: Ingredient[], au
           activeSeconds: step.activeSeconds ?? null,
           waitingSeconds: step.waitingSeconds ?? null,
           ingredients: step.ingredients.map(amount),
+          translations: step.translations ?? {},
         })),
       },
     }),
   );
+}
+
+/** The seed's "summary" is the recipe's description. */
+function recipeTranslations(translations: SeedRecipe["translations"] = {}): RecipeContent["translations"] {
+  const result: RecipeContent["translations"] = {};
+  for (const language of Object.keys(translations) as TranslatedLanguage[]) {
+    const { summary, ...fields } = translations[language] ?? {};
+    result[language] = { ...fields, description: summary };
+  }
+  return result;
 }

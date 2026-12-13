@@ -31,4 +31,34 @@ describe("The seed's catalog", () => {
     assert.deepEqual([onion.amount, onion.unit], [2, "piece"]);
     assert.ok(gulyas.content.steps.length > 0);
   });
+
+  it("has Hungarian for every text it has in English", () => {
+    const ingredients = catalogIngredients(readCatalogFiles().ingredients);
+    const recipes = catalogRecipes(readCatalogFiles().recipes, ingredients, "admin");
+    const missing: string[] = [];
+    const check = (where: string, fields: Record<string, string | null>, hu: Record<string, string> | undefined) => {
+      for (const [field, text] of Object.entries(fields)) {
+        if (text !== null && !hu?.[field]) missing.push(`${where} ${field}`);
+      }
+    };
+    for (const ingredient of ingredients) check(ingredient.name, { name: ingredient.name }, ingredient.details.translations.hu);
+    for (const { content } of recipes) {
+      check(content.title, { title: content.title, description: content.description }, content.translations?.hu);
+      content.lines.forEach((line, index) =>
+        check(`${content.title} line ${index + 1}`, { note: line.note, group: line.group }, line.translations?.hu),
+      );
+      content.steps.forEach((step, index) =>
+        check(`${content.title} step ${index + 1}`, { description: step.description, tips: step.tips }, step.translations?.hu),
+      );
+    }
+    assert.deepEqual(missing, []);
+  });
+
+  it("uses English names in English and the originals in Hungarian", () => {
+    const turo = catalogIngredients(readCatalogFiles().ingredients).find(
+      (ingredient) => ingredient.id === catalogId("ingredient", "turo"),
+    )!;
+    assert.equal(turo.name, "Curd cheese");
+    assert.equal(turo.details.translations.hu?.name, "Túró");
+  });
 });

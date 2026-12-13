@@ -15,12 +15,22 @@
         "ingredientId": "beef-shin",
         "amount": 80,
         "unit": "dekagram",
-        "note": "in 2 cm cubes"
+        "note": "in 2 cm cubes",
+        "translations": {
+          "hu": {
+            "note": "2 cm-es kockákra vágva"
+          }
+        }
       },
       {
         "ingredientId": "onion",
         "amount": 2,
-        "note": "finely chopped"
+        "note": "finely chopped",
+        "translations": {
+          "hu": {
+            "note": "apróra vágva"
+          }
+        }
       },
       {
         "ingredientId": "garlic",
@@ -51,7 +61,12 @@
         "ingredientId": "potato",
         "amount": 60,
         "unit": "dekagram",
-        "note": "diced"
+        "note": "diced",
+        "translations": {
+          "hu": {
+            "note": "kockázva"
+          }
+        }
       },
       {
         "ingredientId": "salt"
@@ -60,13 +75,23 @@
         "ingredientId": "bread",
         "amount": 6,
         "optional": true,
-        "group": "To serve"
+        "group": "To serve",
+        "translations": {
+          "hu": {
+            "group": "Tálaláshoz"
+          }
+        }
       },
       {
         "ingredientId": "hungarian-paprika-paste",
         "amount": 1,
         "optional": true,
-        "group": "To serve"
+        "group": "To serve",
+        "translations": {
+          "hu": {
+            "group": "Tálaláshoz"
+          }
+        }
       }
     ],
     "steps": [
@@ -90,7 +115,12 @@
           }
         ],
         "activeSeconds": 900,
-        "id": "gulyas-1"
+        "id": "gulyas-1",
+        "translations": {
+          "hu": {
+            "description": "Vágd a marhahúst 2 cm-es kockákra, a hagymát és a fokhagymát pedig aprítsd fel finomra."
+          }
+        }
       },
       {
         "description": "Melt the lard and sweat the onions until soft and golden.",
@@ -106,7 +136,13 @@
         ],
         "activeSeconds": 600,
         "tips": "Low heat keeps the onions sweet instead of bitter.",
-        "id": "gulyas-2"
+        "id": "gulyas-2",
+        "translations": {
+          "hu": {
+            "description": "Olvaszd fel a zsírt, és párold rajta puhára, aranyszínűre a hagymát.",
+            "tips": "Alacsony lángon a hagyma édes marad, és nem keseredik meg."
+          }
+        }
       },
       {
         "description": "Take the pot off the heat and stir in the paprika and caraway.",
@@ -124,7 +160,13 @@
         ],
         "activeSeconds": 60,
         "tips": "Paprika burns in seconds over a flame, which makes it bitter.",
-        "id": "gulyas-3"
+        "id": "gulyas-3",
+        "translations": {
+          "hu": {
+            "description": "Húzd le az edényt a tűzről, és keverd bele a pirospaprikát és a köményt.",
+            "tips": "A pirospaprika a lángon pillanatok alatt megég, és megkeseredik."
+          }
+        }
       },
       {
         "description": "Add the beef and garlic, brown briefly, then cover with water and simmer.",
@@ -139,7 +181,13 @@
         "activeSeconds": 300,
         "waitingSeconds": 5100,
         "tips": "Keep it at a gentle simmer so the meat stays tender.",
-        "id": "gulyas-4"
+        "id": "gulyas-4",
+        "translations": {
+          "hu": {
+            "description": "Add hozzá a húst és a fokhagymát, pirítsd meg röviden, majd öntsd fel vízzel, és főzd lassú tűzön.",
+            "tips": "Csak gyöngyözve főjön, így a hús puha marad."
+          }
+        }
       },
       {
         "description": "Add the diced carrots, parsnip and potatoes and cook until tender.",
@@ -162,7 +210,12 @@
         ],
         "activeSeconds": 300,
         "waitingSeconds": 1200,
-        "id": "gulyas-5"
+        "id": "gulyas-5",
+        "translations": {
+          "hu": {
+            "description": "Add hozzá a felkockázott sárgarépát, paszternákot és burgonyát, és főzd puhára."
+          }
+        }
       },
       {
         "description": "Season with salt and serve with fresh bread and paprika paste.",
@@ -178,15 +231,26 @@
           }
         ],
         "activeSeconds": 120,
-        "id": "gulyas-6"
+        "id": "gulyas-6",
+        "translations": {
+          "hu": {
+            "description": "Sózd meg, és friss kenyérrel, paprikakrémmel tálald."
+          }
+        }
       }
     ],
-    "updatedAt": "2026-10-01T12:00:00Z"
+    "updatedAt": "2026-10-01T12:00:00Z",
+    "translations": {
+      "hu": {
+        "title": "Gulyásleves",
+        "summary": "Kiadós magyar marhahúsleves pirospaprikával, gyökérzöldségekkel, lassú tűzön főzve."
+      }
+    }
   },
   {
     "id": "paprikas-csirke",
     "title": "Paprikás csirke",
-    "summary": "Chicken braised in a creamy paprika sauce, traditionally served with nokedli.",
+    "summary": "Chicken braised in a creamy paprika sauce, traditionally served with egg dumplings.",
     "servings": 4,
     "difficulty": "medium",
     "term": "short",
@@ -203,7 +267,12 @@
       {
         "ingredientId": "onion",
         "amount": 1,
-        "note": "finely chopped"
+        "note": "finely chopped",
+        "translations": {
+          "hu": {
+            "note": "apróra vágva"
+          }
+        }
       },
       {
         "ingredientId": "sunflower-oil",
@@ -225,7 +294,12 @@
         "ingredientId": "sour-cream",
         "amount": 20,
         "unit": "dekagram",
-        "note": "at room temperature"
+        "note": "at room temperature",
+        "translations": {
+          "hu": {
+            "note": "szobahőmérsékletű"
+          }
+        }
       },
       {
         "ingredientId": "all-purpose-flour",
@@ -253,7 +327,12 @@
         ],
         "activeSeconds": 120,
         "waitingSeconds": 360,
-        "id": "paprikas-csirke-1"
+        "id": "paprikas-csirke-1",
+        "translations": {
+          "hu": {
+            "description": "Párold puhára az apróra vágott hagymát az olajon."
+          }
+        }
       },
       {
         "description": "Off the heat, stir in the paprika, then add the chicken, tomato and pepper.",
@@ -280,14 +359,25 @@
           }
         ],
         "activeSeconds": 180,
-        "id": "paprikas-csirke-2"
+        "id": "paprikas-csirke-2",
+        "translations": {
+          "hu": {
+            "description": "A tűzről levéve keverd bele a pirospaprikát, majd add hozzá a csirkét, a paradicsomot és a paprikát."
+          }
+        }
       },
       {
         "description": "Add a splash of water, cover and braise.",
         "ingredients": [],
         "waitingSeconds": 2400,
         "tips": "Turn the pieces halfway so they colour evenly.",
-        "id": "paprikas-csirke-3"
+        "id": "paprikas-csirke-3",
+        "translations": {
+          "hu": {
+            "description": "Önts alá egy kevés vizet, fedd le, és párold.",
+            "tips": "Félidőben fordítsd meg a darabokat, hogy egyenletesen színeződjenek."
+          }
+        }
       },
       {
         "description": "Whisk the sour cream with the flour, stir it into the sauce and simmer briefly.",
@@ -305,7 +395,13 @@
         ],
         "activeSeconds": 180,
         "tips": "Temper the cream with a little hot sauce first so it doesn't split.",
-        "id": "paprikas-csirke-4"
+        "id": "paprikas-csirke-4",
+        "translations": {
+          "hu": {
+            "description": "Keverd simára a tejfölt a liszttel, keverd a mártásba, és forrald össze röviden.",
+            "tips": "Előbb keverj a tejfölhöz egy kevés forró mártást, hogy ne csapódjon ki."
+          }
+        }
       },
       {
         "description": "Season with salt.",
@@ -315,10 +411,21 @@
           }
         ],
         "activeSeconds": 60,
-        "id": "paprikas-csirke-5"
+        "id": "paprikas-csirke-5",
+        "translations": {
+          "hu": {
+            "description": "Sózd ízlés szerint."
+          }
+        }
       }
     ],
-    "updatedAt": "2026-10-02T12:00:00Z"
+    "updatedAt": "2026-10-02T12:00:00Z",
+    "translations": {
+      "hu": {
+        "title": "Paprikás csirke",
+        "summary": "Krémes paprikás mártásban párolt csirke, hagyományosan nokedlivel tálalva."
+      }
+    }
   },
   {
     "id": "langos",
@@ -336,56 +443,105 @@
         "ingredientId": "all-purpose-flour",
         "amount": 50,
         "unit": "dekagram",
-        "group": "Dough"
+        "group": "Dough",
+        "translations": {
+          "hu": {
+            "group": "Tészta"
+          }
+        }
       },
       {
         "ingredientId": "potato",
         "amount": 20,
         "unit": "dekagram",
-        "group": "Dough"
+        "group": "Dough",
+        "translations": {
+          "hu": {
+            "group": "Tészta"
+          }
+        }
       },
       {
         "ingredientId": "dry-yeast",
         "amount": 7,
-        "group": "Dough"
+        "group": "Dough",
+        "translations": {
+          "hu": {
+            "group": "Tészta"
+          }
+        }
       },
       {
         "ingredientId": "milk",
         "amount": 2.5,
         "unit": "deciliter",
         "note": "lukewarm",
-        "group": "Dough"
+        "group": "Dough",
+        "translations": {
+          "hu": {
+            "note": "langyos",
+            "group": "Tészta"
+          }
+        }
       },
       {
         "ingredientId": "salt",
         "amount": 2,
-        "group": "Dough"
+        "group": "Dough",
+        "translations": {
+          "hu": {
+            "group": "Tészta"
+          }
+        }
       },
       {
         "ingredientId": "vegetable-oil",
         "amount": 5,
         "unit": "deciliter",
         "note": "for frying",
-        "group": "Dough"
+        "group": "Dough",
+        "translations": {
+          "hu": {
+            "note": "a sütéshez",
+            "group": "Tészta"
+          }
+        }
       },
       {
         "ingredientId": "garlic",
         "amount": 3,
         "note": "crushed into a little water",
-        "group": "Topping"
+        "group": "Topping",
+        "translations": {
+          "hu": {
+            "note": "kevés vízbe zúzva",
+            "group": "Feltét"
+          }
+        }
       },
       {
         "ingredientId": "sour-cream",
         "amount": 20,
         "unit": "dekagram",
-        "group": "Topping"
+        "group": "Topping",
+        "translations": {
+          "hu": {
+            "group": "Feltét"
+          }
+        }
       },
       {
         "ingredientId": "trappista-cheese",
         "amount": 15,
         "unit": "dekagram",
         "note": "grated",
-        "group": "Topping"
+        "group": "Topping",
+        "translations": {
+          "hu": {
+            "note": "reszelve",
+            "group": "Feltét"
+          }
+        }
       }
     ],
     "steps": [
@@ -400,7 +556,12 @@
         ],
         "activeSeconds": 300,
         "waitingSeconds": 1200,
-        "id": "langos-1"
+        "id": "langos-1",
+        "translations": {
+          "hu": {
+            "description": "Főzd meg és törd össze a burgonyát, majd hagyd kihűlni."
+          }
+        }
       },
       {
         "description": "Knead the flour, potato, yeast, warm milk and salt into a soft dough.",
@@ -427,14 +588,25 @@
           }
         ],
         "activeSeconds": 600,
-        "id": "langos-2"
+        "id": "langos-2",
+        "translations": {
+          "hu": {
+            "description": "Gyúrj puha tésztát a lisztből, a burgonyából, az élesztőből, a langyos tejből és a sóból."
+          }
+        }
       },
       {
         "description": "Cover the dough and let it rise.",
         "ingredients": [],
         "waitingSeconds": 3600,
         "tips": "A warm spot, like a switched-off oven with the light on, speeds this up.",
-        "id": "langos-3"
+        "id": "langos-3",
+        "translations": {
+          "hu": {
+            "description": "Takard le a tésztát, és hagyd megkelni.",
+            "tips": "Meleg helyen, például a kikapcsolt, de világító sütőben gyorsabban megkel."
+          }
+        }
       },
       {
         "description": "Stretch palm-sized pieces thin and fry them in hot oil until golden.",
@@ -447,7 +619,13 @@
         ],
         "activeSeconds": 1200,
         "tips": "Oil at about 180 °C: a piece of dough should sizzle immediately.",
-        "id": "langos-4"
+        "id": "langos-4",
+        "translations": {
+          "hu": {
+            "description": "Húzz vékonyra tenyérnyi darabokat, és süsd őket aranybarnára forró olajban.",
+            "tips": "Az olaj legyen kb. 180 °C-os: egy tésztadarabnak azonnal sisteregnie kell benne."
+          }
+        }
       },
       {
         "description": "Brush with garlic water, then top with sour cream and grated cheese.",
@@ -469,15 +647,26 @@
           }
         ],
         "activeSeconds": 300,
-        "id": "langos-5"
+        "id": "langos-5",
+        "translations": {
+          "hu": {
+            "description": "Kend meg fokhagymás vízzel, majd tedd rá a tejfölt és a reszelt sajtot."
+          }
+        }
       }
     ],
-    "updatedAt": "2026-10-03T12:00:00Z"
+    "updatedAt": "2026-10-03T12:00:00Z",
+    "translations": {
+      "hu": {
+        "title": "Lángos",
+        "summary": "Olajban kisütött krumplis tészta fokhagymával, tejföllel és sajttal."
+      }
+    }
   },
   {
     "id": "turos-csusza",
     "title": "Túrós csusza",
-    "summary": "Wide noodles tossed with túró, sour cream and crispy bacon. Cook the noodles, fry the diced bacon until crisp, toss the noodles in the bacon fat, then top with crumbled túró, sour cream and the bacon.",
+    "summary": "Wide noodles tossed with curd cheese, sour cream and crispy bacon. Cook the noodles, fry the diced bacon until crisp, toss the noodles in the bacon fat, then top with crumbled curd cheese, sour cream and the bacon.",
     "servings": 4,
     "difficulty": "easy",
     "term": "short",
@@ -495,7 +684,12 @@
         "ingredientId": "turo",
         "amount": 25,
         "unit": "dekagram",
-        "note": "crumbled"
+        "note": "crumbled",
+        "translations": {
+          "hu": {
+            "note": "morzsolva"
+          }
+        }
       },
       {
         "ingredientId": "sour-cream",
@@ -506,7 +700,12 @@
         "ingredientId": "smoked-bacon",
         "amount": 15,
         "unit": "dekagram",
-        "note": "diced"
+        "note": "diced",
+        "translations": {
+          "hu": {
+            "note": "kockázva"
+          }
+        }
       },
       {
         "ingredientId": "salt"
@@ -532,7 +731,12 @@
         ],
         "activeSeconds": 120,
         "waitingSeconds": 600,
-        "id": "turos-csusza-1"
+        "id": "turos-csusza-1",
+        "translations": {
+          "hu": {
+            "description": "Főzd puhára a tésztát bő, sós, forrásban lévő vízben, majd szűrd le."
+          }
+        }
       },
       {
         "description": "Meanwhile, fry the diced bacon in a dry pan until crisp. Lift it out and keep the fat in the pan.",
@@ -544,16 +748,26 @@
           }
         ],
         "activeSeconds": 420,
-        "id": "turos-csusza-2"
+        "id": "turos-csusza-2",
+        "translations": {
+          "hu": {
+            "description": "Közben pirítsd ropogósra a felkockázott szalonnát egy száraz serpenyőben. Szedd ki, a zsírját hagyd a serpenyőben."
+          }
+        }
       },
       {
         "description": "Toss the drained noodles in the bacon fat until coated and hot.",
         "ingredients": [],
         "activeSeconds": 120,
-        "id": "turos-csusza-3"
+        "id": "turos-csusza-3",
+        "translations": {
+          "hu": {
+            "description": "Forgasd át a leszűrt tésztát a szalonnazsíron, hogy mindenhol bevonja, és átforrósodjon."
+          }
+        }
       },
       {
-        "description": "Top with the crumbled túró, the sour cream and the bacon, and scatter over the dill if you like.",
+        "description": "Top with the crumbled curd cheese, the sour cream and the bacon, and scatter over the dill if you like.",
         "ingredients": [
           {
             "ingredientId": "turo",
@@ -572,11 +786,23 @@
           }
         ],
         "activeSeconds": 120,
-        "tips": "Serve it straight away, while the noodles still warm the túró.",
-        "id": "turos-csusza-4"
+        "tips": "Serve it straight away, while the noodles still warm the cheese.",
+        "id": "turos-csusza-4",
+        "translations": {
+          "hu": {
+            "description": "Tedd rá a morzsolt túrót, a tejfölt és a szalonnát, és ha szeretnéd, szórd meg kaporral.",
+            "tips": "Rögtön tálald, amíg a tészta még átmelegíti a túrót."
+          }
+        }
       }
     ],
-    "updatedAt": "2026-10-04T12:00:00Z"
+    "updatedAt": "2026-10-04T12:00:00Z",
+    "translations": {
+      "hu": {
+        "title": "Túrós csusza",
+        "summary": "Széles metélt túróval, tejföllel és ropogós szalonnával. Főzd ki a tésztát, pirítsd ropogósra a felkockázott szalonnát, forgasd át a tésztát a szalonnazsíron, majd tedd rá a morzsolt túrót, a tejfölt és a szalonnát."
+      }
+    }
   },
   {
     "id": "aglio-olio",
@@ -598,7 +824,12 @@
       {
         "ingredientId": "garlic",
         "amount": 4,
-        "note": "thinly sliced"
+        "note": "thinly sliced",
+        "translations": {
+          "hu": {
+            "note": "vékonyra szeletelve"
+          }
+        }
       },
       {
         "ingredientId": "chili-flakes",
@@ -612,7 +843,12 @@
         "ingredientId": "fresh-parsley",
         "amount": 0.5,
         "optional": true,
-        "note": "chopped"
+        "note": "chopped",
+        "translations": {
+          "hu": {
+            "note": "felaprítva"
+          }
+        }
       },
       {
         "ingredientId": "salt"
@@ -622,7 +858,12 @@
         "amount": 3,
         "unit": "dekagram",
         "optional": true,
-        "note": "grated"
+        "note": "grated",
+        "translations": {
+          "hu": {
+            "note": "reszelve"
+          }
+        }
       }
     ],
     "steps": [
@@ -640,7 +881,12 @@
         ],
         "activeSeconds": 60,
         "waitingSeconds": 540,
-        "id": "aglio-olio-1"
+        "id": "aglio-olio-1",
+        "translations": {
+          "hu": {
+            "description": "Főzd al dente-re a spagettit jól megsózott, forrásban lévő vízben. Leszűrés előtt tegyél félre egy bögre főzővizet."
+          }
+        }
       },
       {
         "description": "Meanwhile, warm the oil over low heat and fry the garlic and chilli gently until the garlic is pale gold.",
@@ -663,13 +909,24 @@
         ],
         "activeSeconds": 240,
         "tips": "Keep the heat low: browned garlic turns bitter.",
-        "id": "aglio-olio-2"
+        "id": "aglio-olio-2",
+        "translations": {
+          "hu": {
+            "description": "Közben melegítsd fel az olajat alacsony lángon, és lassan pirítsd rajta a fokhagymát és a chilit, amíg a fokhagyma halvány aranyszínű nem lesz.",
+            "tips": "Maradj alacsony lángon: a megbarnult fokhagyma keserű."
+          }
+        }
       },
       {
         "description": "Toss the spaghetti in the pan with a splash of the pasta water until glossy.",
         "ingredients": [],
         "activeSeconds": 120,
-        "id": "aglio-olio-3"
+        "id": "aglio-olio-3",
+        "translations": {
+          "hu": {
+            "description": "Forgasd össze a spagettit a serpenyőben egy kevés főzővízzel, amíg fényes nem lesz."
+          }
+        }
       },
       {
         "description": "Finish with the parsley, and the parmesan if you like.",
@@ -686,10 +943,21 @@
           }
         ],
         "activeSeconds": 60,
-        "id": "aglio-olio-4"
+        "id": "aglio-olio-4",
+        "translations": {
+          "hu": {
+            "description": "Szórd meg a petrezselyemmel, és ha szeretnéd, a parmezánnal."
+          }
+        }
       }
     ],
-    "updatedAt": "2026-10-05T12:00:00Z"
+    "updatedAt": "2026-10-05T12:00:00Z",
+    "translations": {
+      "hu": {
+        "title": "Spaghetti aglio e olio",
+        "summary": "Késő esti klasszikus: fokhagyma, chili, olívaolaj és petrezselyem. Főzd ki a spagettit, a felszeletelt fokhagymát és a chilit lassan pirítsd halvány aranyszínűre az olajon, forgasd bele a tésztát egy kevés főzővízzel, végül szórd meg petrezselyemmel."
+      }
+    }
   },
   {
     "id": "shakshuka",
@@ -715,7 +983,12 @@
       {
         "ingredientId": "red-bell-pepper",
         "amount": 1,
-        "note": "sliced"
+        "note": "sliced",
+        "translations": {
+          "hu": {
+            "note": "felszeletelve"
+          }
+        }
       },
       {
         "ingredientId": "ground-cumin",
@@ -770,7 +1043,12 @@
         ],
         "activeSeconds": 120,
         "waitingSeconds": 360,
-        "id": "shakshuka-1"
+        "id": "shakshuka-1",
+        "translations": {
+          "hu": {
+            "description": "Párold puhára a hagymát és a paprikát az olajon."
+          }
+        }
       },
       {
         "description": "Add the spices, then the tomatoes, and simmer until thick.",
@@ -793,7 +1071,12 @@
         ],
         "activeSeconds": 120,
         "waitingSeconds": 480,
-        "id": "shakshuka-2"
+        "id": "shakshuka-2",
+        "translations": {
+          "hu": {
+            "description": "Add hozzá a fűszereket, majd a paradicsomot, és főzd sűrűre."
+          }
+        }
       },
       {
         "description": "Make four wells, crack in the eggs, cover and cook until the whites set.",
@@ -807,7 +1090,13 @@
         "activeSeconds": 120,
         "waitingSeconds": 300,
         "tips": "Take it off the heat while the yolks still wobble; they keep cooking.",
-        "id": "shakshuka-3"
+        "id": "shakshuka-3",
+        "translations": {
+          "hu": {
+            "description": "Készíts négy mélyedést, üsd beléjük a tojásokat, fedd le, és főzd, amíg a fehérjük megszilárdul.",
+            "tips": "Vedd le a tűzről, amíg a sárgája még remeg: a saját hőjétől tovább fő."
+          }
+        }
       },
       {
         "description": "Season with salt, crumble over the feta, scatter the cilantro and serve.",
@@ -825,10 +1114,21 @@
           }
         ],
         "activeSeconds": 60,
-        "id": "shakshuka-4"
+        "id": "shakshuka-4",
+        "translations": {
+          "hu": {
+            "description": "Sózd meg, morzsold rá a fetát, szórd meg korianderrel, és tálald."
+          }
+        }
       }
     ],
-    "updatedAt": "2026-10-06T12:00:00Z"
+    "updatedAt": "2026-10-06T12:00:00Z",
+    "translations": {
+      "hu": {
+        "title": "Shakshuka",
+        "summary": "Fűszeres paradicsomos-paprikás szószban buggyantott tojás."
+      }
+    }
   },
   {
     "id": "palacsinta",
@@ -847,52 +1147,98 @@
         "ingredientId": "all-purpose-flour",
         "amount": 20,
         "unit": "dekagram",
-        "group": "Batter"
+        "group": "Batter",
+        "translations": {
+          "hu": {
+            "group": "Tészta"
+          }
+        }
       },
       {
         "ingredientId": "egg",
         "amount": 2,
-        "group": "Batter"
+        "group": "Batter",
+        "translations": {
+          "hu": {
+            "group": "Tészta"
+          }
+        }
       },
       {
         "ingredientId": "milk",
         "amount": 4,
         "unit": "deciliter",
-        "group": "Batter"
+        "group": "Batter",
+        "translations": {
+          "hu": {
+            "group": "Tészta"
+          }
+        }
       },
       {
         "ingredientId": "sparkling-water",
         "amount": 1,
         "unit": "deciliter",
-        "group": "Batter"
+        "group": "Batter",
+        "translations": {
+          "hu": {
+            "group": "Tészta"
+          }
+        }
       },
       {
         "ingredientId": "granulated-sugar",
         "amount": 1.5,
         "unit": "dekagram",
-        "group": "Batter"
+        "group": "Batter",
+        "translations": {
+          "hu": {
+            "group": "Tészta"
+          }
+        }
       },
       {
         "ingredientId": "salt",
-        "group": "Batter"
+        "group": "Batter",
+        "translations": {
+          "hu": {
+            "group": "Tészta"
+          }
+        }
       },
       {
         "ingredientId": "sunflower-oil",
         "amount": 1,
         "note": "for the pan",
-        "group": "Batter"
+        "group": "Batter",
+        "translations": {
+          "hu": {
+            "note": "a serpenyőhöz",
+            "group": "Tészta"
+          }
+        }
       },
       {
         "ingredientId": "apricot-jam",
         "amount": 8,
-        "group": "Filling"
+        "group": "Filling",
+        "translations": {
+          "hu": {
+            "group": "Töltelék"
+          }
+        }
       },
       {
         "ingredientId": "powdered-sugar",
         "amount": 2,
         "unit": "dekagram",
         "optional": true,
-        "group": "Filling"
+        "group": "Filling",
+        "translations": {
+          "hu": {
+            "group": "Töltelék"
+          }
+        }
       }
     ],
     "steps": [
@@ -930,13 +1276,24 @@
         ],
         "activeSeconds": 300,
         "tips": "Sparkling water makes the pancakes lighter.",
-        "id": "palacsinta-1"
+        "id": "palacsinta-1",
+        "translations": {
+          "hu": {
+            "description": "Keverd csomómentesre a lisztet, a tojást, a tejet, a cukrot és a sót, majd hígítsd fel a szódavízzel.",
+            "tips": "A szódavíztől könnyebb lesz a palacsinta."
+          }
+        }
       },
       {
         "description": "Let the batter rest.",
         "ingredients": [],
         "waitingSeconds": 1200,
-        "id": "palacsinta-2"
+        "id": "palacsinta-2",
+        "translations": {
+          "hu": {
+            "description": "Hagyd pihenni a tésztát."
+          }
+        }
       },
       {
         "description": "Fry thin pancakes in a lightly oiled pan.",
@@ -949,7 +1306,13 @@
         ],
         "activeSeconds": 1200,
         "tips": "Pour, swirl and tip out any excess: the thinner, the better.",
-        "id": "palacsinta-3"
+        "id": "palacsinta-3",
+        "translations": {
+          "hu": {
+            "description": "Süss vékony palacsintákat enyhén kiolajozott serpenyőben.",
+            "tips": "Öntsd bele, forgasd körbe, a fölösleget öntsd vissza: minél vékonyabb, annál jobb."
+          }
+        }
       },
       {
         "description": "Spread with jam, roll up and dust with powdered sugar.",
@@ -966,10 +1329,21 @@
           }
         ],
         "activeSeconds": 300,
-        "id": "palacsinta-4"
+        "id": "palacsinta-4",
+        "translations": {
+          "hu": {
+            "description": "Kend meg lekvárral, tekerd fel, és szórd meg porcukorral."
+          }
+        }
       }
     ],
-    "updatedAt": "2026-10-07T12:00:00Z"
+    "updatedAt": "2026-10-07T12:00:00Z",
+    "translations": {
+      "hu": {
+        "title": "Palacsinta",
+        "summary": "Vékony magyar palacsinta sárgabaracklekvárral feltekerve."
+      }
+    }
   },
   {
     "id": "beef-wellington",
@@ -987,7 +1361,12 @@
         "ingredientId": "beef-sirloin",
         "amount": 1,
         "unit": "kilogram",
-        "note": "trimmed, in one piece"
+        "note": "trimmed, in one piece",
+        "translations": {
+          "hu": {
+            "note": "megtisztítva, egy darabban"
+          }
+        }
       },
       {
         "ingredientId": "olive-oil",
@@ -1016,7 +1395,12 @@
         "ingredientId": "ham",
         "amount": 15,
         "unit": "dekagram",
-        "note": "thinly sliced"
+        "note": "thinly sliced",
+        "translations": {
+          "hu": {
+            "note": "vékonyra szeletelve"
+          }
+        }
       },
       {
         "ingredientId": "puff-pastry",
@@ -1026,7 +1410,12 @@
       {
         "ingredientId": "egg",
         "amount": 2,
-        "note": "beaten"
+        "note": "beaten",
+        "translations": {
+          "hu": {
+            "note": "felverve"
+          }
+        }
       }
     ],
     "steps": [
@@ -1051,7 +1440,12 @@
           }
         ],
         "activeSeconds": 480,
-        "id": "beef-wellington-1"
+        "id": "beef-wellington-1",
+        "translations": {
+          "hu": {
+            "description": "Fűszerezd a húst, és egy nagyon forró serpenyőben pirítsd körbe minden oldalát."
+          }
+        }
       },
       {
         "description": "Brush the beef with mustard while it's still warm.",
@@ -1063,7 +1457,12 @@
           }
         ],
         "activeSeconds": 120,
-        "id": "beef-wellington-2"
+        "id": "beef-wellington-2",
+        "translations": {
+          "hu": {
+            "description": "Amíg még meleg, kend meg a húst mustárral."
+          }
+        }
       },
       {
         "description": "Chop the mushrooms finely and cook them with the thyme until dry.",
@@ -1081,7 +1480,13 @@
         ],
         "activeSeconds": 900,
         "tips": "The duxelles must be completely dry, or the pastry goes soggy.",
-        "id": "beef-wellington-3"
+        "id": "beef-wellington-3",
+        "translations": {
+          "hu": {
+            "description": "Aprítsd fel finomra a gombát, és párold a kakukkfűvel, amíg teljesen el nem fő a leve.",
+            "tips": "A duxelles legyen teljesen száraz, különben átázik a tészta."
+          }
+        }
       },
       {
         "description": "Wrap the beef in the ham and duxelles using cling film, then chill.",
@@ -1094,7 +1499,12 @@
         ],
         "activeSeconds": 300,
         "waitingSeconds": 900,
-        "id": "beef-wellington-4"
+        "id": "beef-wellington-4",
+        "translations": {
+          "hu": {
+            "description": "Folpack segítségével csomagold a húst a sonkába és a duxelles-be, majd hűtsd be."
+          }
+        }
       },
       {
         "description": "Wrap in pastry, brush with beaten egg and bake at 200 °C.",
@@ -1113,16 +1523,33 @@
         "activeSeconds": 300,
         "waitingSeconds": 2100,
         "tips": "A probe thermometer reading 52 °C gives medium-rare.",
-        "id": "beef-wellington-5"
+        "id": "beef-wellington-5",
+        "translations": {
+          "hu": {
+            "description": "Csomagold tésztába, kend meg felvert tojással, és süsd 200 °C-on.",
+            "tips": "Ha a maghőmérő 52 °C-ot mutat, a hús belül rózsaszín (medium rare)."
+          }
+        }
       },
       {
         "description": "Rest before slicing.",
         "ingredients": [],
         "waitingSeconds": 600,
-        "id": "beef-wellington-6"
+        "id": "beef-wellington-6",
+        "translations": {
+          "hu": {
+            "description": "Szeletelés előtt hagyd pihenni."
+          }
+        }
       }
     ],
-    "updatedAt": "2026-10-08T12:00:00Z"
+    "updatedAt": "2026-10-08T12:00:00Z",
+    "translations": {
+      "hu": {
+        "title": "Beef Wellington",
+        "summary": "Gombás duxelles-be, sonkába és leveles tésztába csomagolt marhahús."
+      }
+    }
   },
   {
     "id": "pale-ale",
@@ -1138,7 +1565,12 @@
         "ingredientId": "crystal-malt",
         "amount": 25,
         "unit": "dekagram",
-        "note": "crushed"
+        "note": "crushed",
+        "translations": {
+          "hu": {
+            "note": "darálva"
+          }
+        }
       },
       {
         "ingredientId": "light-dry-malt-extract",
@@ -1173,7 +1605,13 @@
         "activeSeconds": 300,
         "waitingSeconds": 900,
         "tips": "Use a grain bag; don't squeeze it, or the beer can turn astringent.",
-        "id": "pale-ale-1"
+        "id": "pale-ale-1",
+        "translations": {
+          "hu": {
+            "description": "Áztasd a darált karamellmalátát 10 l 65–70 °C-os vízben, majd vedd ki a szemeket.",
+            "tips": "Használj gabonazsákot, és ne nyomkodd ki, különben fanyar lehet a sör."
+          }
+        }
       },
       {
         "description": "Bring to the boil, stir in the malt extract and add the first hops.",
@@ -1192,7 +1630,13 @@
         "activeSeconds": 600,
         "waitingSeconds": 3000,
         "tips": "Take the pot off the heat while adding extract so it doesn't scorch.",
-        "id": "pale-ale-2"
+        "id": "pale-ale-2",
+        "translations": {
+          "hu": {
+            "description": "Forrald fel, keverd bele a malátakivonatot, és add hozzá az első komlóadagot.",
+            "tips": "A kivonat hozzáadásakor húzd le az edényt a tűzről, hogy ne égjen le."
+          }
+        }
       },
       {
         "description": "Add the remaining hops for the last minutes of the boil.",
@@ -1205,7 +1649,12 @@
         ],
         "activeSeconds": 60,
         "waitingSeconds": 540,
-        "id": "pale-ale-3"
+        "id": "pale-ale-3",
+        "translations": {
+          "hu": {
+            "description": "A forralás utolsó perceiben add hozzá a maradék komlót."
+          }
+        }
       },
       {
         "description": "Cool the wort quickly to about 20 °C and top up to 20 l in the sanitised fermenter.",
@@ -1213,7 +1662,13 @@
         "activeSeconds": 900,
         "waitingSeconds": 900,
         "tips": "Everything that touches the cooled wort must be sanitised.",
-        "id": "pale-ale-4"
+        "id": "pale-ale-4",
+        "translations": {
+          "hu": {
+            "description": "Hűtsd le gyorsan a sörlét kb. 20 °C-ra, és a fertőtlenített erjesztőedényben töltsd fel 20 l-re.",
+            "tips": "Minden, ami a lehűtött sörléhez ér, legyen fertőtlenítve."
+          }
+        }
       },
       {
         "description": "Pitch the yeast and seal the fermenter with an airlock.",
@@ -1225,14 +1680,25 @@
           }
         ],
         "activeSeconds": 300,
-        "id": "pale-ale-5"
+        "id": "pale-ale-5",
+        "translations": {
+          "hu": {
+            "description": "Add hozzá az élesztőt, és zárd le az erjesztőedényt kotyogóval."
+          }
+        }
       },
       {
         "description": "Ferment at 18–20 °C.",
         "ingredients": [],
         "waitingSeconds": 1209600,
         "tips": "Bubbling slows down near the end; check that the gravity is stable for two days.",
-        "id": "pale-ale-6"
+        "id": "pale-ale-6",
+        "translations": {
+          "hu": {
+            "description": "Erjeszd 18–20 °C-on.",
+            "tips": "A végére lelassul a bugyborékolás; ellenőrizd, hogy a sűrűség két napig nem változik-e."
+          }
+        }
       },
       {
         "description": "Dissolve the priming sugar, mix it into the beer and bottle.",
@@ -1244,16 +1710,33 @@
           }
         ],
         "activeSeconds": 7200,
-        "id": "pale-ale-7"
+        "id": "pale-ale-7",
+        "translations": {
+          "hu": {
+            "description": "Oldd fel a palackozási cukrot, keverd a sörbe, és palackozd le."
+          }
+        }
       },
       {
         "description": "Condition the bottles at room temperature.",
         "ingredients": [],
         "waitingSeconds": 1209600,
         "tips": "Chill a bottle to check carbonation before chilling the rest.",
-        "id": "pale-ale-8"
+        "id": "pale-ale-8",
+        "translations": {
+          "hu": {
+            "description": "Érleld a palackokat szobahőmérsékleten.",
+            "tips": "Mielőtt a többit behűtenéd, hűts be egy palackot, és nézd meg, elég szénsavas-e."
+          }
+        }
       }
     ],
-    "updatedAt": "2026-10-09T12:00:00Z"
+    "updatedAt": "2026-10-09T12:00:00Z",
+    "translations": {
+      "hu": {
+        "title": "Házi főzésű pale ale",
+        "summary": "Egyszerű, malátakivonatból főzött pale ale. A főzés egy délután, az erjesztés és az érlelés nagyjából négy hét."
+      }
+    }
   }
 ]

@@ -406,6 +406,49 @@
           }
         },
         {
+          "name": "Search ingredients in Hungarian (finds Túró)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Answers in Hungarian\", () => pm.expect(pm.response.headers.get(\"Content-Language\")).to.eql(\"hu\"));",
+                  "pm.test(\"Finds curd cheese by its Hungarian name\", () => pm.expect(pm.response.json().map((i) => i.name)).to.include(\"Túró\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "hu"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ingredients?search=túró",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ingredients"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "túró"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
           "name": "Add an ingredient",
           "event": [
             {
