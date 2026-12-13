@@ -332,11 +332,189 @@ classDiagram
 
 ### System overview
 
+```mermaid
+flowchart LR
+    C["Client<br/>Cookta iOS app, Postman"]
+    API["API server<br/>Node.js + Express + TypeScript"]
+    DB[("PostgreSQL<br/>via TypeORM")]
+    R[("Redis<br/>recipe list cache")]
+    M["Email service<br/>Ethereal (test SMTP)"]
+    X["External API<br/>TheMealDB"]
+
+    C -->|"HTTP(S) + JSON, JWT in the Authorization header"| API
+    API -->|SQL| DB
+    API -->|"cache-aside, 60 s TTL"| R
+    API -->|"SMTP via Nodemailer"| M
+    API -->|"HTTPS via fetch"| X
+```
+
+- **HTTP and HTTPS.** Locally the server speaks plain HTTP on `localhost`. In a deployment it runs behind HTTPS, which the iOS app requires for anything other than localhost.
+- **CORS.** The `cors()` middleware allows one origin, set in `CORS_ORIGIN`. Browser-based clients need this; the iOS app isn't affected by CORS.
+- **Docker.** `docker-compose.yml` runs PostgreSQL and Redis. The API runs with `npm run dev`.
+
 ### Entity–relationship diagram
+
+```mermaid
+erDiagram
+    users ||--o{ recipes : "authors"
+    users ||--o{ ratings : "gives"
+    recipes ||--|{ recipe_ingredients : "has"
+    ingredients ||--o{ recipe_ingredients : "used in"
+    recipes ||--o{ ratings : "receives"
+
+    users {
+        uuid id PK
+        varchar email UK
+        varchar display_name
+        varchar password_hash
+        user_role role
+        timestamptz created_at
+    }
+    recipes {
+        uuid id PK
+        uuid author_id FK
+        varchar title
+        text description
+        text instructions
+        integer servings
+        integer total_time_minutes
+        recipe_difficulty difficulty
+        varchar image_url
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    recipe_ingredients {
+        uuid id PK
+        uuid recipe_id FK
+        uuid ingredient_id FK
+        integer position
+        double_precision amount
+        measurement_unit unit
+        varchar note
+        boolean is_optional
+        varchar group_name
+    }
+    ingredients {
+        uuid id PK
+        varchar name UK
+        ingredient_category category
+    }
+    ratings {
+        uuid id PK
+        uuid recipe_id FK
+        uuid user_id FK
+        smallint stars
+        varchar comment
+        timestamptz created_at
+        timestamptz updated_at
+    }
+```
 
 ### Data dictionary
 
+The enum types are PostgreSQL enums:
+- `user_role`: `user`, `admin`.
+- `recipe_difficulty`: `easy`, `medium`, `hard`.
+- `measurement_unit`: the units in section 1.
+- `ingredient_category`: the categories in section 1.
+
+**users**
+
+| Column | Type | Required | Unique | Foreign key |
+|---|---|---|---|---|
+| id | uuid | yes | yes (PK) | |
+| email | varchar(254) | yes | yes | |
+| display_name | varchar(100) | yes | no | |
+| password_hash | varchar(100) | yes | no | |
+| role | user_role, default `user` | yes | no | |
+| created_at | timestamptz, default now() | yes | no | |
+
+**recipes**
+
+| Column | Type | Required | Unique | Foreign key |
+|---|---|---|---|---|
+| id | uuid | yes | yes (PK) | |
+| author_id | uuid | yes | no | users.id |
+| title | varchar(200) | yes | no | |
+| description | text | no | no | |
+| instructions | text | yes | no | |
+| servings | integer (> 0) | no | no | |
+| total_time_minutes | integer (> 0) | no | no | |
+| difficulty | recipe_difficulty | no | no | |
+| image_url | varchar(500) | no | no | |
+| created_at | timestamptz, default now() | yes | no | |
+| updated_at | timestamptz, default now() | yes | no | |
+
+**recipe_ingredients**
+
+| Column | Type | Required | Unique | Foreign key |
+|---|---|---|---|---|
+| id | uuid | yes | yes (PK) | |
+| recipe_id | uuid | yes | together with position | recipes.id |
+| ingredient_id | uuid | yes | no | ingredients.id |
+| position | integer | yes | together with recipe_id | |
+| amount | double precision (> 0) | no (empty means "to taste") | no | |
+| unit | measurement_unit | only with an amount | no | |
+| note | varchar(200) | no | no | |
+| is_optional | boolean, default false | yes | no | |
+| group_name | varchar(100) | no | no | |
+
+The rule "an ingredient at most once per group" is enforced by the Recipe aggregate, not by a constraint.
+
+**ingredients**
+
+| Column | Type | Required | Unique | Foreign key |
+|---|---|---|---|---|
+| id | uuid | yes | yes (PK) | |
+| name | varchar(100) | yes | yes; the service also rejects names that differ only in letter case | |
+| category | ingredient_category, default `other` | yes | no | |
+
+**ratings**
+
+| Column | Type | Required | Unique | Foreign key |
+|---|---|---|---|---|
+| id | uuid | yes | yes (PK) | |
+| recipe_id | uuid | yes | together with user_id | recipes.id |
+| user_id | uuid | yes | together with recipe_id | users.id |
+| stars | smallint (1–5) | yes | no | |
+| comment | varchar(500) | no | no | |
+| created_at | timestamptz, default now() | yes | no | |
+| updated_at | timestamptz, default now() | yes | no | |
+
+### Delete behaviour and indexes
+
+| Foreign key | On delete | Why |
+|---|---|---|
+| recipe_ingredients.recipe_id → recipes | CASCADE | Lines are part of the Recipe aggregate and have no meaning without it. |
+| ratings.recipe_id → recipes | CASCADE | A rating belongs to the recipe it rates. |
+| recipe_ingredients.ingredient_id → ingredients | RESTRICT | Business rule 3: an ingredient can't be deleted while a recipe uses it. |
+| recipes.author_id → users | RESTRICT | The API doesn't delete users. RESTRICT protects their recipes. |
+| ratings.user_id → users | RESTRICT | The same reason. |
+
+**Indexes:**
+- primary keys on every `id`;
+- unique `users.email` (used to log in);
+- unique `ingredients.name`;
+- unique `(ratings.recipe_id, ratings.user_id)`, which enforces business rule 1 and also serves lookups by recipe;
+- unique `(recipe_ingredients.recipe_id, recipe_ingredients.position)`;
+- `recipe_ingredients.ingredient_id`, for the "is this ingredient in use?" check and the search by ingredient;
+- `recipes.author_id`.
+
 ### Environment variables
+
+`.env.example` is at the repository root. The real `.env` is never committed.
+
+| Variable | Purpose |
+|---|---|
+| `PORT` | The HTTP port of the API |
+| `NODE_ENV` | `development` or `production` |
+| `CORS_ORIGIN` | The one origin allowed by CORS |
+| `LOG_LEVEL` | The logger's minimum level |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | The PostgreSQL connection |
+| `REDIS_URL` | The Redis connection |
+| `JWT_SECRET`, `JWT_EXPIRES_IN` | Signing key and lifetime of the login token |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | The email service. With an empty user, an Ethereal test account is created on start. |
+| `MEALDB_BASE_URL` | TheMealDB's API address |
 
 ## 5. REST API
 
