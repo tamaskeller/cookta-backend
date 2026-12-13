@@ -6,6 +6,7 @@ import { RecipeQueryService } from "../../src/application/recipes/RecipeQuerySer
 import { ForbiddenError, NotFoundError } from "../../src/application/shared/errors";
 import { DomainError } from "../../src/domain/errors/DomainError";
 import { Ingredient } from "../../src/domain/ingredients/Ingredient";
+import { Recipe } from "../../src/domain/recipes/Recipe";
 import { FakeCache, FakeImportSource, FakeIngredients, FakeReads, FakeRecipes } from "../fakes";
 
 const author = { id: "author", role: "user" as const };
@@ -16,6 +17,21 @@ const soup: CreateRecipeRequest = {
   title: "Onion soup",
   instructions: "Cook the onions.",
   ingredients: [{ ingredientId: onion.id, amount: 3, unit: "piece" }],
+};
+
+const simmer = { id: "step-1", description: "Simmer until soft.", tips: null, activeSeconds: null, waitingSeconds: 600, ingredients: [] };
+const soupContent = {
+  title: "Onion soup",
+  instructions: null,
+  description: null,
+  servings: null,
+  totalTimeMinutes: null,
+  difficulty: null,
+  term: null,
+  cuisines: [],
+  imageUrl: null,
+  lines: [{ ingredientId: onion.id, amount: 3, unit: "piece" as const, note: null, isOptional: false, group: null }],
+  steps: [simmer],
 };
 
 describe("RecipeQueryService (cache-aside)", () => {
@@ -31,7 +47,7 @@ describe("RecipeQueryService (cache-aside)", () => {
   it("reads the database on a miss and stores the result", async () => {
     const page = await queries.list({ page: 1, pageSize: 20 });
     assert.equal(reads.searches, 1);
-    assert.deepEqual(cache.values.get("recipes:list::1:20"), page);
+    assert.deepEqual(cache.values.get("recipes:list:en::1:20"), page);
   });
 
   it("answers from the cache on a hit, without reading the database", async () => {
@@ -45,6 +61,31 @@ describe("RecipeQueryService (cache-aside)", () => {
     await queries.list({ search: "soup", page: 2, pageSize: 20 });
     await queries.list({ search: "stew", page: 1, pageSize: 20 });
     assert.equal(reads.searches, 3);
+  });
+
+  it("answers in the asked language, with one cache entry per language", async () => {
+    await recipes.save(
+      Recipe.create({
+        id: "22222222-2222-4222-8222-222222222222",
+        authorId: author.id,
+        now: new Date(),
+        content: {
+          ...soupContent,
+          translations: { hu: { title: "Hagymaleves" } },
+          steps: [{ ...simmer, translations: { hu: { description: "Főzd puhára." } } }],
+        },
+      }),
+    );
+    const english = await queries.list({ page: 1, pageSize: 20 }, "en");
+    const hungarian = await queries.list({ page: 1, pageSize: 20 }, "hu");
+    assert.equal(english.items[0].title, "Onion soup");
+    assert.equal(hungarian.items[0].title, "Hagymaleves");
+    assert.equal(reads.searches, 2);
+    assert.ok(cache.values.has("recipes:list:hu::1:20"));
+
+    const [recipe] = await queries.catalog("hu");
+    assert.equal(recipe.steps[0].description, "Főzd puhára.");
+    assert.equal(recipe.ingredients[0].note, null);
   });
 
   it("returns the whole catalog in full, without caching it", async () => {

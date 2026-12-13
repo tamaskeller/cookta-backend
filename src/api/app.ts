@@ -10,6 +10,7 @@ import { catalogRoutes } from "./catalog/catalogRoutes";
 import { authMiddleware } from "./middleware/authMiddleware";
 import { errorHandler, notFound } from "./middleware/errorHandler";
 import { requestLogger } from "./middleware/requestLogger";
+import { negotiateLanguage } from "./middleware/language";
 import type { RatingController } from "./ratings/RatingController";
 import { ratingRoutes } from "./ratings/ratingRoutes";
 import type { RecipeController } from "./recipes/RecipeController";
@@ -35,6 +36,7 @@ export function createApp({ logger, corsOrigin, tokens, controllers }: AppDepend
   app.use(cors({ origin: corsOrigin }));
   app.use(express.json());
   app.use(requestLogger(logger));
+  app.use(negotiateLanguage);
 
   app.use("/api/v1/auth", authRoutes(controllers.auth, auth));
   app.use("/api/v1/recipes", recipeRoutes(controllers.recipes, controllers.ratings, auth));

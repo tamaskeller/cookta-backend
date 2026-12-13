@@ -11,24 +11,24 @@ export class RecipeController {
     private readonly queries: RecipeQueryService,
   ) {}
 
-  list = async (_req: Request, res: Response) => {
-    res.json(await this.queries.list(res.locals.query as RecipeSearchQuery));
+  list = async (req: Request, res: Response) => {
+    res.json(await this.queries.list(res.locals.query as RecipeSearchQuery, req.language));
   };
 
-  catalog = async (_req: Request, res: Response) => {
-    res.json(await this.queries.catalog());
+  catalog = async (req: Request, res: Response) => {
+    res.json(await this.queries.catalog(req.language));
   };
 
   get = async (req: Request<{ id: string }>, res: Response) => {
-    res.json(await this.queries.get(req.params.id));
+    res.json(await this.queries.get(req.params.id, req.language));
   };
 
   create = async (req: Request, res: Response) => {
-    res.status(201).json(await this.commands.create(req.body, currentUser(req)));
+    res.status(201).json(await this.commands.create(req.body, currentUser(req), req.language));
   };
 
   update = async (req: Request<{ id: string }>, res: Response) => {
-    res.json(await this.commands.update(req.params.id, req.body, currentUser(req)));
+    res.json(await this.commands.update(req.params.id, req.body, currentUser(req), req.language));
   };
 
   delete = async (req: Request<{ id: string }>, res: Response) => {
@@ -37,6 +37,6 @@ export class RecipeController {
   };
 
   importFromMealDb = async (req: Request, res: Response) => {
-    res.status(201).json(await this.commands.importFromMealDb(req.body.mealDbId, currentUser(req)));
+    res.status(201).json(await this.commands.importFromMealDb(req.body.mealDbId, currentUser(req), req.language));
   };
 }

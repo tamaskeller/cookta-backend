@@ -1,16 +1,18 @@
 import { randomUUID } from "node:crypto";
 import type { RecipeContent } from "../../domain/recipes/Recipe";
+import type { Language } from "../../domain/shared/Language";
 import { IngredientMapper } from "../ingredients/IngredientMapper";
+import { localized } from "../shared/localize";
 import type { CreateRecipeRequest, RecipeDto, RecipeIngredientInput, RecipeStepInput, RecipeSummaryDto } from "./dto";
 import type { RecipeDetails, RecipeSummary } from "./RecipeReadRepository";
 
-/** Converts between recipe read models, requests and DTOs. */
+/** Converts between recipe read models, requests and DTOs; DTOs come in the asked language. */
 export const RecipeMapper = {
-  toSummaryDto(summary: RecipeSummary): RecipeSummaryDto {
+  toSummaryDto(summary: RecipeSummary, language: Language): RecipeSummaryDto {
     return {
       id: summary.id,
-      title: summary.title,
-      description: summary.description,
+      title: localized(summary.title, "title", summary.translations, language),
+      description: localized(summary.description, "description", summary.translations, language),
       servings: summary.servings,
       totalTimeMinutes: summary.totalTimeMinutes,
       difficulty: summary.difficulty,
@@ -21,24 +23,24 @@ export const RecipeMapper = {
     };
   },
 
-  toDto(details: RecipeDetails): RecipeDto {
+  toDto(details: RecipeDetails, language: Language): RecipeDto {
     return {
-      ...RecipeMapper.toSummaryDto(details),
-      instructions: details.instructions,
+      ...RecipeMapper.toSummaryDto(details, language),
+      instructions: localized(details.instructions, "instructions", details.translations, language),
       term: details.term,
       cuisines: details.cuisines,
       ingredients: details.lines.map((line) => ({
-        ingredient: IngredientMapper.fromData(line.ingredient),
+        ingredient: IngredientMapper.fromData(line.ingredient, language),
         amount: line.amount,
         unit: line.unit,
-        note: line.note,
+        note: localized(line.note, "note", line.translations, language),
         isOptional: line.isOptional,
-        group: line.group,
+        group: localized(line.group, "group", line.translations, language),
       })),
       steps: details.steps.map((step) => ({
         id: step.id,
-        description: step.description,
-        tips: step.tips,
+        description: localized(step.description, "description", step.translations, language),
+        tips: localized(step.tips, "tips", step.translations, language),
         activeSeconds: step.activeSeconds,
         waitingSeconds: step.waitingSeconds,
         ingredients: step.ingredients.map((ingredient) => ({

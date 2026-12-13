@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { SOURCE_LANGUAGE, type Language } from "../../domain/shared/Language";
 import { Ingredient } from "../../domain/ingredients/Ingredient";
 import type { IngredientRepository } from "../../domain/ingredients/IngredientRepository";
 import { DomainError } from "../../domain/errors/DomainError";
@@ -24,7 +25,8 @@ export class RecipeCommandService {
     private readonly importSource: RecipeImportSource,
   ) {}
 
-  async create(request: CreateRecipeRequest, user: AuthUser): Promise<RecipeDto> {
+  /** Answers with the stored recipe, in `language` (like every method that returns a recipe). */
+  async create(request: CreateRecipeRequest, user: AuthUser, language: Language = SOURCE_LANGUAGE): Promise<RecipeDto> {
     const recipe = Recipe.create({
       id: randomUUID(),
       authorId: user.id,
@@ -32,10 +34,15 @@ export class RecipeCommandService {
       now: new Date(),
     });
     await this.requireIngredients(recipe.content);
-    return this.store(recipe);
+    return this.store(recipe, language);
   }
 
-  async update(id: string, request: UpdateRecipeRequest, user: AuthUser): Promise<RecipeDto> {
+  async update(
+    id: string,
+    request: UpdateRecipeRequest,
+    user: AuthUser,
+    language: Language = SOURCE_LANGUAGE,
+  ): Promise<RecipeDto> {
     const recipe = await this.requireChangeable(id, user);
     const { ingredients, steps, ...fields } = request;
     const changes: Partial<RecipeContent> = { ...fields };
@@ -43,7 +50,7 @@ export class RecipeCommandService {
     if (steps !== undefined) changes.steps = RecipeMapper.toSteps(steps);
     recipe.update(changes, new Date());
     if (ingredients !== undefined || steps !== undefined) await this.requireIngredients(recipe.content);
-    return this.store(recipe);
+    return this.store(recipe, language);
   }
 
   async delete(id: string, user: AuthUser): Promise<void> {
@@ -57,7 +64,7 @@ export class RecipeCommandService {
    * case, or created with the category "other"; measures like "200g" become an amount and a
    * unit, anything else becomes "to taste" with the original text in the note.
    */
-  async importFromMealDb(mealDbId: string, user: AuthUser): Promise<RecipeDto> {
+  async importFromMealDb(mealDbId: string, user: AuthUser, language: Language = SOURCE_LANGUAGE): Promise<RecipeDto> {
     const meal = await this.importSource.findMeal(mealDbId);
     if (!meal) throw new NotFoundError(`TheMealDB has no meal with the ID ${mealDbId}.`);
 
@@ -96,15 +103,15 @@ export class RecipeCommandService {
         steps: [],
       },
     });
-    return this.store(recipe);
+    return this.store(recipe, language);
   }
 
-  private async store(recipe: Recipe): Promise<RecipeDto> {
+  private async store(recipe: Recipe, language: Language): Promise<RecipeDto> {
     await this.recipes.save(recipe);
     await this.cache.invalidateLists();
     const details = await this.reads.findDetails(recipe.id);
     if (!details) throw new NotFoundError("Recipe not found.");
-    return RecipeMapper.toDto(details);
+    return RecipeMapper.toDto(details, language);
   }
 
   private async requireChangeable(id: string, user: AuthUser): Promise<Recipe> {

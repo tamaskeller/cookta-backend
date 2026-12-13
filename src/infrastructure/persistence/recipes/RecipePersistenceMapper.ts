@@ -33,6 +33,7 @@ export const RecipePersistenceMapper = {
         term: entity.term,
         cuisines: entity.cuisines,
         imageUrl: entity.imageUrl,
+        translations: entity.translations,
         lines: [...lines]
           .sort(byPosition)
           .map((line) => ({
@@ -42,6 +43,7 @@ export const RecipePersistenceMapper = {
             note: line.note,
             isOptional: line.isOptional,
             group: line.groupName,
+            translations: line.translations,
           })),
         steps: [...steps].sort(byPosition).map((step) => ({
           id: step.id,
@@ -53,6 +55,7 @@ export const RecipePersistenceMapper = {
             .filter((ingredient) => ingredient.stepId === step.id)
             .sort(byPosition)
             .map((ingredient) => ({ ingredientId: ingredient.ingredientId, amount: ingredient.amount, unit: ingredient.unit })),
+          translations: step.translations,
         })),
       },
     });
@@ -72,6 +75,7 @@ export const RecipePersistenceMapper = {
       term: content.term,
       cuisines: content.cuisines,
       imageUrl: content.imageUrl,
+      translations: content.translations ?? {},
       createdAt: recipe.createdAt,
       updatedAt: recipe.updatedAt,
     });
@@ -89,6 +93,7 @@ export const RecipePersistenceMapper = {
         note: line.note,
         isOptional: line.isOptional,
         groupName: line.group,
+        translations: line.translations ?? {},
       }),
     );
   },
@@ -103,6 +108,7 @@ export const RecipePersistenceMapper = {
         tips: step.tips,
         activeSeconds: step.activeSeconds,
         waitingSeconds: step.waitingSeconds,
+        translations: step.translations ?? {},
       }),
     );
   },

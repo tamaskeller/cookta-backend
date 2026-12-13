@@ -1,4 +1,4 @@
-import { ILike, In, type DataSource, type Repository } from "typeorm";
+import { In, type DataSource, type Repository } from "typeorm";
 import type { Ingredient } from "../../../domain/ingredients/Ingredient";
 import type { IngredientRepository } from "../../../domain/ingredients/IngredientRepository";
 import { escapeLike } from "../sql";
@@ -37,11 +37,16 @@ export class TypeOrmIngredientRepository implements IngredientRepository {
   }
 
   async list(search?: string): Promise<Ingredient[]> {
-    const entities = await this.repository.find({
-      where: search ? { name: ILike(`%${escapeLike(search)}%`) } : {},
-      order: { name: "ASC" },
-    });
-    return entities.map(IngredientPersistenceMapper.toDomain);
+    const query = this.repository.createQueryBuilder("ingredient").orderBy("ingredient.name", "ASC");
+    if (search) {
+      // The English name or a translated one.
+      query.where(
+        `ingredient.name ILIKE :pattern OR EXISTS (
+           SELECT 1 FROM jsonb_each(ingredient.translations) t WHERE t.value->>'name' ILIKE :pattern)`,
+        { pattern: `%${escapeLike(search)}%` },
+      );
+    }
+    return (await query.getMany()).map(IngredientPersistenceMapper.toDomain);
   }
 
   async isInUse(id: string): Promise<boolean> {

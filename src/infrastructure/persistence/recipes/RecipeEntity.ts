@@ -1,4 +1,5 @@
 import { Check, Column, Entity, Index, JoinColumn, ManyToOne, OneToMany, PrimaryColumn } from "typeorm";
+import type { Translations } from "../../../domain/shared/Language";
 import type { Cuisine } from "../../../domain/ingredients/Tags";
 import { DIFFICULTIES, type Difficulty } from "../../../domain/recipes/Difficulty";
 import { TERMS, type Term } from "../../../domain/recipes/Term";
@@ -55,4 +56,8 @@ export class RecipeEntity {
 
   @OneToMany(() => RecipeIngredientEntity, (line) => line.recipe)
   lines?: RecipeIngredientEntity[];
+
+  /** Translated text fields, for example `{ "hu": { "title": "…" } }`. */
+  @Column({ type: "jsonb", default: () => "'{}'" })
+  translations!: Translations<"title" | "description" | "instructions">;
 }

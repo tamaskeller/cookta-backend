@@ -1,4 +1,5 @@
 import { DomainError } from "../errors/DomainError";
+import type { Translations } from "../shared/Language";
 import type { Role } from "../users/Role";
 import { distinct, type Cuisine } from "../ingredients/Tags";
 import type { Difficulty } from "./Difficulty";
@@ -22,6 +23,8 @@ export interface RecipeContent {
   lines: RecipeIngredient[];
   /** The method step by step, in order. */
   steps: RecipeStep[];
+  /** The title, description and instructions in other languages. */
+  translations?: Translations<"title" | "description" | "instructions">;
 }
 
 /**

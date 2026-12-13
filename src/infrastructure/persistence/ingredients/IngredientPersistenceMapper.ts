@@ -12,6 +12,7 @@ export const IngredientPersistenceMapper = {
       cuisines: entity.cuisines,
       dietaryClass: entity.dietaryClass,
       allergens: entity.allergens,
+      translations: entity.translations,
     });
   },
 

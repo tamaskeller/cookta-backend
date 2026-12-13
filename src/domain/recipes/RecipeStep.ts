@@ -1,3 +1,4 @@
+import type { Translations } from "../shared/Language";
 import type { Unit } from "./Unit";
 
 /** An ingredient used in one step, with the amount that step needs. */
@@ -18,4 +19,6 @@ export interface RecipeStep {
   /** Time the dish needs without the cook (rising, simmering), in seconds. */
   readonly waitingSeconds: number | null;
   readonly ingredients: StepIngredient[];
+  /** The description and tips in other languages. */
+  readonly translations?: Translations<"description" | "tips">;
 }

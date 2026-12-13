@@ -1,4 +1,5 @@
 import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, Unique } from "typeorm";
+import type { Translations } from "../../../domain/shared/Language";
 import { UNITS, type Unit } from "../../../domain/recipes/Unit";
 import { IngredientEntity } from "../ingredients/IngredientEntity";
 import { RecipeEntity } from "./RecipeEntity";
@@ -42,4 +43,8 @@ export class RecipeIngredientEntity {
 
   @Column({ name: "group_name", type: "varchar", length: 100, nullable: true })
   groupName!: string | null;
+
+  /** Translated text fields, for example `{ "hu": { "note": "…" } }`. */
+  @Column({ type: "jsonb", default: () => "'{}'" })
+  translations!: Translations<"note" | "group">;
 }

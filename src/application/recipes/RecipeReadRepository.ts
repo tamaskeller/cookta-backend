@@ -3,6 +3,7 @@ import type { Difficulty } from "../../domain/recipes/Difficulty";
 import type { RecipeStep } from "../../domain/recipes/RecipeStep";
 import type { Term } from "../../domain/recipes/Term";
 import type { Unit } from "../../domain/recipes/Unit";
+import type { Translations } from "../../domain/shared/Language";
 import type { IngredientData } from "../ingredients/dto";
 
 // Read models: plain objects already shaped for responses, with names and average ratings
@@ -19,6 +20,8 @@ export interface RecipeSummary {
   author: { id: string; displayName: string };
   averageRating: number | null;
   ratingCount: number;
+  /** The title, description and instructions in other languages. */
+  translations: Translations<"title" | "description" | "instructions">;
 }
 
 export interface RecipeDetails extends RecipeSummary {
@@ -32,6 +35,7 @@ export interface RecipeDetails extends RecipeSummary {
     note: string | null;
     isOptional: boolean;
     group: string | null;
+    translations: Translations<"note" | "group">;
   }[];
   steps: RecipeStep[];
   createdAt: Date;

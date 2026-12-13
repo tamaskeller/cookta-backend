@@ -1,5 +1,6 @@
 import { DomainError } from "../errors/DomainError";
 import type { Unit } from "../recipes/Unit";
+import type { Translations } from "../shared/Language";
 import type { IngredientCategory } from "./IngredientCategory";
 import { distinct, type Allergen, type Cuisine, type DietaryClass } from "./Tags";
 
@@ -13,6 +14,8 @@ export interface IngredientDetails {
   cuisines: Cuisine[];
   dietaryClass: DietaryClass | null;
   allergens: Allergen[];
+  /** The name in other languages. */
+  translations: Translations<"name">;
 }
 
 const NO_DETAILS: IngredientDetails = {
@@ -22,6 +25,7 @@ const NO_DETAILS: IngredientDetails = {
   cuisines: [],
   dietaryClass: null,
   allergens: [],
+  translations: {},
 };
 
 /**

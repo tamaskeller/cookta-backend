@@ -2,6 +2,7 @@ import { Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from "typ
 import { INGREDIENT_CATEGORIES, type IngredientCategory } from "../../../domain/ingredients/IngredientCategory";
 import { DIETARY_CLASSES, type Allergen, type Cuisine, type DietaryClass } from "../../../domain/ingredients/Tags";
 import { UNITS, type Unit } from "../../../domain/recipes/Unit";
+import type { Translations } from "../../../domain/shared/Language";
 
 @Entity("ingredients")
 export class IngredientEntity {
@@ -34,4 +35,8 @@ export class IngredientEntity {
 
   @Column({ type: "text", array: true, default: () => "'{}'" })
   allergens!: Allergen[];
+
+  /** Translated text fields, for example `{ "hu": { "name": "…" } }`. */
+  @Column({ type: "jsonb", default: () => "'{}'" })
+  translations!: Translations<"name">;
 }

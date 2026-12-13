@@ -5,6 +5,7 @@ import type {
   RecipeReadRepository,
   RecipeSummary,
 } from "../../../application/recipes/RecipeReadRepository";
+import type { Translations } from "../../../domain/shared/Language";
 import { escapeLike } from "../sql";
 
 // The query side reads with SQL shaped for the responses: one query joins the author and
@@ -12,7 +13,7 @@ import { escapeLike } from "../sql";
 
 const SUMMARY_COLUMNS = `
   r.id, r.title, r.description, r.servings, r.total_time_minutes, r.difficulty, r.image_url,
-  r.instructions, r.term, r.cuisines, r.created_at, r.updated_at,
+  r.instructions, r.term, r.cuisines, r.translations, r.created_at, r.updated_at,
   u.id AS author_id, u.display_name AS author_name,
   AVG(rt.stars)::float AS average_rating, COUNT(rt.id)::int AS rating_count`;
 
@@ -21,13 +22,18 @@ const FROM = `
   JOIN users u ON u.id = r.author_id
   LEFT JOIN ratings rt ON rt.recipe_id = r.id`;
 
+// A title or ingredient name in any language.
 const MATCHES_SEARCH = `
-  ($1::text IS NULL OR r.title ILIKE $1 OR EXISTS (
+  ($1::text IS NULL OR r.title ILIKE $1
+   OR EXISTS (SELECT 1 FROM jsonb_each(r.translations) t WHERE t.value->>'title' ILIKE $1)
+   OR EXISTS (
     SELECT 1 FROM recipe_ingredients ri JOIN ingredients i ON i.id = ri.ingredient_id
-    WHERE ri.recipe_id = r.id AND i.name ILIKE $1))`;
+    WHERE ri.recipe_id = r.id AND (i.name ILIKE $1
+      OR EXISTS (SELECT 1 FROM jsonb_each(i.translations) t WHERE t.value->>'name' ILIKE $1))))`;
 
 const INGREDIENT_COLUMNS = `
-  i.id, i.name, i.category, i.unit AS ingredient_unit, i.parent_id, i.cuisines, i.dietary_class, i.allergens`;
+  i.id, i.name, i.category, i.unit AS ingredient_unit, i.parent_id, i.cuisines, i.dietary_class, i.allergens,
+  i.translations AS ingredient_translations`;
 
 type Line = RecipeDetails["lines"][number];
 type Step = RecipeDetails["steps"][number];
@@ -47,6 +53,8 @@ interface LineRow {
   cuisines: Line["ingredient"]["cuisines"];
   dietary_class: Line["ingredient"]["dietaryClass"];
   allergens: Line["ingredient"]["allergens"];
+  ingredient_translations: Line["ingredient"]["translations"];
+  line_translations: Line["translations"];
 }
 
 interface StepRow {
@@ -56,6 +64,7 @@ interface StepRow {
   tips: string | null;
   active_seconds: number | null;
   waiting_seconds: number | null;
+  translations: Translations<"description" | "tips">;
 }
 
 interface StepIngredientRow {
@@ -76,6 +85,7 @@ interface SummaryRow {
   instructions: string | null;
   term: RecipeDetails["term"];
   cuisines: RecipeDetails["cuisines"];
+  translations: RecipeSummary["translations"];
   created_at: Date;
   updated_at: Date;
   author_id: string;
@@ -124,13 +134,14 @@ export class TypeOrmRecipeReadRepository implements RecipeReadRepository {
     const recipeIds = rows.map((row) => row.id);
 
     const lines: LineRow[] = await this.dataSource.query(
-      `SELECT ri.recipe_id, ri.amount, ri.unit, ri.note, ri.is_optional, ri.group_name, ${INGREDIENT_COLUMNS}
+      `SELECT ri.recipe_id, ri.amount, ri.unit, ri.note, ri.is_optional, ri.group_name,
+              ri.translations AS line_translations, ${INGREDIENT_COLUMNS}
        FROM recipe_ingredients ri JOIN ingredients i ON i.id = ri.ingredient_id
        WHERE ri.recipe_id = ANY($1) ORDER BY ri.recipe_id, ri.position`,
       [recipeIds],
     );
     const steps: StepRow[] = await this.dataSource.query(
-      `SELECT s.id, s.recipe_id, s.description, s.tips, s.active_seconds, s.waiting_seconds
+      `SELECT s.id, s.recipe_id, s.description, s.tips, s.active_seconds, s.waiting_seconds, s.translations
        FROM recipe_steps s WHERE s.recipe_id = ANY($1) ORDER BY s.recipe_id, s.position`,
       [recipeIds],
     );
@@ -160,12 +171,14 @@ export class TypeOrmRecipeReadRepository implements RecipeReadRepository {
             cuisines: line.cuisines,
             dietaryClass: line.dietary_class,
             allergens: line.allergens,
+            translations: line.ingredient_translations,
           },
           amount: line.amount,
           unit: line.unit,
           note: line.note,
           isOptional: line.is_optional,
           group: line.group_name,
+          translations: line.line_translations,
         })),
       steps: steps
         .filter((step) => step.recipe_id === row.id)
@@ -178,6 +191,7 @@ export class TypeOrmRecipeReadRepository implements RecipeReadRepository {
           ingredients: stepIngredients
             .filter((ingredient) => ingredient.step_id === step.id)
             .map((ingredient) => ({ ingredientId: ingredient.ingredient_id, amount: ingredient.amount, unit: ingredient.unit })),
+          translations: step.translations,
         })),
     }));
   }
@@ -195,5 +209,6 @@ function toSummary(row: SummaryRow): RecipeSummary {
     author: { id: row.author_id, displayName: row.author_name },
     averageRating: row.average_rating,
     ratingCount: row.rating_count,
+    translations: row.translations,
   };
 }

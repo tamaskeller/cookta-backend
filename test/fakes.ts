@@ -79,12 +79,14 @@ export class FakeReads implements RecipeReadRepository {
           cuisines: [],
           dietaryClass: null,
           allergens: [],
+          translations: {},
         },
         amount: line.amount,
         unit: line.unit,
         note: line.note,
         isOptional: line.isOptional,
         group: line.group,
+        translations: line.translations ?? {},
       })),
     };
   }
@@ -107,6 +109,7 @@ export class FakeReads implements RecipeReadRepository {
       author: { id: recipe.authorId, displayName: "Author" },
       averageRating: null,
       ratingCount: 0,
+      translations: content.translations ?? {},
     };
   }
 }

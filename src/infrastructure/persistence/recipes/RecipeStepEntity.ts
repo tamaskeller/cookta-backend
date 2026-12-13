@@ -1,4 +1,5 @@
 import { Check, Column, Entity, JoinColumn, ManyToOne, PrimaryColumn, Unique } from "typeorm";
+import type { Translations } from "../../../domain/shared/Language";
 import { RecipeEntity } from "./RecipeEntity";
 
 @Entity("recipe_steps")
@@ -30,4 +31,8 @@ export class RecipeStepEntity {
 
   @Column({ name: "waiting_seconds", type: "integer", nullable: true })
   waitingSeconds!: number | null;
+
+  /** Translated text fields, for example `{ "hu": { "description": "…" } }`. */
+  @Column({ type: "jsonb", default: () => "'{}'" })
+  translations!: Translations<"description" | "tips">;
 }
