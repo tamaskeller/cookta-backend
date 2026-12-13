@@ -40,6 +40,7 @@ Admins moderate the content and keep the ingredient list tidy. The backend holds
 
 - **Units:** a fixed list: g, dkg, kg, ml, dl, l, tsp, tbsp, piece, pinch, clove, slice, bunch, can. They convert only within a family: mass (g, dkg, kg), volume (ml, dl, l, tsp, tbsp), or a count unit on its own. An ingredient's default unit fixes its family.
 - **Tags:** cuisines (hungarian, centralEuropean, italian, french, mediterranean, middleEastern, indian, eastAsian, southeastAsian, mexican, american, other), dietary class (plantBased, vegetarian, meatOrFish) and the 14 EU allergens.
+- **Languages:** texts are written in English, and catalog items can carry Hungarian translations of their names, titles, descriptions, instructions, notes, groups, steps and tips.
 - **Categories:** vegetables, fruit, dairyAndEggs, meat, fishAndSeafood, grainsAndLegumes, baking, herbsAndSpices, oilsAndFats, condimentsAndSauces, cannedAndJarred, nutsAndSeeds, beverages, brewing, other.
 - **Group:** lines with the same group are listed together, in the order the groups first appear, with ungrouped lines first. For example, in a mushroom cream soup some mushrooms are blended into the soup and some are kept whole as a "Topping".
 
@@ -291,6 +292,7 @@ erDiagram
         recipe_term term
         text_array cuisines
         varchar image_url
+        jsonb translations
         timestamptz created_at
         timestamptz updated_at
     }
@@ -304,6 +306,7 @@ erDiagram
         varchar note
         boolean is_optional
         varchar group_name
+        jsonb translations
     }
     ingredients {
         uuid id PK
@@ -314,6 +317,7 @@ erDiagram
         text_array cuisines
         dietary_class dietary_class
         text_array allergens
+        jsonb translations
     }
     recipe_steps {
         uuid id PK
@@ -323,6 +327,7 @@ erDiagram
         text tips
         integer active_seconds
         integer waiting_seconds
+        jsonb translations
     }
     recipe_step_ingredients {
         uuid id PK
@@ -353,7 +358,7 @@ The enum types are PostgreSQL enums:
 - `recipe_term`: `short`, `long`.
 - `dietary_class`: `plantBased`, `vegetarian`, `meatOrFish`.
 
-Cuisines and allergens are `text[]` arrays (default empty) of the values in section 1.
+Cuisines and allergens are `text[]` arrays (default empty) of the values in section 1. A `translations` column (`jsonb`, default `{}`) holds a row's text fields in other languages, for example `{ "hu": { "name": "Túró" } }`.
 
 **users**
 
@@ -381,6 +386,7 @@ Cuisines and allergens are `text[]` arrays (default empty) of the values in sect
 | term | recipe_term | no | no | |
 | cuisines | text[], default empty | yes | no | |
 | image_url | varchar(500) | no | no | |
+| translations | jsonb: title, description, instructions | yes | no | |
 | created_at | timestamptz, default now() | yes | no | |
 | updated_at | timestamptz, default now() | yes | no | |
 
@@ -397,6 +403,7 @@ Cuisines and allergens are `text[]` arrays (default empty) of the values in sect
 | note | varchar(200) | no | no | |
 | is_optional | boolean, default false | yes | no | |
 | group_name | varchar(100) | no | no | |
+| translations | jsonb: note, group | yes | no | |
 
 The rule "an ingredient at most once per group" is enforced by the Recipe aggregate, not by a constraint.
 
@@ -412,6 +419,7 @@ The rule "an ingredient at most once per group" is enforced by the Recipe aggreg
 | cuisines | text[], default empty | yes | no | |
 | dietary_class | dietary_class | no | no | |
 | allergens | text[], default empty | yes | no | |
+| translations | jsonb: name | yes | no | |
 
 **recipe_steps**
 
@@ -424,6 +432,7 @@ The rule "an ingredient at most once per group" is enforced by the Recipe aggreg
 | tips | text | no | no | |
 | active_seconds | integer (> 0) | no | no | |
 | waiting_seconds | integer (> 0) | no | no | |
+| translations | jsonb: description, tips | yes | no | |
 
 **recipe_step_ingredients**
 
@@ -492,7 +501,7 @@ The rule "an ingredient at most once per group" is enforced by the Recipe aggreg
 
 ### Endpoints
 
-Every URL starts with `/api/v1`. "user" means any logged-in user. Reading is public; writing needs a login (a JWT in the `Authorization: Bearer …` header). Every endpoint can also answer 500.
+Every URL starts with `/api/v1`. "user" means any logged-in user. Reading is public; writing needs a login (a JWT in the `Authorization: Bearer …` header). Every endpoint can also answer 500. Catalog texts come in the language the `Accept-Language` header asks for, Hungarian (`hu`) or English (`en`, also the default); the response's `Content-Language` header says which. Error messages are always English.
 
 | Method | URL | Description | Role | Success | Errors |
 |---|---|---|---|---|---|
@@ -591,6 +600,8 @@ The prototype follows the design's layers, entities and endpoints, with a few sm
 ## 8. After the course: the Cookta app's catalog
 
 Sections 1–7 describe the prototype submitted for the course. Afterwards the backend became the Cookta app's catalog server, so the model above was extended with what the app's catalog needs: an ingredient's default unit, variants and tags, and a recipe's term, cuisines and steps. `GET /api/v1/catalog/recipes` lets the app load every recipe in one request. `npm run seed` loads the app's own catalog (213 ingredients, 9 recipes) with IDs derived from each item's slug, so a fresh database always gets the same IDs. The new fields are optional: ingredients users add and TheMealDB imports stay valid, and the app skips them until an admin completes them.
+
+The catalog is also available in Hungarian. The seed holds a Hungarian translation of every English text, and the backend answers in the language the `Accept-Language` header asks for, falling back to English, so the app gets the language of the phone. Searches match names in either language, and the cached recipe lists are kept per language. Translations come only from the seed for now: the API doesn't edit them, so changing an English text through the API leaves its translation as it was, and lines or steps sent in an update replace the old ones without translations.
 
 ## Appendix: class diagram (recipes)
 

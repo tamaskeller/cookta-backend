@@ -63,7 +63,12 @@ The design document is in [`docs/`](docs/), as two PDFs with the same content:
 its slug in the files, so a fresh database always gets the same IDs. The app reads the catalog
 from `GET /api/v1/ingredients` and `GET /api/v1/catalog/recipes`.
 
-If the database still holds the older test data, seeding stops with a message: reset it with
+The catalog comes in English or Hungarian: send `Accept-Language: hu` for Hungarian. Anything
+else, or no header, gets English. The Hungarian texts are in the seed files, next to the English
+ones (`"translations": { "hu": { … } }`).
+
+Seeding skips items that already exist, so after the seed files change, or if the database
+still holds older test data (seeding then stops with a message), reset it with
 `docker compose down -v`, then `docker compose up -d` and `npm run seed` again.
 
 ## Test users
