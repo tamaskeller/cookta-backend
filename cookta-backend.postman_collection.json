@@ -1183,14 +1183,15 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/recipes/{{recipeId}}/rating",
+              "raw": "{{baseUrl}}/recipes/{{recipeId}}/ratings/me",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "recipes",
                 "{{recipeId}}",
-                "rating"
+                "ratings",
+                "me"
               ]
             },
             "auth": {
@@ -1237,14 +1238,15 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/recipes/{{recipeId}}/rating",
+              "raw": "{{baseUrl}}/recipes/{{recipeId}}/ratings/me",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "recipes",
                 "{{recipeId}}",
-                "rating"
+                "ratings",
+                "me"
               ]
             },
             "auth": {
@@ -1290,14 +1292,15 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/recipes/{{recipeId}}/rating",
+              "raw": "{{baseUrl}}/recipes/{{recipeId}}/ratings/me",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "recipes",
                 "{{recipeId}}",
-                "rating"
+                "ratings",
+                "me"
               ]
             },
             "auth": {

@@ -5,6 +5,7 @@ import { Rating } from "./domain/ratings/Rating";
 import { Recipe } from "./domain/recipes/Recipe";
 import { User } from "./domain/users/User";
 import { env } from "./infrastructure/config/env";
+import { createLogger } from "./infrastructure/logging/logger";
 import { createDataSource } from "./infrastructure/persistence/dataSource";
 import { TypeOrmIngredientRepository } from "./infrastructure/persistence/ingredients/TypeOrmIngredientRepository";
 import { TypeOrmRatingRepository } from "./infrastructure/persistence/ratings/TypeOrmRatingRepository";
@@ -100,10 +101,13 @@ async function seed() {
   }
 
   await dataSource.destroy();
-  console.log("Seed data is ready. Test users: admin@cookta.test / Admin1234!, user@cookta.test / User1234!");
+  // Passwords never go into the log, test ones included; the README lists the test users.
+  logger.info("Seed data is ready. The test users are listed in the README.");
 }
 
+const logger = createLogger({ level: env.logLevel, pretty: env.nodeEnv === "development" });
+
 seed().catch((error) => {
-  console.error("Seeding failed:", error instanceof Error ? error.message : error);
-  process.exit(1);
+  logger.error({ err: error }, "Seeding failed");
+  process.exitCode = 1;
 });

@@ -1,5 +1,6 @@
 import { createContainer } from "./container";
 import { env } from "./infrastructure/config/env";
+import { createLogger } from "./infrastructure/logging/logger";
 
 async function main() {
   const { app, logger, dataSource, cache } = createContainer(env);
@@ -23,12 +24,13 @@ async function main() {
 }
 
 main().catch((error) => {
-  // The logger may not exist yet (for example, a missing environment variable).
-  console.error("The server couldn't start:", describe(error));
+  // The container's logger may not exist yet, so this one is created here.
+  const logger = createLogger({ level: "info", pretty: env.nodeEnv === "development" });
+  logger.fatal(`The server couldn't start: ${describe(error)}`);
   if ((error as { code?: string }).code === "ECONNREFUSED") {
-    console.error("Is the database running? Start it with: docker compose up -d");
+    logger.info("Is the database running? Start it with: docker compose up -d");
   }
-  process.exit(1);
+  process.exitCode = 1;
 });
 
 /** A refused connection is an AggregateError with an empty message; its causes say what failed. */

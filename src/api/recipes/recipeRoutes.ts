@@ -19,7 +19,8 @@ export function recipeRoutes(recipes: RecipeController, ratings: RatingControlle
   router.delete("/:id", auth, recipes.delete);
 
   router.get("/:id/ratings", ratings.list);
-  router.put("/:id/rating", auth, validate(rateRecipeSchema), ratings.rate);
+  // "me" is the caller, taken from the login token, like /auth/me.
+  router.put("/:id/ratings/me", auth, validate(rateRecipeSchema), ratings.rate);
 
   return router;
 }

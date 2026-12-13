@@ -6,7 +6,7 @@ The design document is in [`docs/`](docs/).
 
 ## Requirements
 
-- Node.js 20 or newer
+- Node.js 22.13 or newer (on Node 24: 24.11 or newer), the range TypeORM supports
 - Docker, with Docker Compose
 
 ## Getting started
