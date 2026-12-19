@@ -91,8 +91,9 @@ export class FakeReads implements RecipeReadRepository {
     };
   }
 
-  async findAllDetails(): Promise<RecipeDetails[]> {
-    const details = await Promise.all([...this.recipes.items.keys()].map((id) => this.findDetails(id)));
+  async findCatalog(): Promise<RecipeDetails[]> {
+    const published = [...this.recipes.items.values()].filter((recipe) => recipe.isPublished);
+    const details = await Promise.all(published.map((recipe) => this.findDetails(recipe.id)));
     return details.filter((recipe) => recipe !== null);
   }
 
@@ -106,6 +107,7 @@ export class FakeReads implements RecipeReadRepository {
       totalTimeMinutes: content.totalTimeMinutes,
       difficulty: content.difficulty,
       imageUrl: content.imageUrl,
+      isPublished: recipe.isPublished,
       author: { id: recipe.authorId, displayName: "Author" },
       averageRating: null,
       ratingCount: 0,

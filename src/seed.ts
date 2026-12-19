@@ -57,7 +57,14 @@ async function seed() {
     await ingredients.save(ingredient);
   }
   for (const recipe of catalogRecipes(catalog.recipes, catalogItems, admin.id)) {
-    if (!(await recipes.exists(recipe.id))) await recipes.save(recipe);
+    const stored = await recipes.findById(recipe.id);
+    if (!stored) {
+      await recipes.save(recipe);
+    } else if (!stored.isPublished) {
+      // Recipes seeded before publishing existed start unpublished; the catalog's belong in it.
+      stored.setPublished(true);
+      await recipes.save(stored);
+    }
   }
 
   await dataSource.destroy();

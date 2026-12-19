@@ -48,8 +48,17 @@ export class RecipeCommandService {
     const changes: Partial<RecipeContent> = { ...fields };
     if (ingredients !== undefined) changes.lines = RecipeMapper.toLines(ingredients);
     if (steps !== undefined) changes.steps = RecipeMapper.toSteps(steps);
-    recipe.update(changes, new Date());
+    recipe.update(changes, new Date(), user);
     if (ingredients !== undefined || steps !== undefined) await this.requireIngredients(recipe.content);
+    return this.store(recipe, language);
+  }
+
+  /** Puts a recipe into the Cookta app's catalog or takes it out (admins only, business rule 4). */
+  async setPublished(id: string, isPublished: boolean, user: AuthUser, language: Language = SOURCE_LANGUAGE): Promise<RecipeDto> {
+    const recipe = await this.recipes.findById(id);
+    if (!recipe) throw new NotFoundError("Recipe not found.");
+    if (!recipe.canBePublishedBy(user)) throw new ForbiddenError("Only admins can publish recipes.");
+    recipe.setPublished(isPublished);
     return this.store(recipe, language);
   }
 

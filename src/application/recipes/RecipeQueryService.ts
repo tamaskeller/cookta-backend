@@ -42,10 +42,10 @@ export class RecipeQueryService {
   }
 
   /**
-   * Every recipe in full, in one response: the app mirrors this list into its local
+   * Every published recipe in full, in one response: the app mirrors this list into its local
    * catalog. Not cached, since the app asks for it only on launch and on refresh.
    */
   async catalog(language: Language = SOURCE_LANGUAGE): Promise<RecipeDto[]> {
-    return (await this.reads.findAllDetails()).map((details) => RecipeMapper.toDto(details, language));
+    return (await this.reads.findCatalog()).map((details) => RecipeMapper.toDto(details, language));
   }
 }

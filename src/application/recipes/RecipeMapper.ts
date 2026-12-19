@@ -17,6 +17,7 @@ export const RecipeMapper = {
       totalTimeMinutes: summary.totalTimeMinutes,
       difficulty: summary.difficulty,
       imageUrl: summary.imageUrl,
+      isPublished: summary.isPublished,
       author: { id: summary.author.id, displayName: summary.author.displayName },
       averageRating: summary.averageRating === null ? null : Math.round(summary.averageRating * 10) / 10,
       ratingCount: summary.ratingCount,

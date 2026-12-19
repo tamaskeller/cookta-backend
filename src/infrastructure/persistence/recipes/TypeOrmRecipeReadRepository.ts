@@ -12,7 +12,7 @@ import { escapeLike } from "../sql";
 // the average rating, instead of loading aggregates and computing in code.
 
 const SUMMARY_COLUMNS = `
-  r.id, r.title, r.description, r.servings, r.total_time_minutes, r.difficulty, r.image_url,
+  r.id, r.title, r.description, r.servings, r.total_time_minutes, r.difficulty, r.image_url, r.is_published,
   r.instructions, r.term, r.cuisines, r.translations, r.created_at, r.updated_at,
   u.id AS author_id, u.display_name AS author_name,
   AVG(rt.stars)::float AS average_rating, COUNT(rt.id)::int AS rating_count`;
@@ -82,6 +82,7 @@ interface SummaryRow {
   total_time_minutes: number | null;
   difficulty: RecipeSummary["difficulty"];
   image_url: string | null;
+  is_published: boolean;
   instructions: string | null;
   term: RecipeDetails["term"];
   cuisines: RecipeDetails["cuisines"];
@@ -116,19 +117,19 @@ export class TypeOrmRecipeReadRepository implements RecipeReadRepository {
     return details ?? null;
   }
 
-  async findAllDetails(): Promise<RecipeDetails[]> {
-    return this.details(null);
+  async findCatalog(): Promise<RecipeDetails[]> {
+    return this.details(null, true);
   }
 
   /**
    * Full recipes: one query each for the recipes, their lines, steps and step ingredients,
-   * put together in memory. `ids` null means every recipe.
+   * put together in memory. `ids` null means every recipe; `publishedOnly` keeps the catalog's.
    */
-  private async details(ids: string[] | null): Promise<RecipeDetails[]> {
+  private async details(ids: string[] | null, publishedOnly = false): Promise<RecipeDetails[]> {
     const rows: SummaryRow[] = await this.dataSource.query(
-      `SELECT ${SUMMARY_COLUMNS} ${FROM} WHERE ($1::uuid[] IS NULL OR r.id = ANY($1))
+      `SELECT ${SUMMARY_COLUMNS} ${FROM} WHERE ($1::uuid[] IS NULL OR r.id = ANY($1)) AND (NOT $2 OR r.is_published)
        GROUP BY r.id, u.id ORDER BY r.created_at DESC, r.title`,
-      [ids],
+      [ids, publishedOnly],
     );
     if (rows.length === 0) return [];
     const recipeIds = rows.map((row) => row.id);
@@ -206,6 +207,7 @@ function toSummary(row: SummaryRow): RecipeSummary {
     totalTimeMinutes: row.total_time_minutes,
     difficulty: row.difficulty,
     imageUrl: row.image_url,
+    isPublished: row.is_published,
     author: { id: row.author_id, displayName: row.author_name },
     averageRating: row.average_rating,
     ratingCount: row.rating_count,
