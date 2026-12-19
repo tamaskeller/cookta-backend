@@ -62,3 +62,7 @@ export const recipeSearchSchema = Joi.object({
 export const importRecipeSchema = Joi.object({
   mealDbId: Joi.string().pattern(/^\d+$/).required().messages({ "string.pattern.base": '"mealDbId" must be a number' }),
 });
+
+export const publicationSchema = Joi.object({
+  isPublished: Joi.boolean().required(),
+});

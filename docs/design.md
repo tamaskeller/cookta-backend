@@ -510,10 +510,11 @@ Every URL starts with `/api/v1`. "user" means any logged-in user. Reading is pub
 | GET | `/api/v1/auth/me` | The logged-in user | user | 200 `UserDto` | 401 |
 | GET | `/api/v1/recipes?search=&page=&pageSize=` | Search and list recipes, a page at a time (cached in Redis) | public | 200 `PagedResponse<RecipeSummaryDto>` | 400 |
 | GET | `/api/v1/recipes/{id}` | One recipe with its lines and steps | public | 200 `RecipeDto` | 404 |
-| GET | `/api/v1/catalog/recipes` | Every recipe in full, unpaginated: the catalog the Cookta app mirrors | public | 200 `RecipeDto[]` | |
+| GET | `/api/v1/catalog/recipes` | Every published recipe in full, unpaginated: the catalog the Cookta app mirrors | public | 200 `RecipeDto[]` | |
 | POST | `/api/v1/recipes` | Share a recipe | user | 201 `RecipeDto` | 400, 401 |
 | PATCH | `/api/v1/recipes/{id}` | Change a recipe (only the fields sent) | author or admin | 200 `RecipeDto` | 400, 401, 403, 404 |
 | DELETE | `/api/v1/recipes/{id}` | Delete a recipe with its lines and ratings | author or admin | 204 | 401, 403, 404 |
+| PUT | `/api/v1/recipes/{id}/publication` | Put a recipe into the app's catalog or take it out: `{ "isPublished": true }` | admin | 200 `RecipeDto` | 400, 401, 403, 404 |
 | POST | `/api/v1/recipes/import` | Import a recipe from TheMealDB | user | 201 `RecipeDto` | 400, 401, 404 (no such meal), 502 (TheMealDB failed) |
 | GET | `/api/v1/recipes/{id}/ratings` | A recipe's ratings | public | 200 `RatingDto[]` | 404 |
 | PUT | `/api/v1/recipes/{id}/ratings/me` | Set my rating (`me` is the caller, from the token): creates it or replaces my earlier one | user | 200 `RatingDto` | 400, 401, 404 |
@@ -601,6 +602,13 @@ The prototype follows the design's layers, entities and endpoints, with a few sm
 
 Sections 1–7 describe the prototype submitted for the course. Afterwards the backend became the Cookta app's catalog server, so the model above was extended with what the app's catalog needs: an ingredient's default unit, variants and tags, and a recipe's term, cuisines and steps. `GET /api/v1/catalog/recipes` lets the app load every recipe in one request. `npm run seed` loads the app's own catalog (213 ingredients, 9 recipes) with IDs derived from each item's slug, so a fresh database always gets the same IDs. The new fields are optional: ingredients users add and TheMealDB imports stay valid, and the app skips them until an admin completes them.
 
+Only **published** recipes are in the catalog, so the app never shows a recipe nobody has checked. Recipes and their DTOs carry `isPublished`, and two business rules extend the list in section 1:
+
+4. Only an admin can publish a recipe to the catalog or take it out (`PUT /api/v1/recipes/{id}/publication`). New recipes, whether shared by a user or imported from TheMealDB, start unpublished.
+5. When anyone but an admin changes a published recipe, it leaves the catalog until an admin publishes it again.
+
+The seed publishes the catalog's own recipes, including ones a database already holds.
+
 The catalog is also available in Hungarian. The seed holds a Hungarian translation of every English text, and the backend answers in the language the `Accept-Language` header asks for, falling back to English, so the app gets the language of the phone. Searches match names in either language, and the cached recipe lists are kept per language. Translations come only from the seed for now: the API doesn't edit them, so changing an English text through the API leaves its translation as it was, and lines or steps sent in an update replace the old ones without translations.
 
 ## Appendix: class diagram (recipes)
@@ -615,11 +623,13 @@ classDiagram
         +get(req, res)
         +create(req, res)
         +update(req, res)
+        +setPublished(req, res)
         +delete(req, res)
     }
     class RecipeCommandService {
         +create(request, user) RecipeDto
         +update(id, request, user) RecipeDto
+        +setPublished(id, isPublished, user) RecipeDto
         +delete(id, user) void
         +importFromMealDb(mealDbId, user) RecipeDto
     }
@@ -630,9 +640,12 @@ classDiagram
     }
     class Recipe {
         -lines: List~RecipeIngredient~
+        -isPublished: boolean
         +create(…)$ Recipe
-        +update(changes, now) void
+        +update(changes, now, editor) void
         +canBeChangedBy(user) boolean
+        +canBePublishedBy(user) boolean
+        +setPublished(isPublished) void
     }
     class RecipeIngredient
     class RecipeStep
@@ -651,7 +664,7 @@ classDiagram
         <<interface>>
         +search(query) Page~RecipeSummary~
         +findDetails(id) RecipeDetails
-        +findAllDetails() List~RecipeDetails~
+        +findCatalog() List~RecipeDetails~
     }
     class RecipeCache {
         <<interface>>

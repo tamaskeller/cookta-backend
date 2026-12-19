@@ -48,6 +48,10 @@ export class RecipeEntity {
   @Column({ name: "image_url", type: "varchar", length: 500, nullable: true })
   imageUrl!: string | null;
 
+  /** In the Cookta app's catalog. Only admins set it; new recipes start unpublished. */
+  @Column({ name: "is_published", type: "boolean", default: false })
+  isPublished!: boolean;
+
   @Column({ name: "created_at", type: "timestamptz", default: () => "now()" })
   createdAt!: Date;
 

@@ -31,6 +31,10 @@ export class RecipeController {
     res.json(await this.commands.update(req.params.id, req.body, currentUser(req), req.language));
   };
 
+  setPublished = async (req: Request<{ id: string }>, res: Response) => {
+    res.json(await this.commands.setPublished(req.params.id, req.body.isPublished, currentUser(req), req.language));
+  };
+
   delete = async (req: Request<{ id: string }>, res: Response) => {
     await this.commands.delete(req.params.id, currentUser(req));
     res.status(204).end();

@@ -21,6 +21,7 @@ export const RecipePersistenceMapper = {
     return Recipe.restore({
       id: entity.id,
       authorId: entity.authorId,
+      isPublished: entity.isPublished,
       createdAt: entity.createdAt,
       updatedAt: entity.updatedAt,
       content: {
@@ -76,6 +77,7 @@ export const RecipePersistenceMapper = {
       cuisines: content.cuisines,
       imageUrl: content.imageUrl,
       translations: content.translations ?? {},
+      isPublished: recipe.isPublished,
       createdAt: recipe.createdAt,
       updatedAt: recipe.updatedAt,
     });

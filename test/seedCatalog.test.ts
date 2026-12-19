@@ -30,6 +30,7 @@ describe("The seed's catalog", () => {
     // "amount": 2 without a unit in the file: the ingredient's default unit.
     assert.deepEqual([onion.amount, onion.unit], [2, "piece"]);
     assert.ok(gulyas.content.steps.length > 0);
+    assert.ok(recipes.every((recipe) => recipe.isPublished), "the catalog's recipes are published");
   });
 
   it("has Hungarian for every text it has in English", () => {
