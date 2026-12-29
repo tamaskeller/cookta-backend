@@ -1273,7 +1273,7 @@
           }
         },
         {
-          "name": "Its author's change takes it out of the catalog",
+          "name": "Its author's change keeps it in the catalog",
           "event": [
             {
               "listen": "test",
@@ -1281,7 +1281,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
-                  "pm.test(\"The recipe is no longer published\", () => pm.expect(pm.response.json().isPublished).to.equal(false));"
+                  "pm.test(\"The recipe is still published\", () => pm.expect(pm.response.json().isPublished).to.equal(true));"
                 ]
               }
             }
@@ -1316,7 +1316,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"description\": \"Changed by its author, so an admin has to publish it again.\"\n}",
+              "raw": "{\n  \"description\": \"Changed by its author, and still in the catalog.\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

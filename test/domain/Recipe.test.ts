@@ -111,18 +111,18 @@ describe("Recipe (aggregate root)", () => {
     const recipe = create({ lines: [line("onion"), line("garlic")] });
     const later = new Date("2026-12-14T10:00:00Z");
 
-    recipe.update({ title: "Better soup" }, later, { role: "user" });
+    recipe.update({ title: "Better soup" }, later);
     assert.equal(recipe.content.title, "Better soup");
     assert.equal(recipe.content.lines.length, 2);
     assert.equal(recipe.updatedAt, later);
 
-    recipe.update({ lines: [line("leek")] }, later, { role: "user" });
+    recipe.update({ lines: [line("leek")] }, later);
     assert.deepEqual(recipe.content.lines.map((l) => l.ingredientId), ["leek"]);
   });
 
   it("checks the rules again when updated", () => {
     const recipe = create();
-    assert.throws(() => recipe.update({ lines: [] }, now, { role: "admin" }), DomainError);
+    assert.throws(() => recipe.update({ lines: [] }, now), DomainError);
   });
 
   it("can be changed by its author or an admin, but nobody else (business rule 2)", () => {
@@ -142,14 +142,13 @@ describe("Recipe (aggregate root)", () => {
     assert.equal(recipe.isPublished, true);
   });
 
-  it("leaves the catalog when anyone but an admin changes it (business rule 5)", () => {
+  it("stays as published or unpublished as it was when changed", () => {
     const recipe = create();
-    recipe.setPublished(true);
-
-    recipe.update({ title: "Checked by an admin" }, now, { role: "admin" });
-    assert.equal(recipe.isPublished, true);
-
-    recipe.update({ title: "Changed by its author" }, now, { role: "user" });
+    recipe.update({ title: "Changed before publishing" }, now);
     assert.equal(recipe.isPublished, false);
+
+    recipe.setPublished(true);
+    recipe.update({ title: "Changed after publishing" }, now);
+    assert.equal(recipe.isPublished, true);
   });
 });

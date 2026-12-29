@@ -76,13 +76,12 @@ export class Recipe {
 
   /**
    * Changes only the given fields. A given `lines` or `steps` list replaces all of them.
-   * Business rule 5: a change by anyone but an admin takes the recipe out of the catalog until an
-   * admin publishes it again, so the catalog never shows changes nobody has checked.
+   * A published recipe stays in the catalog, even when its author changes it without an admin
+   * checking the change. The public release needs that check back (docs/design.md, section 8).
    */
-  update(changes: Partial<RecipeContent>, now: Date, editor: { role: Role }): void {
+  update(changes: Partial<RecipeContent>, now: Date): void {
     this._content = Recipe.validated({ ...this._content, ...changes });
     this._updatedAt = now;
-    if (editor.role !== "admin") this._isPublished = false;
   }
 
   /** Business rule 4: only an admin can publish a recipe to the catalog or take it out. */

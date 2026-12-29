@@ -65,10 +65,11 @@ from `GET /api/v1/ingredients` and `GET /api/v1/catalog/recipes`.
 
 Only **published** recipes are in the catalog. New recipes (shared by users or imported from
 TheMealDB) start unpublished; an admin publishes one with `PUT /api/v1/recipes/{id}/publication`
-and `{ "isPublished": true }`. When anyone but an admin changes a published recipe, it leaves the
-catalog until an admin publishes it again. The seed publishes the catalog's own recipes. A
-database seeded before publishing existed has every recipe unpublished, so run `npm run seed`
-once more: it publishes the catalog's recipes and changes nothing else.
+and `{ "isPublished": true }`. A published recipe stays in the catalog when its author changes it;
+before the public release, such a change must need an admin's approval again. The seed publishes
+the catalog's own recipes. A database seeded before publishing existed has every recipe
+unpublished, so run `npm run seed` once more: it publishes the catalog's recipes and changes
+nothing else.
 
 The catalog comes in English or Hungarian: send `Accept-Language: hu` for Hungarian. Anything
 else, or no header, gets English. The Hungarian texts are in the seed files, next to the English

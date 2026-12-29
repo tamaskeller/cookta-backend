@@ -48,7 +48,7 @@ export class RecipeCommandService {
     const changes: Partial<RecipeContent> = { ...fields };
     if (ingredients !== undefined) changes.lines = RecipeMapper.toLines(ingredients);
     if (steps !== undefined) changes.steps = RecipeMapper.toSteps(steps);
-    recipe.update(changes, new Date(), user);
+    recipe.update(changes, new Date());
     if (ingredients !== undefined || steps !== undefined) await this.requireIngredients(recipe.content);
     return this.store(recipe, language);
   }
