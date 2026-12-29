@@ -5,6 +5,7 @@ import { validateVariantTree } from "../../domain/ingredients/variantTree";
 import { areCompatible, type Unit } from "../../domain/recipes/Unit";
 import { SOURCE_LANGUAGE, type Language } from "../../domain/shared/Language";
 import type { AuthUser } from "../auth/AuthUser";
+import { editTexts, mergeTranslations } from "../shared/editTexts";
 import { ConflictError, ForbiddenError, NotFoundError } from "../shared/errors";
 import type { CreateIngredientRequest, IngredientDto, UpdateIngredientRequest } from "./dto";
 import { IngredientMapper } from "./IngredientMapper";
@@ -35,8 +36,9 @@ export class IngredientService {
     if (user.role !== "admin" && Object.values(curated).some((value) => value !== undefined)) {
       throw new ForbiddenError("Only admins can set more than an ingredient's name and category.");
     }
-    await this.requireFreeName(request.name);
-    const ingredient = Ingredient.create({ id: randomUUID(), ...request });
+    const translations = mergeTranslations(undefined, request.translations);
+    const ingredient = Ingredient.create({ id: randomUUID(), ...request, translations });
+    await this.requireFreeNames(namesOf(ingredient));
     await this.requireValidTree(ingredient);
     await this.ingredients.save(ingredient);
     return IngredientMapper.toDto(ingredient, language);
@@ -48,9 +50,12 @@ export class IngredientService {
     language: Language = SOURCE_LANGUAGE,
   ): Promise<IngredientDto> {
     const ingredient = await this.require(id);
-    if (request.name !== undefined) await this.requireFreeName(request.name, id);
     if (request.unit !== undefined) await this.requireUnitFitsRecipes(ingredient, request.unit);
-    ingredient.change(request);
+    const namesBefore = namesOf(ingredient);
+    const { name, translations, ...details } = request;
+    const edited = editTexts({ texts: { name }, translations }, ingredient.details.translations, language);
+    ingredient.change({ ...details, name: edited.source.name ?? undefined, translations: edited.translations });
+    await this.requireFreeNames(namesOf(ingredient).filter((changed) => !namesBefore.includes(changed)), id);
     if (request.parentId !== undefined || request.unit !== undefined) await this.requireValidTree(ingredient);
     await this.ingredients.save(ingredient);
     return IngredientMapper.toDto(ingredient, language);
@@ -97,9 +102,19 @@ export class IngredientService {
     return ingredient;
   }
 
-  /** Names are unique, ignoring letter case ("Onion" and "onion" are the same). */
-  private async requireFreeName(name: string, exceptId?: string): Promise<void> {
-    const existing = await this.ingredients.findByName(name.trim());
-    if (existing && existing.id !== exceptId) throw new ConflictError(`"${existing.name}" already exists.`);
+  /**
+   * Names are unique in every language, ignoring letter case ("Onion" and "onion" are the same):
+   * a Hungarian user sees "Vöröshagyma" in the list, so nobody can add a second one.
+   */
+  private async requireFreeNames(names: string[], exceptId?: string): Promise<void> {
+    for (const name of names) {
+      if (await this.ingredients.isNameTaken(name, exceptId)) throw new ConflictError(`"${name}" already exists.`);
+    }
   }
+}
+
+/** The English name and its translations. */
+function namesOf(ingredient: Ingredient): string[] {
+  const translated = Object.values(ingredient.details.translations).flatMap((texts) => texts?.name ?? []);
+  return [ingredient.name, ...translated];
 }

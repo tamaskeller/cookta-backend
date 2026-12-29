@@ -178,6 +178,57 @@ describe("RecipeCommandService", () => {
     assert.equal((await service.update(id, { title: "Author edit" }, author)).isPublished, true);
   });
 
+  describe("on a translated recipe", () => {
+    const line = { ingredientId: onion.id, amount: 3, unit: "piece" as const };
+    const translated: CreateRecipeRequest = {
+      title: "Onion soup",
+      description: "A classic.",
+      translations: { hu: { title: "Hagymaleves", description: "Klasszikus." } },
+      ingredients: [{ ...line, note: "sliced", translations: { hu: { note: "szeletelve" } } }],
+      steps: [{ description: "Simmer.", translations: { hu: { description: "Főzd lassú tűzön." } } }],
+    };
+
+    it("edits both languages side by side", async () => {
+      const service = commands();
+      const { id, ...created } = await service.create(translated, author);
+      assert.deepEqual(created.steps[0].translations, { hu: { description: "Főzd lassú tűzön." } });
+
+      const changes = { title: "French onion soup", translations: { hu: { title: "Francia hagymaleves" } } };
+      assert.equal((await service.update(id, changes, author)).title, "French onion soup");
+      const hungarian = await service.update(id, { servings: 4 }, author, "hu");
+      assert.equal(hungarian.title, "Francia hagymaleves");
+      assert.equal(hungarian.description, "Klasszikus.");
+    });
+
+    it("shows a Hungarian author's edit, and keeps the English text", async () => {
+      const service = commands();
+      const { id } = await service.create(translated, author);
+      assert.equal((await service.update(id, { title: "Francia hagymaleves" }, author, "hu")).title, "Francia hagymaleves");
+      assert.equal(recipes.items.get(id)?.content.title, "Onion soup");
+    });
+
+    it("keeps every translation when an English response is sent back", async () => {
+      const service = commands();
+      const { id, steps, ingredients: lines, translations } = await service.create(translated, author);
+      const ingredientInputs = lines.map(({ ingredient, ...rest }) => ({ ...rest, ingredientId: ingredient.id }));
+      const dto = await service.update(id, { steps, ingredients: ingredientInputs, translations }, author);
+      assert.deepEqual(dto.ingredients[0].translations, { hu: { note: "szeletelve" } });
+      assert.deepEqual(dto.steps[0].translations, { hu: { description: "Főzd lassú tűzön." } });
+      assert.deepEqual(dto.translations, translated.translations);
+    });
+
+    it("refuses translated lines or steps from a client that read them in Hungarian", async () => {
+      const service = commands();
+      const { id } = await service.create(translated, author);
+      const steps = [{ description: "Főzd puhára." }];
+      await assert.rejects(service.update(id, { steps }, author, "hu"), /steps are translated/);
+      await assert.rejects(service.update(id, { ingredients: [line] }, author, "hu"), /ingredients are translated/);
+      // A recipe typed in Hungarian has no translations, so there is nothing to mix up.
+      const typed = await service.create({ title: "Nagyi levese", ingredients: [line], steps }, author, "hu");
+      assert.equal((await service.update(typed.id, { steps }, author, "hu")).steps[0].description, "Főzd puhára.");
+    });
+  });
+
   it("deletes a recipe and clears the cached lists", async () => {
     const service = commands();
     const { id } = await service.create(soup, author);

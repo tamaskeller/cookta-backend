@@ -36,6 +36,16 @@ export class TypeOrmIngredientRepository implements IngredientRepository {
     return entity && IngredientPersistenceMapper.toDomain(entity);
   }
 
+  async isNameTaken(name: string, exceptId?: string): Promise<boolean> {
+    const query = this.repository.createQueryBuilder("ingredient").where(
+      `(LOWER(ingredient.name) = LOWER(:name) OR EXISTS (
+         SELECT 1 FROM jsonb_each(ingredient.translations) t WHERE LOWER(t.value->>'name') = LOWER(:name)))`,
+      { name },
+    );
+    if (exceptId !== undefined) query.andWhere("ingredient.id <> :exceptId", { exceptId });
+    return query.getExists();
+  }
+
   async list(search?: string): Promise<Ingredient[]> {
     const query = this.repository.createQueryBuilder("ingredient").orderBy("ingredient.name", "ASC");
     if (search) {

@@ -31,6 +31,11 @@ export class FakeIngredients implements IngredientRepository {
   async findByName(name: string) {
     return [...this.items.values()].find((i) => i.name.toLowerCase() === name.toLowerCase()) ?? null;
   }
+  async isNameTaken(name: string, exceptId?: string) {
+    return [...this.items.values()].some((i) =>
+      i.id !== exceptId &&
+      [i.name, i.details.translations.hu?.name].some((taken) => taken?.toLowerCase() === name.toLowerCase()));
+  }
   async list() { return [...this.items.values()]; }
   inUse = new Set<string>();
   async isInUse(id: string) { return this.inUse.has(id); }

@@ -65,6 +65,32 @@ describe("IngredientService", () => {
     assert.equal((await service.update(onionId, { unit: "dkg" })).unit, "dkg");
   });
 
+  it("renames in the language the admin reads, or in both at once", async () => {
+    const onion = Ingredient.create({ id: onionId, name: "Onion", translations: { hu: { name: "Hagyma" } } });
+    const service = new IngredientService(new FakeIngredients(onion));
+
+    const hungarian = await service.update(onionId, { name: "Vöröshagyma", category: "vegetables" }, "hu");
+    assert.equal(hungarian.name, "Vöröshagyma");
+    assert.equal(onion.name, "Onion", "the English name stays");
+
+    const both = await service.update(onionId, { name: "Yellow onion", translations: { hu: { name: "Sárga hagyma" } } });
+    assert.equal(both.name, "Yellow onion");
+    assert.deepEqual(both.translations, { hu: { name: "Sárga hagyma" } });
+    assert.equal((await service.list(undefined, "hu"))[0].name, "Sárga hagyma");
+  });
+
+  it("keeps names unique in every language", async () => {
+    const onion = Ingredient.create({ id: onionId, name: "Onion", translations: { hu: { name: "Vöröshagyma" } } });
+    const leek = Ingredient.create({ id: "leek", name: "Leek", translations: { hu: { name: "Póréhagyma" } } });
+    const service = new IngredientService(new FakeIngredients(onion, leek));
+    await assert.rejects(service.create({ name: "vöröshagyma" }, user, "hu"), ConflictError);
+    await assert.rejects(service.create({ name: "ONION" }, user), ConflictError);
+    await assert.rejects(service.create({ name: "Bulb", translations: { hu: { name: "Vöröshagyma" } } }, admin), ConflictError);
+    await assert.rejects(service.update("leek", { translations: { hu: { name: "Vöröshagyma" } } }), ConflictError);
+    // An ingredient never clashes with itself: a new letter case or the same name again is fine.
+    assert.equal((await service.update(onionId, { name: "onion", translations: { hu: { name: "Vöröshagyma" } } })).name, "onion");
+  });
+
   it("won't delete an ingredient that has variants or is used by a recipe", async () => {
     const onion = Ingredient.create({ id: onionId, name: "Onion", unit: "piece" });
     const red = Ingredient.create({ id: "red", name: "Red onion", unit: "piece", parentId: onionId });
