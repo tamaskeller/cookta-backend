@@ -602,10 +602,10 @@ The prototype follows the design's layers, entities and endpoints, with a few sm
 
 Sections 1–7 describe the prototype submitted for the course. Afterwards the backend became the Cookta app's catalog server, so the model above was extended with what the app's catalog needs: an ingredient's default unit, variants and tags, and a recipe's term, cuisines and steps. `GET /api/v1/catalog/recipes` lets the app load every recipe in one request. `npm run seed` loads the app's own catalog (213 ingredients, 9 recipes) with IDs derived from each item's slug, so a fresh database always gets the same IDs. The new fields are optional: ingredients users add and TheMealDB imports stay valid, and the app skips them until an admin completes them.
 
-Only **published** recipes are in the catalog, so the app never shows a recipe nobody has checked. Recipes and their DTOs carry `isPublished`, and two business rules extend the list in section 1:
+Only **published** recipes are in the catalog, so the app never shows a recipe no admin has approved. Recipes and their DTOs carry `isPublished`, and two business rules extend the list in section 1:
 
 4. Only an admin can publish a recipe to the catalog or take it out (`PUT /api/v1/recipes/{id}/publication`). New recipes, whether shared by a user or imported from TheMealDB, start unpublished.
-5. When anyone but an admin changes a published recipe, it leaves the catalog until an admin publishes it again.
+5. A published recipe stays in the catalog when it is changed, even by an author who isn't an admin. This is for the demo only: before the public release, such a change must need an admin's approval again, because until then an author can put unchecked text into every user's app.
 
 The seed publishes the catalog's own recipes, including ones a database already holds.
 
@@ -642,7 +642,7 @@ classDiagram
         -lines: List~RecipeIngredient~
         -isPublished: boolean
         +create(…)$ Recipe
-        +update(changes, now, editor) void
+        +update(changes, now) void
         +canBeChangedBy(user) boolean
         +canBePublishedBy(user) boolean
         +setPublished(isPublished) void

@@ -169,13 +169,13 @@ describe("RecipeCommandService", () => {
     assert.equal((await service.setPublished(id, false, admin)).isPublished, false);
   });
 
-  it("takes a recipe out of the catalog when its author changes it, but not when an admin does", async () => {
+  it("keeps a published recipe in the catalog when its author or an admin changes it", async () => {
     const service = commands();
     const { id } = await service.create(soup, author);
     await service.setPublished(id, true, admin);
 
     assert.equal((await service.update(id, { title: "Admin edit" }, admin)).isPublished, true);
-    assert.equal((await service.update(id, { title: "Author edit" }, author)).isPublished, false);
+    assert.equal((await service.update(id, { title: "Author edit" }, author)).isPublished, true);
   });
 
   it("deletes a recipe and clears the cached lists", async () => {
