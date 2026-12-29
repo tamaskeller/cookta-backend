@@ -29,6 +29,13 @@ describe("editTexts (which language a sent text belongs to)", () => {
     assert.deepEqual(editTexts(sent, current, "hu"), { source: {}, translations: current });
   });
 
+  it("takes the sent translation when the text next to it is unchanged", () => {
+    const sent = { texts: { title: "Hagymaleves" }, translations: { hu: { title: "Francia hagymaleves" } } };
+    const { source, translations } = editTexts(sent, current, "hu");
+    assert.deepEqual(source, {});
+    assert.equal(translations.hu?.title, "Francia hagymaleves");
+  });
+
   it("edits the text itself when it has no translation, whatever language the client reads", () => {
     const { source, translations } = editTexts({ texts: { title: "Nagyi levese" }, translations: undefined }, {}, "hu");
     assert.deepEqual(source, { title: "Nagyi levese" });

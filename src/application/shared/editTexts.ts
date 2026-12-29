@@ -39,13 +39,15 @@ export function editTexts<Field extends string>(
   const source: Texts<Field> = {};
   let translations = mergeTranslations(current, sent.translations);
   for (const [field, text] of Object.entries(sent.texts) as [Field, string | null | undefined][]) {
-    if (text === undefined) continue;
+    const shown = language === SOURCE_LANGUAGE ? undefined : current?.[language]?.[field];
+    // Sent back as it was shown: no edit, so a new text for it in `translations` stands.
+    if (text === undefined || (shown !== undefined && text === shown)) continue;
     const only = (value: string | null) => ({ [field]: value }) as Texts<Field>;
     if (!text) {
       source[field] = text;
       const cleared = Object.fromEntries(TRANSLATED_LANGUAGES.map((translated) => [translated, only(null)]));
       translations = mergeTranslations(translations, cleared as TranslationsInput<Field>);
-    } else if (language !== SOURCE_LANGUAGE && current?.[language]?.[field] !== undefined) {
+    } else if (shown !== undefined) {
       translations = mergeTranslations(translations, { [language]: only(text) } as TranslationsInput<Field>);
     } else {
       source[field] = text;
