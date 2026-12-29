@@ -59,7 +59,7 @@ The design document is in [`docs/`](docs/), as two PDFs with the same content:
 ### The catalog for the Cookta app
 
 `npm run seed` loads the app's catalog from `seed/ingredients.json` and `seed/recipes.json`
-(213 ingredients, 9 recipes, copied from the app's mock server). Each item's ID is derived from
+(213 ingredients, 10 recipes, copied from the app's mock server). Each item's ID is derived from
 its slug in the files, so a fresh database always gets the same IDs. The app reads the catalog
 from `GET /api/v1/ingredients` and `GET /api/v1/catalog/recipes`.
 

@@ -31,7 +31,7 @@ Admins moderate the content and keep the ingredient list tidy. The backend holds
 | Entity | Attributes |
 |---|---|
 | **User** | id, email (unique; used to log in), displayName, passwordHash, role (`user` or `admin`), createdAt |
-| **Recipe** | id, author (User), title, instructions (optional), description (optional), servings (optional), totalTimeMinutes (optional), difficulty (optional: `easy`, `medium` or `hard`), term (optional: `short`, or `long` for recipes that span days), cuisines, imageUrl (optional), createdAt, updatedAt |
+| **Recipe** | id, author (User), title, instructions (optional), description (optional), servings (optional), totalTimeMinutes (optional), difficulty (optional: `easy`, `medium` or `hard`), term (optional: `short`, `rapid` for recipes that need fast reactions, or `long` for recipes that span days), cuisines, imageUrl (optional), createdAt, updatedAt |
 | **RecipeIngredient** | id, recipe (Recipe), ingredient (Ingredient), amount (optional; empty means "to taste"), unit (required with an amount), note (optional, e.g. "finely chopped"), isOptional, group (optional, e.g. "Topping"), position |
 | **RecipeStep** | id, recipe (Recipe), position, description, tips (optional), activeSeconds (optional; hands-on time), waitingSeconds (optional; e.g. simmering) |
 | **RecipeStepIngredient** | id, step (RecipeStep), ingredient (Ingredient), amount (optional), unit (required with an amount), position |
@@ -355,7 +355,7 @@ The enum types are PostgreSQL enums:
 - `recipe_difficulty`: `easy`, `medium`, `hard`.
 - `measurement_unit`: the units in section 1.
 - `ingredient_category`: the categories in section 1.
-- `recipe_term`: `short`, `long`.
+- `recipe_term`: `short`, `rapid`, `long`.
 - `dietary_class`: `plantBased`, `vegetarian`, `meatOrFish`.
 
 Cuisines and allergens are `text[]` arrays (default empty) of the values in section 1. A `translations` column (`jsonb`, default `{}`) holds a row's text fields in other languages, for example `{ "hu": { "name": "Túró" } }`.
@@ -600,7 +600,7 @@ The prototype follows the design's layers, entities and endpoints, with a few sm
 
 ## 8. After the course: the Cookta app's catalog
 
-Sections 1–7 describe the prototype submitted for the course. Afterwards the backend became the Cookta app's catalog server, so the model above was extended with what the app's catalog needs: an ingredient's default unit, variants and tags, and a recipe's term, cuisines and steps. `GET /api/v1/catalog/recipes` lets the app load every recipe in one request. `npm run seed` loads the app's own catalog (213 ingredients, 9 recipes) with IDs derived from each item's slug, so a fresh database always gets the same IDs. The new fields are optional: ingredients users add and TheMealDB imports stay valid, and the app skips them until an admin completes them.
+Sections 1–7 describe the prototype submitted for the course. Afterwards the backend became the Cookta app's catalog server, so the model above was extended with what the app's catalog needs: an ingredient's default unit, variants and tags, and a recipe's term, cuisines and steps. `GET /api/v1/catalog/recipes` lets the app load every recipe in one request. `npm run seed` loads the app's own catalog (213 ingredients, 10 recipes) with IDs derived from each item's slug, so a fresh database always gets the same IDs. The new fields are optional: ingredients users add and TheMealDB imports stay valid, and the app skips them until an admin completes them.
 
 Only **published** recipes are in the catalog, so the app never shows a recipe no admin has approved. Recipes and their DTOs carry `isPublished`. Four business rules extend the list in section 1:
 

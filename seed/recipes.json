@@ -1738,5 +1738,192 @@
         "summary": "Egyszerű, malátakivonatból főzött pale ale. A főzés egy délután, az erjesztés és az érlelés nagyjából négy hét."
       }
     }
+  },
+  {
+    "id": "garlic-butter-steak",
+    "title": "Garlic butter steak",
+    "summary": "Sirloin steaks seared in a very hot pan and finished with foaming garlic butter. Every minute counts, so have everything within reach before you start.",
+    "servings": 2,
+    "difficulty": "medium",
+    "term": "rapid",
+    "totalTimeMinutes": null,
+    "cuisines": [],
+    "ingredients": [
+      {
+        "ingredientId": "beef-sirloin",
+        "amount": 40,
+        "unit": "dekagram",
+        "note": "2 steaks, about 2.5 cm thick",
+        "translations": {
+          "hu": {
+            "note": "2 szelet, kb. 2,5 cm vastag"
+          }
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": 1
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": 0.5
+      },
+      {
+        "ingredientId": "sunflower-oil",
+        "amount": 1
+      },
+      {
+        "ingredientId": "butter",
+        "amount": 3,
+        "unit": "dekagram"
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": 3,
+        "note": "lightly crushed",
+        "translations": {
+          "hu": {
+            "note": "kissé megroppantva"
+          }
+        }
+      },
+      {
+        "ingredientId": "dried-thyme",
+        "amount": 0.5,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "description": "Pat the steaks dry and season both sides with the salt and pepper.",
+        "ingredients": [
+          {
+            "ingredientId": "beef-sirloin",
+            "amount": 40,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "salt",
+            "amount": 1,
+            "unit": "teaspoon"
+          },
+          {
+            "ingredientId": "black-pepper",
+            "amount": 0.5,
+            "unit": "teaspoon"
+          }
+        ],
+        "activeSeconds": 120,
+        "tips": "Take them out of the fridge half an hour earlier, so they cook evenly.",
+        "id": "garlic-butter-steak-1",
+        "translations": {
+          "hu": {
+            "description": "Töröld szárazra a hússzeleteket, és sózd, borsozd meg mindkét oldalukat.",
+            "tips": "Vedd ki őket a hűtőből fél órával korábban, hogy egyenletesen süljenek."
+          }
+        }
+      },
+      {
+        "description": "Heat the oil in a heavy pan over high heat until it just starts to smoke.",
+        "ingredients": [
+          {
+            "ingredientId": "sunflower-oil",
+            "amount": 1,
+            "unit": "tablespoon"
+          }
+        ],
+        "waitingSeconds": 180,
+        "id": "garlic-butter-steak-2",
+        "translations": {
+          "hu": {
+            "description": "Hevítsd fel az olajat egy vastag aljú serpenyőben, magas lángon, amíg éppen füstölni nem kezd."
+          }
+        }
+      },
+      {
+        "description": "Lay the steaks in the pan and don't move them.",
+        "ingredients": [],
+        "waitingSeconds": 120,
+        "tips": "Lay them down away from you, so the hot oil doesn't splash on you.",
+        "id": "garlic-butter-steak-3",
+        "translations": {
+          "hu": {
+            "description": "Tedd a hússzeleteket a serpenyőbe, és ne mozgasd őket.",
+            "tips": "Magadtól elfelé fektesd le őket, hogy a forró olaj ne fröccsenjen rád."
+          }
+        }
+      },
+      {
+        "description": "Flip the steaks and sear the other side.",
+        "ingredients": [],
+        "waitingSeconds": 120,
+        "id": "garlic-butter-steak-4",
+        "translations": {
+          "hu": {
+            "description": "Fordítsd meg a hússzeleteket, és süsd meg a másik oldalukat is."
+          }
+        }
+      },
+      {
+        "description": "Turn the heat down to medium and add the butter, garlic and thyme. Keep spooning the foaming butter over the steaks.",
+        "ingredients": [
+          {
+            "ingredientId": "butter",
+            "amount": 3,
+            "unit": "dekagram"
+          },
+          {
+            "ingredientId": "garlic",
+            "amount": 3,
+            "unit": "clove"
+          },
+          {
+            "ingredientId": "dried-thyme",
+            "amount": 0.5,
+            "unit": "teaspoon"
+          }
+        ],
+        "waitingSeconds": 60,
+        "tips": "For medium-rare, take them out at about 52 °C in the middle: they keep cooking while they rest.",
+        "id": "garlic-butter-steak-5",
+        "translations": {
+          "hu": {
+            "description": "Vedd közepesre a lángot, és add hozzá a vajat, a fokhagymát és a kakukkfüvet. Folyamatosan kanalazd a habzó vajat a húsra.",
+            "tips": "Közepesen véreshez kb. 52 °C-os maghőmérsékletnél vedd ki őket: pihentetés közben még tovább sülnek."
+          }
+        }
+      },
+      {
+        "description": "Take the steaks out of the pan and let them rest.",
+        "ingredients": [],
+        "waitingSeconds": 300,
+        "tips": "Resting keeps the juices in the meat.",
+        "id": "garlic-butter-steak-6",
+        "translations": {
+          "hu": {
+            "description": "Vedd ki a hússzeleteket a serpenyőből, és hagyd őket pihenni.",
+            "tips": "A pihentetéstől szaftos marad a hús."
+          }
+        }
+      },
+      {
+        "description": "Slice the steaks against the grain and pour the garlic butter from the pan over them.",
+        "ingredients": [],
+        "activeSeconds": 60,
+        "id": "garlic-butter-steak-7",
+        "translations": {
+          "hu": {
+            "description": "Szeleteld fel a húst a rostokra merőlegesen, és locsold meg a serpenyőben maradt fokhagymás vajjal."
+          }
+        }
+      }
+    ],
+    "updatedAt": "2026-12-29T19:00:00Z",
+    "translations": {
+      "hu": {
+        "title": "Fokhagymás-vajas steak",
+        "summary": "Nagyon forró serpenyőben kérgesre sütött hátszín, a végén habzó fokhagymás vajjal. Itt minden perc számít, ezért készíts mindent kéz alá, mielőtt nekikezdesz."
+      }
+    }
   }
 ]

@@ -35,3 +35,10 @@ describe("Translations in requests", () => {
     assert.deepEqual(value.steps[0].translations, step.translations);
   });
 });
+
+describe("A recipe's term", () => {
+  it("is short, rapid or long", () => {
+    for (const term of ["short", "rapid", "long"]) assert.equal(updateRecipeSchema.validate({ term }, options).error, undefined);
+    assert.ok(updateRecipeSchema.validate({ term: "slow" }, options).error);
+  });
+});
