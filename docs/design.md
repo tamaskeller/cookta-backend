@@ -31,7 +31,7 @@ Admins moderate the content and keep the ingredient list tidy. The backend holds
 | Entity | Attributes |
 |---|---|
 | **User** | id, email (unique; used to log in), displayName, passwordHash, role (`user` or `admin`), createdAt |
-| **Recipe** | id, author (User), title, instructions (optional), description (optional), servings (optional), totalTimeMinutes (optional), difficulty (optional: `easy`, `medium` or `hard`), term (optional: `short`, or `long` for recipes that span days), cuisines, imageUrl (optional), createdAt, updatedAt |
+| **Recipe** | id, author (User), title, instructions (optional), description (optional), servings (optional), totalTimeMinutes (optional), difficulty (optional: `easy`, `medium` or `hard`), term (optional: `short`, `rapid` for recipes that need fast reactions, or `long` for recipes that span days), cuisines, imageUrl (optional), createdAt, updatedAt |
 | **RecipeIngredient** | id, recipe (Recipe), ingredient (Ingredient), amount (optional; empty means "to taste"), unit (required with an amount), note (optional, e.g. "finely chopped"), isOptional, group (optional, e.g. "Topping"), position |
 | **RecipeStep** | id, recipe (Recipe), position, description, tips (optional), activeSeconds (optional; hands-on time), waitingSeconds (optional; e.g. simmering) |
 | **RecipeStepIngredient** | id, step (RecipeStep), ingredient (Ingredient), amount (optional), unit (required with an amount), position |
@@ -355,7 +355,7 @@ The enum types are PostgreSQL enums:
 - `recipe_difficulty`: `easy`, `medium`, `hard`.
 - `measurement_unit`: the units in section 1.
 - `ingredient_category`: the categories in section 1.
-- `recipe_term`: `short`, `long`.
+- `recipe_term`: `short`, `rapid`, `long`.
 - `dietary_class`: `plantBased`, `vegetarian`, `meatOrFish`.
 
 Cuisines and allergens are `text[]` arrays (default empty) of the values in section 1. A `translations` column (`jsonb`, default `{}`) holds a row's text fields in other languages, for example `{ "hu": { "name": "Túró" } }`.
