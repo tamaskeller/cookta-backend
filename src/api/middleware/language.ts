@@ -16,8 +16,23 @@ declare global {
  * stay English.
  */
 export const negotiateLanguage: RequestHandler = (req, res, next) => {
-  req.language = (req.acceptsLanguages(...LANGUAGES) || SOURCE_LANGUAGE) as Language;
+  req.language = preferredLanguage(req.acceptsLanguages());
   res.vary("Accept-Language");
   res.setHeader("Content-Language", req.language);
   next();
 };
+
+/**
+ * The first language of the client's list, most preferred first, that the catalog has. Regional
+ * variants count as their language ("hu-HU" is Hungarian). `acceptsLanguages("en", "hu")` would
+ * rank "hu-HU,en;q=0.9,hu;q=0.8" as English, because the exact "hu" entry replaces "hu-HU".
+ */
+function preferredLanguage(accepted: string[]): Language {
+  for (const tag of accepted) {
+    if (tag === "*") return SOURCE_LANGUAGE;
+    const primary = tag.split("-")[0].toLowerCase();
+    const language = LANGUAGES.find((known) => known === primary);
+    if (language) return language;
+  }
+  return SOURCE_LANGUAGE;
+}
