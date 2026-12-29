@@ -4,7 +4,8 @@ import type { IngredientRepository } from "../../domain/ingredients/IngredientRe
 import { validateVariantTree } from "../../domain/ingredients/variantTree";
 import { areCompatible, type Unit } from "../../domain/recipes/Unit";
 import { SOURCE_LANGUAGE, type Language } from "../../domain/shared/Language";
-import { ConflictError, NotFoundError } from "../shared/errors";
+import type { AuthUser } from "../auth/AuthUser";
+import { ConflictError, ForbiddenError, NotFoundError } from "../shared/errors";
 import type { CreateIngredientRequest, IngredientDto, UpdateIngredientRequest } from "./dto";
 import { IngredientMapper } from "./IngredientMapper";
 
@@ -20,7 +21,20 @@ export class IngredientService {
       .sort((a, b) => a.name.localeCompare(b.name, language));
   }
 
-  async create(request: CreateIngredientRequest, language: Language = SOURCE_LANGUAGE): Promise<IngredientDto> {
+  /**
+   * Business rule 7: users add an ingredient with a name and a category, and only admins set the
+   * rest. An ingredient with a unit and a dietary class goes straight into the app's catalog, so
+   * an admin has to vouch for it, its allergens above all.
+   */
+  async create(
+    request: CreateIngredientRequest,
+    user: AuthUser,
+    language: Language = SOURCE_LANGUAGE,
+  ): Promise<IngredientDto> {
+    const { name, category, ...curated } = request;
+    if (user.role !== "admin" && Object.values(curated).some((value) => value !== undefined)) {
+      throw new ForbiddenError("Only admins can set more than an ingredient's name and category.");
+    }
     await this.requireFreeName(request.name);
     const ingredient = Ingredient.create({ id: randomUUID(), ...request });
     await this.requireValidTree(ingredient);
