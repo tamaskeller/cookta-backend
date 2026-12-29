@@ -46,7 +46,7 @@ The design document is in [`docs/`](docs/), as two PDFs with the same content:
    ```sh
    docker compose up -d
    ```
-4. Create the tables and the test data (test users, ingredients, one recipe):
+4. Create the tables and the test data (the test users and the Cookta app's catalog):
    ```sh
    npm run seed
    ```
@@ -55,6 +55,28 @@ The design document is in [`docs/`](docs/), as two PDFs with the same content:
    npm run dev
    ```
    It listens on http://localhost:3000/api/v1, for example http://localhost:3000/api/v1/recipes.
+
+### The catalog for the Cookta app
+
+`npm run seed` loads the app's catalog from `seed/ingredients.json` and `seed/recipes.json`
+(213 ingredients, 9 recipes, copied from the app's mock server). Each item's ID is derived from
+its slug in the files, so a fresh database always gets the same IDs. The app reads the catalog
+from `GET /api/v1/ingredients` and `GET /api/v1/catalog/recipes`.
+
+Only **published** recipes are in the catalog. New recipes (shared by users or imported from
+TheMealDB) start unpublished; an admin publishes one with `PUT /api/v1/recipes/{id}/publication`
+and `{ "isPublished": true }`. When anyone but an admin changes a published recipe, it leaves the
+catalog until an admin publishes it again. The seed publishes the catalog's own recipes. A
+database seeded before publishing existed has every recipe unpublished, so run `npm run seed`
+once more: it publishes the catalog's recipes and changes nothing else.
+
+The catalog comes in English or Hungarian: send `Accept-Language: hu` for Hungarian. Anything
+else, or no header, gets English. The Hungarian texts are in the seed files, next to the English
+ones (`"translations": { "hu": { … } }`).
+
+Seeding skips items that already exist, so after the seed files change, or if the database
+still holds older test data (seeding then stops with a message), reset it with
+`docker compose down -v`, then `docker compose up -d` and `npm run seed` again.
 
 ## Test users
 
@@ -95,7 +117,7 @@ npx newman run cookta-backend.postman_collection.json
 | `npm run dev` | Starts the API with automatic restarts on file changes |
 | `npm run build` | Compiles the TypeScript into `dist/` |
 | `npm start` | Builds, then runs the compiled API |
-| `npm run seed` | Adds the test users, ingredients and a sample recipe; running it again changes nothing |
+| `npm run seed` | Adds the test users and the app's catalog; running it again changes nothing |
 | `npm test` | Runs the unit tests (no database needed) |
 
 ## Good to know
@@ -119,5 +141,7 @@ src/
 ├── infrastructure/   TypeORM, Redis, bcrypt, JWT, configuration, logging
 ├── container.ts      wires the implementations into the services (dependency injection)
 ├── server.ts         starts the API
-└── seed.ts           test data
+├── seed.ts           test data
+└── seedCatalog.ts    loads the app's catalog from seed/*.json
+seed/                 the app's catalog: ingredients and recipes
 ```

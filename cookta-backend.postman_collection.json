@@ -334,7 +334,7 @@
           }
         },
         {
-          "name": "Search ingredients (finds Mushroom and Onion)",
+          "name": "Search ingredients (finds Mushrooms and Onion)",
           "event": [
             {
               "listen": "test",
@@ -342,10 +342,10 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
-                  "// The seeded recipe uses both, so later requests can rely on them being in use.",
+                  "// Catalog recipes use both (Gulyásleves uses Onion), so later requests can rely on them being in use.",
                   "const byName = (name) => pm.response.json().find((i) => i.name === name);",
-                  "pm.test(\"Seeded ingredients exist (run npm run seed)\", () => { pm.expect(byName(\"Mushroom\")).to.be.an(\"object\"); pm.expect(byName(\"Onion\")).to.be.an(\"object\"); });",
-                  "pm.collectionVariables.set(\"ingredientId\", byName(\"Mushroom\").id);",
+                  "pm.test(\"Seeded ingredients exist (run npm run seed)\", () => { pm.expect(byName(\"Mushrooms\")).to.be.an(\"object\"); pm.expect(byName(\"Onion\")).to.be.an(\"object\"); });",
+                  "pm.collectionVariables.set(\"ingredientId\", byName(\"Mushrooms\").id);",
                   "pm.collectionVariables.set(\"secondIngredientId\", byName(\"Onion\").id);"
                 ]
               }
@@ -397,6 +397,49 @@
                 {
                   "key": "search",
                   "value": "mush"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Search ingredients in Hungarian (finds Túró)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Answers in Hungarian\", () => pm.expect(pm.response.headers.get(\"Content-Language\")).to.eql(\"hu\"));",
+                  "pm.test(\"Finds curd cheese by its Hungarian name\", () => pm.expect(pm.response.json().map((i) => i.name)).to.include(\"Túró\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "hu"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ingredients?search=túró",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ingredients"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "túró"
                 }
               ]
             },
@@ -613,7 +656,7 @@
           }
         },
         {
-          "name": "Delete an ingredient in use: Mushroom (409)",
+          "name": "Delete an ingredient in use: Mushrooms (409)",
           "event": [
             {
               "listen": "test",
@@ -726,6 +769,42 @@
                   "key": "pageSize",
                   "value": "20"
                 }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "The app's catalog: every published recipe in full",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"An array of full recipes, with lines and steps\", () => {",
+                  "  const recipes = pm.response.json();",
+                  "  pm.expect(recipes).to.be.an(\"array\").that.is.not.empty;",
+                  "  pm.expect(recipes[0]).to.include.keys(\"ingredients\", \"steps\", \"term\", \"cuisines\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/catalog/recipes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "catalog",
+                "recipes"
               ]
             },
             "auth": {
@@ -1043,6 +1122,201 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"description\": \"Admins may edit any recipe.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Publish a recipe as a user (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 403: only admins publish\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/recipes/{{recipeId}}/publication",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recipes",
+                "{{recipeId}}",
+                "publication"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isPublished\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Publish a recipe to the app's catalog as admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"The recipe is published\", () => pm.expect(pm.response.json().isPublished).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/recipes/{{recipeId}}/publication",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recipes",
+                "{{recipeId}}",
+                "publication"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isPublished\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "The published recipe is in the catalog",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"The catalog holds the recipe\", () => {",
+                  "  const ids = pm.response.json().map((recipe) => recipe.id);",
+                  "  pm.expect(ids).to.include(pm.collectionVariables.get(\"recipeId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/catalog/recipes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "catalog",
+                "recipes"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Its author's change takes it out of the catalog",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"The recipe is no longer published\", () => pm.expect(pm.response.json().isPublished).to.equal(false));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/recipes/{{recipeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recipes",
+                "{{recipeId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Changed by its author, so an admin has to publish it again.\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
