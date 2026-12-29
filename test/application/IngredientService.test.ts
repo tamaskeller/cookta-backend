@@ -26,6 +26,32 @@ describe("IngredientService", () => {
     assert.equal(dto.unit, null);
   });
 
+  it("won't change the unit when recipes hold amounts it can't convert (business rule 6)", async () => {
+    const ingredients = new FakeIngredients(Ingredient.create({ id: onionId, name: "Garlic", unit: "clove" }));
+    const service = new IngredientService(ingredients);
+    ingredients.inUse.add(onionId);
+    ingredients.unitUses = [{ recipeTitle: "Aglio e olio", unit: "clove" }];
+
+    await assert.rejects(service.update(onionId, { unit: "g" }), /"g" doesn't fit the amounts in "Aglio e olio" \(clove\)/);
+    await assert.rejects(service.update(onionId, { unit: null }), ConflictError);
+    assert.equal(ingredients.items.get(onionId)?.unit, "clove");
+    // Sending the unit it already has is no change.
+    assert.equal((await service.update(onionId, { unit: "clove", category: "vegetables" })).category, "vegetables");
+
+    ingredients.unitUses = [];
+    assert.equal((await service.update(onionId, { unit: "g" })).unit, "g", "only used to taste");
+    ingredients.unitUses = [{ recipeTitle: "Aglio e olio", unit: "g" }];
+    assert.equal((await service.update(onionId, { unit: "kg" })).unit, "kg", "converts within the family");
+  });
+
+  it("checks the first unit of an ingredient against the recipes that already use it", async () => {
+    const ingredients = new FakeIngredients(Ingredient.create({ id: onionId, name: "Butter" }));
+    ingredients.unitUses = [{ recipeTitle: "Imported cake", unit: "g" }];
+    const service = new IngredientService(ingredients);
+    await assert.rejects(service.update(onionId, { unit: "tbsp" }), ConflictError);
+    assert.equal((await service.update(onionId, { unit: "dkg" })).unit, "dkg");
+  });
+
   it("won't delete an ingredient that has variants or is used by a recipe", async () => {
     const onion = Ingredient.create({ id: onionId, name: "Onion", unit: "piece" });
     const red = Ingredient.create({ id: "red", name: "Red onion", unit: "piece", parentId: onionId });

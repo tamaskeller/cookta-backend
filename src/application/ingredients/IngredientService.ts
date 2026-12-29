@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { Ingredient } from "../../domain/ingredients/Ingredient";
 import type { IngredientRepository } from "../../domain/ingredients/IngredientRepository";
 import { validateVariantTree } from "../../domain/ingredients/variantTree";
+import { areCompatible, type Unit } from "../../domain/recipes/Unit";
 import { SOURCE_LANGUAGE, type Language } from "../../domain/shared/Language";
 import { ConflictError, NotFoundError } from "../shared/errors";
 import type { CreateIngredientRequest, IngredientDto, UpdateIngredientRequest } from "./dto";
@@ -34,6 +35,7 @@ export class IngredientService {
   ): Promise<IngredientDto> {
     const ingredient = await this.require(id);
     if (request.name !== undefined) await this.requireFreeName(request.name, id);
+    if (request.unit !== undefined) await this.requireUnitFitsRecipes(ingredient, request.unit);
     ingredient.change(request);
     if (request.parentId !== undefined || request.unit !== undefined) await this.requireValidTree(ingredient);
     await this.ingredients.save(ingredient);
@@ -46,6 +48,27 @@ export class IngredientService {
     if (await this.ingredients.isInUse(id)) throw new ConflictError("This ingredient is used by a recipe.");
     if (await this.ingredients.hasVariants(id)) throw new ConflictError("Other ingredients are variants of this one.");
     await this.ingredients.delete(id);
+  }
+
+  /**
+   * Business rule 6: a unit change can't leave recipes with amounts in another unit family, or
+   * the app would read their "5 cloves" as "5 g". Changes within the family (g to kg) convert.
+   */
+  private async requireUnitFitsRecipes(ingredient: Ingredient, unit: Unit | null): Promise<void> {
+    if (unit === ingredient.unit) return;
+    if (unit === null) {
+      if (await this.ingredients.isInUse(ingredient.id)) {
+        throw new ConflictError("A recipe uses this ingredient, so it needs a unit.");
+      }
+      return;
+    }
+    if (ingredient.unit !== null && areCompatible(unit, ingredient.unit)) return;
+    const misfits = (await this.ingredients.findUnitUses(ingredient.id)).filter((use) => !areCompatible(use.unit, unit));
+    if (misfits.length > 0) {
+      const recipes = misfits.slice(0, 3).map((use) => `"${use.recipeTitle}" (${use.unit})`).join(", ");
+      const more = misfits.length > 3 ? ` and ${misfits.length - 3} more` : "";
+      throw new ConflictError(`"${unit}" doesn't fit the amounts in ${recipes}${more}. Change those first.`);
+    }
   }
 
   /** The variant rules need the whole list: the parents above and the variants below. */

@@ -5,7 +5,7 @@ import type { IngredientRepository } from "../../domain/ingredients/IngredientRe
 import { DomainError } from "../../domain/errors/DomainError";
 import { Recipe, type RecipeContent } from "../../domain/recipes/Recipe";
 import type { RecipeRepository } from "../../domain/recipes/RecipeRepository";
-import { unitFamily, type Unit } from "../../domain/recipes/Unit";
+import { areCompatible, type Unit } from "../../domain/recipes/Unit";
 import type { AuthUser } from "../auth/AuthUser";
 import type { RecipeImportSource } from "../shared/RecipeImportSource";
 import { ForbiddenError, NotFoundError } from "../shared/errors";
@@ -71,7 +71,8 @@ export class RecipeCommandService {
   /**
    * Imports a TheMealDB meal as the user's recipe. Ingredients are matched by name, ignoring
    * case, or created with the category "other"; measures like "200g" become an amount and a
-   * unit, anything else becomes "to taste" with the original text in the note.
+   * unit. Anything else, or a unit from another family than the ingredient's, becomes "to taste"
+   * with the original text in the note.
    */
   async importFromMealDb(mealDbId: string, user: AuthUser, language: Language = SOURCE_LANGUAGE): Promise<RecipeDto> {
     const meal = await this.importSource.findMeal(mealDbId);
@@ -83,7 +84,9 @@ export class RecipeCommandService {
       const ingredient = await this.findOrCreateIngredient(name);
       if (used.has(ingredient.id)) continue; // TheMealDB sometimes lists an ingredient twice
       used.add(ingredient.id);
-      const parsed = parseMeasure(measure);
+      const measured = parseMeasure(measure);
+      const fits = measured && (ingredient.unit === null || areCompatible(measured.unit, ingredient.unit));
+      const parsed = fits ? measured : null;
       lines.push({
         ingredientId: ingredient.id,
         amount: parsed?.amount ?? null,
@@ -145,7 +148,7 @@ export class RecipeCommandService {
     ];
     for (const { ingredientId, unit } of measured) {
       const ingredient = found.get(ingredientId)!;
-      if (unit !== null && ingredient.unit !== null && unitFamily(unit) !== unitFamily(ingredient.unit)) {
+      if (unit !== null && ingredient.unit !== null && !areCompatible(unit, ingredient.unit)) {
         throw new DomainError(`"${unit}" doesn't fit ${ingredient.name}, which is measured in "${ingredient.unit}".`);
       }
     }

@@ -209,6 +209,14 @@ describe("RecipeCommandService", () => {
     assert.equal(dto.description, "Vegetarian, French");
   });
 
+  it("imports an amount that doesn't fit the ingredient's unit family as a note", async () => {
+    ingredients.items.set(onion.id, Ingredient.create({ id: onion.id, name: "Onion", unit: "piece" }));
+    const meal = { title: "Onion tart", instructions: "Bake it.", imageUrl: null, category: null, area: null };
+    const dto = await commands({ ...meal, ingredients: [{ name: "Onion", measure: "200g" }] }).importFromMealDb("1", author);
+    const [line] = dto.ingredients;
+    assert.deepEqual([line.amount, line.unit, line.note], [null, null, "200g"]);
+  });
+
   it("answers NotFound when TheMealDB has no such meal", async () => {
     await assert.rejects(commands(null).importFromMealDb("1", author), NotFoundError);
   });

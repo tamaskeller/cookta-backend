@@ -1,5 +1,5 @@
 import { DomainError } from "../errors/DomainError";
-import { unitFamily } from "../recipes/Unit";
+import { areCompatible } from "../recipes/Unit";
 import type { Ingredient } from "./Ingredient";
 
 /** A generic ingredient, its variants and their variants: three levels at most. */
@@ -36,7 +36,7 @@ export function validateVariantTree(changed: Ingredient, others: readonly Ingred
   const pairs: [Ingredient, Ingredient][] = variantsOf(changed.id).map((variant) => [changed, variant]);
   if (parent) pairs.push([parent, changed]);
   for (const [general, variant] of pairs) {
-    if (general.unit === null || variant.unit === null || unitFamily(general.unit) !== unitFamily(variant.unit)) {
+    if (general.unit === null || variant.unit === null || !areCompatible(general.unit, variant.unit)) {
       throw new DomainError("A variant and its parent need units of the same family.");
     }
   }
