@@ -58,6 +58,10 @@ export interface ImportRecipeRequest {
   mealDbId: string;
 }
 
+export interface PublicationRequest {
+  isPublished: boolean;
+}
+
 // Responses
 
 export interface RecipeSummaryDto {
@@ -68,6 +72,8 @@ export interface RecipeSummaryDto {
   totalTimeMinutes: number | null;
   difficulty: Difficulty | null;
   imageUrl: string | null;
+  /** In the Cookta app's catalog; only admins change it. */
+  isPublished: boolean;
   author: AuthorDto;
   averageRating: number | null;
   ratingCount: number;

@@ -30,20 +30,24 @@ export interface RecipeContent {
 /**
  * The aggregate root: a recipe, its ingredient lines and its steps change together, only
  * through this class, which guards their rules.
+ *
+ * A published recipe is part of the catalog the Cookta app mirrors. Only admins publish, so the
+ * catalog holds only recipes someone has checked.
  */
 export class Recipe {
   private constructor(
     readonly id: string,
     readonly authorId: string,
     private _content: RecipeContent,
+    private _isPublished: boolean,
     readonly createdAt: Date,
     private _updatedAt: Date,
   ) {}
 
-  /** A new recipe; throws a DomainError if a rule is broken. */
+  /** A new, unpublished recipe; throws a DomainError if a rule is broken. */
   static create(params: { id: string; authorId: string; content: RecipeContent; now: Date }): Recipe {
     const content = Recipe.validated(params.content);
-    return new Recipe(params.id, params.authorId, content, params.now, params.now);
+    return new Recipe(params.id, params.authorId, content, false, params.now, params.now);
   }
 
   /** A recipe loaded from storage, which only ever holds valid recipes. */
@@ -51,10 +55,11 @@ export class Recipe {
     id: string;
     authorId: string;
     content: RecipeContent;
+    isPublished: boolean;
     createdAt: Date;
     updatedAt: Date;
   }): Recipe {
-    return new Recipe(params.id, params.authorId, params.content, params.createdAt, params.updatedAt);
+    return new Recipe(params.id, params.authorId, params.content, params.isPublished, params.createdAt, params.updatedAt);
   }
 
   get content(): Readonly<RecipeContent> {
@@ -65,10 +70,29 @@ export class Recipe {
     return this._updatedAt;
   }
 
-  /** Changes only the given fields. A given `lines` or `steps` list replaces all of them. */
-  update(changes: Partial<RecipeContent>, now: Date): void {
+  get isPublished(): boolean {
+    return this._isPublished;
+  }
+
+  /**
+   * Changes only the given fields. A given `lines` or `steps` list replaces all of them.
+   * Business rule 5: a change by anyone but an admin takes the recipe out of the catalog until an
+   * admin publishes it again, so the catalog never shows changes nobody has checked.
+   */
+  update(changes: Partial<RecipeContent>, now: Date, editor: { role: Role }): void {
     this._content = Recipe.validated({ ...this._content, ...changes });
     this._updatedAt = now;
+    if (editor.role !== "admin") this._isPublished = false;
+  }
+
+  /** Business rule 4: only an admin can publish a recipe to the catalog or take it out. */
+  canBePublishedBy(user: { role: Role }): boolean {
+    return user.role === "admin";
+  }
+
+  /** Puts the recipe into the catalog or takes it out. Who may do it is `canBePublishedBy`. */
+  setPublished(isPublished: boolean): void {
+    this._isPublished = isPublished;
   }
 
   /** Business rule 2: only the author or an admin can change or delete a recipe. */

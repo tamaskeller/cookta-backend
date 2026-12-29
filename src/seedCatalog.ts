@@ -132,8 +132,8 @@ export function catalogIngredients(seed: SeedIngredient[]): Ingredient[] {
 }
 
 /**
- * The catalog's recipes, by the given author. In the seed an amount without a unit means
- * the ingredient's default unit; the backend stores that unit explicitly.
+ * The catalog's recipes, by the given author, published. In the seed an amount without a unit
+ * means the ingredient's default unit; the backend stores that unit explicitly.
  */
 export function catalogRecipes(seed: SeedRecipe[], ingredients: Ingredient[], authorId: string): Recipe[] {
   const unitOf = new Map(ingredients.map((ingredient) => [ingredient.id, ingredient.unit]));
@@ -144,7 +144,7 @@ export function catalogRecipes(seed: SeedRecipe[], ingredients: Ingredient[], au
     return { ingredientId, amount: item.amount, unit: item.unit ? appUnit(item.unit) : unitOf.get(ingredientId)! };
   };
 
-  return seed.map((recipe) =>
+  return seed.map((recipe) => published(
     Recipe.create({
       id: catalogId("recipe", recipe.id),
       authorId,
@@ -178,7 +178,12 @@ export function catalogRecipes(seed: SeedRecipe[], ingredients: Ingredient[], au
         })),
       },
     }),
-  );
+  ));
+}
+
+function published(recipe: Recipe): Recipe {
+  recipe.setPublished(true);
+  return recipe;
 }
 
 /** The seed's "summary" is the recipe's description. */

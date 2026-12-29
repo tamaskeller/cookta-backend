@@ -17,6 +17,8 @@ export interface RecipeSummary {
   totalTimeMinutes: number | null;
   difficulty: Difficulty | null;
   imageUrl: string | null;
+  /** In the Cookta app's catalog. */
+  isPublished: boolean;
   author: { id: string; displayName: string };
   averageRating: number | null;
   ratingCount: number;
@@ -51,6 +53,6 @@ export interface Page<T> {
 export interface RecipeReadRepository {
   search(query: { search: string | null; page: number; pageSize: number }): Promise<Page<RecipeSummary>>;
   findDetails(id: string): Promise<RecipeDetails | null>;
-  /** Every recipe in full, for the app's catalog. */
-  findAllDetails(): Promise<RecipeDetails[]>;
+  /** Every published recipe in full: the Cookta app's catalog. */
+  findCatalog(): Promise<RecipeDetails[]>;
 }

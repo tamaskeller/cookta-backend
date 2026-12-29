@@ -11,6 +11,7 @@ import { FakeCache, FakeImportSource, FakeIngredients, FakeReads, FakeRecipes } 
 
 const author = { id: "author", role: "user" as const };
 const stranger = { id: "stranger", role: "user" as const };
+const admin = { id: "admin", role: "admin" as const };
 const onion = Ingredient.create({ id: "11111111-1111-4111-8111-111111111111", name: "Onion", category: "vegetables" });
 
 const soup: CreateRecipeRequest = {
@@ -64,18 +65,18 @@ describe("RecipeQueryService (cache-aside)", () => {
   });
 
   it("answers in the asked language, with one cache entry per language", async () => {
-    await recipes.save(
-      Recipe.create({
-        id: "22222222-2222-4222-8222-222222222222",
-        authorId: author.id,
-        now: new Date(),
-        content: {
-          ...soupContent,
-          translations: { hu: { title: "Hagymaleves" } },
-          steps: [{ ...simmer, translations: { hu: { description: "Főzd puhára." } } }],
-        },
-      }),
-    );
+    const recipe = Recipe.create({
+      id: "22222222-2222-4222-8222-222222222222",
+      authorId: author.id,
+      now: new Date(),
+      content: {
+        ...soupContent,
+        translations: { hu: { title: "Hagymaleves" } },
+        steps: [{ ...simmer, translations: { hu: { description: "Főzd puhára." } } }],
+      },
+    });
+    recipe.setPublished(true);
+    await recipes.save(recipe);
     const english = await queries.list({ page: 1, pageSize: 20 }, "en");
     const hungarian = await queries.list({ page: 1, pageSize: 20 }, "hu");
     assert.equal(english.items[0].title, "Onion soup");
@@ -83,18 +84,24 @@ describe("RecipeQueryService (cache-aside)", () => {
     assert.equal(reads.searches, 2);
     assert.ok(cache.values.has("recipes:list:hu::1:20"));
 
-    const [recipe] = await queries.catalog("hu");
-    assert.equal(recipe.steps[0].description, "Főzd puhára.");
-    assert.equal(recipe.ingredients[0].note, null);
+    const [catalogRecipe] = await queries.catalog("hu");
+    assert.equal(catalogRecipe.steps[0].description, "Főzd puhára.");
+    assert.equal(catalogRecipe.ingredients[0].note, null);
   });
 
-  it("returns the whole catalog in full, without caching it", async () => {
+  it("returns the published recipes in full as the catalog, without caching it", async () => {
     const commands = new RecipeCommandService(recipes, new FakeIngredients(onion), reads, cache, new FakeImportSource(null));
-    await commands.create(soup, author);
-    await commands.create({ ...soup, title: "Second soup", steps: [{ description: "Simmer.", waitingSeconds: 600 }] }, author);
+    const first = await commands.create(soup, author);
+    const second = await commands.create({ ...soup, title: "Second soup", steps: [{ description: "Simmer.", waitingSeconds: 600 }] }, author);
+    await commands.create({ ...soup, title: "Unchecked soup" }, author);
+    await commands.setPublished(first.id, true, admin);
+    await commands.setPublished(second.id, true, admin);
+    cache.values.clear();
+
     const catalog = await queries.catalog();
     assert.deepEqual(catalog.map((recipe) => recipe.title).sort(), ["Onion soup", "Second soup"]);
     assert.equal(catalog.find((recipe) => recipe.title === "Second soup")?.steps[0].waitingSeconds, 600);
+    assert.ok(catalog.every((recipe) => recipe.isPublished));
     assert.equal(cache.values.size, 0);
   });
 
@@ -147,6 +154,28 @@ describe("RecipeCommandService", () => {
 
     const updated = await service.update(id, { title: "Admin edit" }, { id: "admin", role: "admin" });
     assert.equal(updated.title, "Admin edit");
+  });
+
+  it("lets only admins publish a recipe or take it out, and clears the cached lists", async () => {
+    const service = commands();
+    const { id, isPublished } = await service.create(soup, author);
+    assert.equal(isPublished, false, "new recipes start outside the catalog");
+    await assert.rejects(service.setPublished(id, true, author), ForbiddenError);
+    await assert.rejects(service.setPublished("missing", true, admin), NotFoundError);
+
+    const invalidations = cache.invalidations;
+    assert.equal((await service.setPublished(id, true, admin)).isPublished, true);
+    assert.equal(cache.invalidations, invalidations + 1);
+    assert.equal((await service.setPublished(id, false, admin)).isPublished, false);
+  });
+
+  it("takes a recipe out of the catalog when its author changes it, but not when an admin does", async () => {
+    const service = commands();
+    const { id } = await service.create(soup, author);
+    await service.setPublished(id, true, admin);
+
+    assert.equal((await service.update(id, { title: "Admin edit" }, admin)).isPublished, true);
+    assert.equal((await service.update(id, { title: "Author edit" }, author)).isPublished, false);
   });
 
   it("deletes a recipe and clears the cached lists", async () => {
