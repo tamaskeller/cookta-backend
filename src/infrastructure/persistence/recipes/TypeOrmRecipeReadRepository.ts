@@ -1,4 +1,4 @@
-import type { DataSource } from "typeorm";
+import type { DataSource, EntityManager } from "typeorm";
 import type {
   Page,
   RecipeDetails,
@@ -124,9 +124,15 @@ export class TypeOrmRecipeReadRepository implements RecipeReadRepository {
   /**
    * Full recipes: one query each for the recipes, their lines, steps and step ingredients,
    * put together in memory. `ids` null means every recipe; `publishedOnly` keeps the catalog's.
+   * REPEATABLE READ makes the four queries see the same moment: a recipe saved in between
+   * replaces its lines and steps, which would otherwise come back half old, half new.
    */
-  private async details(ids: string[] | null, publishedOnly = false): Promise<RecipeDetails[]> {
-    const rows: SummaryRow[] = await this.dataSource.query(
+  private details(ids: string[] | null, publishedOnly = false): Promise<RecipeDetails[]> {
+    return this.dataSource.transaction("REPEATABLE READ", (manager) => this.readDetails(manager, ids, publishedOnly));
+  }
+
+  private async readDetails(manager: EntityManager, ids: string[] | null, publishedOnly: boolean): Promise<RecipeDetails[]> {
+    const rows: SummaryRow[] = await manager.query(
       `SELECT ${SUMMARY_COLUMNS} ${FROM} WHERE ($1::uuid[] IS NULL OR r.id = ANY($1)) AND (NOT $2 OR r.is_published)
        GROUP BY r.id, u.id ORDER BY r.created_at DESC, r.title`,
       [ids, publishedOnly],
@@ -134,19 +140,19 @@ export class TypeOrmRecipeReadRepository implements RecipeReadRepository {
     if (rows.length === 0) return [];
     const recipeIds = rows.map((row) => row.id);
 
-    const lines: LineRow[] = await this.dataSource.query(
+    const lines: LineRow[] = await manager.query(
       `SELECT ri.recipe_id, ri.amount, ri.unit, ri.note, ri.is_optional, ri.group_name,
               ri.translations AS line_translations, ${INGREDIENT_COLUMNS}
        FROM recipe_ingredients ri JOIN ingredients i ON i.id = ri.ingredient_id
        WHERE ri.recipe_id = ANY($1) ORDER BY ri.recipe_id, ri.position`,
       [recipeIds],
     );
-    const steps: StepRow[] = await this.dataSource.query(
+    const steps: StepRow[] = await manager.query(
       `SELECT s.id, s.recipe_id, s.description, s.tips, s.active_seconds, s.waiting_seconds, s.translations
        FROM recipe_steps s WHERE s.recipe_id = ANY($1) ORDER BY s.recipe_id, s.position`,
       [recipeIds],
     );
-    const stepIngredients: StepIngredientRow[] = await this.dataSource.query(
+    const stepIngredients: StepIngredientRow[] = await manager.query(
       `SELECT si.step_id, si.ingredient_id, si.amount, si.unit
        FROM recipe_step_ingredients si JOIN recipe_steps s ON s.id = si.step_id
        WHERE s.recipe_id = ANY($1) ORDER BY si.step_id, si.position`,
