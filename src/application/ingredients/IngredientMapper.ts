@@ -20,6 +20,7 @@ export const IngredientMapper = {
       cuisines: data.cuisines,
       dietaryClass: data.dietaryClass,
       allergens: data.allergens,
+      translations: data.translations,
     };
   },
 };

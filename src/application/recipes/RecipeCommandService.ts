@@ -1,13 +1,14 @@
 import { randomUUID } from "node:crypto";
-import { SOURCE_LANGUAGE, type Language } from "../../domain/shared/Language";
+import { SOURCE_LANGUAGE, type Language, type Translations } from "../../domain/shared/Language";
 import { Ingredient } from "../../domain/ingredients/Ingredient";
 import type { IngredientRepository } from "../../domain/ingredients/IngredientRepository";
 import { DomainError } from "../../domain/errors/DomainError";
 import { Recipe, type RecipeContent } from "../../domain/recipes/Recipe";
 import type { RecipeRepository } from "../../domain/recipes/RecipeRepository";
-import { unitFamily, type Unit } from "../../domain/recipes/Unit";
+import { areCompatible, type Unit } from "../../domain/recipes/Unit";
 import type { AuthUser } from "../auth/AuthUser";
 import type { RecipeImportSource } from "../shared/RecipeImportSource";
+import { editTexts } from "../shared/editTexts";
 import { ForbiddenError, NotFoundError } from "../shared/errors";
 import type { CreateRecipeRequest, RecipeDto, UpdateRecipeRequest } from "./dto";
 import { parseMeasure } from "./measureParser";
@@ -37,6 +38,7 @@ export class RecipeCommandService {
     return this.store(recipe, language);
   }
 
+  /** Changes the fields sent. Which language a text belongs to is decided by `editTexts`. */
   async update(
     id: string,
     request: UpdateRecipeRequest,
@@ -44,10 +46,20 @@ export class RecipeCommandService {
     language: Language = SOURCE_LANGUAGE,
   ): Promise<RecipeDto> {
     const recipe = await this.requireChangeable(id, user);
-    const { ingredients, steps, ...fields } = request;
-    const changes: Partial<RecipeContent> = { ...fields };
-    if (ingredients !== undefined) changes.lines = RecipeMapper.toLines(ingredients);
-    if (steps !== undefined) changes.steps = RecipeMapper.toSteps(steps);
+    const { ingredients, steps, title, description, instructions, translations, ...fields } = request;
+    const { content } = recipe;
+    const edited = editTexts({ texts: { title, description, instructions }, translations }, content.translations, language);
+    const { title: newTitle, ...otherTexts } = edited.source;
+    const changes: Partial<RecipeContent> = { ...fields, ...otherTexts, translations: edited.translations };
+    if (newTitle) changes.title = newTitle;
+    if (ingredients !== undefined) {
+      requireUntranslated("ingredients", content.lines, language);
+      changes.lines = RecipeMapper.toLines(ingredients);
+    }
+    if (steps !== undefined) {
+      requireUntranslated("steps", content.steps, language);
+      changes.steps = RecipeMapper.toSteps(steps);
+    }
     recipe.update(changes, new Date());
     if (ingredients !== undefined || steps !== undefined) await this.requireIngredients(recipe.content);
     return this.store(recipe, language);
@@ -71,7 +83,8 @@ export class RecipeCommandService {
   /**
    * Imports a TheMealDB meal as the user's recipe. Ingredients are matched by name, ignoring
    * case, or created with the category "other"; measures like "200g" become an amount and a
-   * unit, anything else becomes "to taste" with the original text in the note.
+   * unit. Anything else, or a unit from another family than the ingredient's, becomes "to taste"
+   * with the original text in the note.
    */
   async importFromMealDb(mealDbId: string, user: AuthUser, language: Language = SOURCE_LANGUAGE): Promise<RecipeDto> {
     const meal = await this.importSource.findMeal(mealDbId);
@@ -83,7 +96,9 @@ export class RecipeCommandService {
       const ingredient = await this.findOrCreateIngredient(name);
       if (used.has(ingredient.id)) continue; // TheMealDB sometimes lists an ingredient twice
       used.add(ingredient.id);
-      const parsed = parseMeasure(measure);
+      const measured = parseMeasure(measure);
+      const fits = measured && (ingredient.unit === null || areCompatible(measured.unit, ingredient.unit));
+      const parsed = fits ? measured : null;
       lines.push({
         ingredientId: ingredient.id,
         amount: parsed?.amount ?? null,
@@ -145,7 +160,7 @@ export class RecipeCommandService {
     ];
     for (const { ingredientId, unit } of measured) {
       const ingredient = found.get(ingredientId)!;
-      if (unit !== null && ingredient.unit !== null && unitFamily(unit) !== unitFamily(ingredient.unit)) {
+      if (unit !== null && ingredient.unit !== null && !areCompatible(unit, ingredient.unit)) {
         throw new DomainError(`"${unit}" doesn't fit ${ingredient.name}, which is measured in "${ingredient.unit}".`);
       }
     }
@@ -157,5 +172,22 @@ export class RecipeCommandService {
     const ingredient = Ingredient.create({ id: randomUUID(), name, category: "other" });
     await this.ingredients.save(ingredient);
     return ingredient;
+  }
+}
+
+/**
+ * A sent list replaces all lines or steps, so its texts can't be matched to the ones shown. From
+ * a client reading in another language they would replace the English with, say, Hungarian.
+ */
+function requireUntranslated(
+  field: string,
+  current: readonly { translations?: Translations<string> }[],
+  language: Language,
+): void {
+  if (language === SOURCE_LANGUAGE) return;
+  if (current.some((item) => Object.keys(item.translations?.[language] ?? {}).length > 0)) {
+    throw new DomainError(
+      `This recipe's ${field} are translated. Send them in English with "Accept-Language: ${SOURCE_LANGUAGE}", and the other languages in "translations".`,
+    );
   }
 }

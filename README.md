@@ -73,7 +73,8 @@ nothing else.
 
 The catalog comes in English or Hungarian: send `Accept-Language: hu` for Hungarian. Anything
 else, or no header, gets English. The Hungarian texts are in the seed files, next to the English
-ones (`"translations": { "hu": { … } }`).
+ones (`"translations": { "hu": { … } }`). The API takes and returns them in the same shape, so both
+languages can be edited together; section 8 of the design has the rules.
 
 Seeding skips items that already exist, so after the seed files change, or if the database
 still holds older test data (seeding then stops with a message), reset it with

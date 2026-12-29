@@ -2,10 +2,12 @@ import type { Cuisine } from "../../domain/ingredients/Tags";
 import type { Difficulty } from "../../domain/recipes/Difficulty";
 import type { Term } from "../../domain/recipes/Term";
 import type { Unit } from "../../domain/recipes/Unit";
+import type { Translations } from "../../domain/shared/Language";
 import type { IngredientDto } from "../ingredients/dto";
+import type { TranslationsInput } from "../shared/editTexts";
 import type { AuthorDto } from "../shared/dto";
 
-// Requests
+// Requests. Texts are English, and `translations` carries them in other languages.
 
 export interface RecipeIngredientInput {
   ingredientId: string;
@@ -14,6 +16,7 @@ export interface RecipeIngredientInput {
   note?: string | null;
   isOptional?: boolean;
   group?: string | null;
+  translations?: TranslationsInput<"note" | "group">;
 }
 
 export interface StepIngredientInput {
@@ -28,6 +31,7 @@ export interface RecipeStepInput {
   activeSeconds?: number | null;
   waitingSeconds?: number | null;
   ingredients?: StepIngredientInput[];
+  translations?: TranslationsInput<"description" | "tips">;
 }
 
 /** A recipe needs `instructions`, `steps`, or both. */
@@ -43,6 +47,7 @@ export interface CreateRecipeRequest {
   imageUrl?: string | null;
   ingredients: RecipeIngredientInput[];
   steps?: RecipeStepInput[];
+  translations?: TranslationsInput<"title" | "description" | "instructions">;
 }
 
 /** Only the fields sent change. `ingredients` or `steps`, if sent, replace all of them. */
@@ -62,7 +67,8 @@ export interface PublicationRequest {
   isPublished: boolean;
 }
 
-// Responses
+// Responses. Texts come in the asked language; `translations` always holds all of them, so an
+// editor can show the languages side by side.
 
 export interface RecipeSummaryDto {
   id: string;
@@ -86,6 +92,7 @@ export interface RecipeIngredientDto {
   note: string | null;
   isOptional: boolean;
   group: string | null;
+  translations: Translations<"note" | "group">;
 }
 
 export interface StepIngredientDto {
@@ -101,6 +108,7 @@ export interface RecipeStepDto {
   activeSeconds: number | null;
   waitingSeconds: number | null;
   ingredients: StepIngredientDto[];
+  translations: Translations<"description" | "tips">;
 }
 
 export interface RecipeDto extends RecipeSummaryDto {
@@ -109,6 +117,7 @@ export interface RecipeDto extends RecipeSummaryDto {
   cuisines: Cuisine[];
   ingredients: RecipeIngredientDto[];
   steps: RecipeStepDto[];
+  translations: Translations<"title" | "description" | "instructions">;
   createdAt: string;
   updatedAt: string;
 }

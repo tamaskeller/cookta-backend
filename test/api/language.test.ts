@@ -31,11 +31,17 @@ describe("negotiateLanguage", () => {
 
   it("picks the client's preferred language of the two", async () => {
     assert.equal((await ask("en-US,hu;q=0.5")).language, "en");
+    assert.equal((await ask("de,hu;q=0.5")).language, "hu");
+    // A regional variant keeps its place, even if the plain language comes later in the list.
+    assert.equal((await ask("hu-HU,en;q=0.9,hu;q=0.8")).language, "hu");
+    assert.equal((await ask("en-US,hu;q=0.9,en;q=0.8")).language, "en");
   });
 
   it("falls back to English for other languages and without the header", async () => {
     assert.equal((await ask("de-DE")).language, "en");
     assert.equal((await ask()).language, "en");
+    assert.equal((await ask("*")).language, "en");
+    assert.equal((await ask("hu;q=0")).language, "en");
   });
 
   it("tells caches and clients which language it answered in", async () => {

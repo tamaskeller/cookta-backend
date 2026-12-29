@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import type { IngredientService } from "../../application/ingredients/IngredientService";
+import { currentUser } from "../middleware/authMiddleware";
 
 export class IngredientController {
   constructor(private readonly ingredients: IngredientService) {}
@@ -9,7 +10,7 @@ export class IngredientController {
   };
 
   create = async (req: Request, res: Response) => {
-    res.status(201).json(await this.ingredients.create(req.body, req.language));
+    res.status(201).json(await this.ingredients.create(req.body, currentUser(req), req.language));
   };
 
   update = async (req: Request<{ id: string }>, res: Response) => {

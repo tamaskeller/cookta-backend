@@ -22,3 +22,8 @@ export function unitFamily(unit: Unit): UnitFamily {
       return `count:${unit}`;
   }
 }
+
+/** Whether amounts in one unit can be converted to the other. */
+export function areCompatible(a: Unit, b: Unit): boolean {
+  return unitFamily(a) === unitFamily(b);
+}

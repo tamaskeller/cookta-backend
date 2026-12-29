@@ -9,7 +9,7 @@ import type { PasswordHasher } from "../src/application/auth/PasswordHasher";
 import type { TokenService } from "../src/application/auth/TokenService";
 import type { AuthUser } from "../src/application/auth/AuthUser";
 import type { Ingredient } from "../src/domain/ingredients/Ingredient";
-import type { IngredientRepository } from "../src/domain/ingredients/IngredientRepository";
+import type { IngredientRepository, UnitUse } from "../src/domain/ingredients/IngredientRepository";
 import type { Recipe } from "../src/domain/recipes/Recipe";
 import type { RecipeRepository } from "../src/domain/recipes/RecipeRepository";
 import type { User } from "../src/domain/users/User";
@@ -31,9 +31,16 @@ export class FakeIngredients implements IngredientRepository {
   async findByName(name: string) {
     return [...this.items.values()].find((i) => i.name.toLowerCase() === name.toLowerCase()) ?? null;
   }
+  async isNameTaken(name: string, exceptId?: string) {
+    return [...this.items.values()].some((i) =>
+      i.id !== exceptId &&
+      [i.name, i.details.translations.hu?.name].some((taken) => taken?.toLowerCase() === name.toLowerCase()));
+  }
   async list() { return [...this.items.values()]; }
   inUse = new Set<string>();
   async isInUse(id: string) { return this.inUse.has(id); }
+  unitUses: UnitUse[] = [];
+  async findUnitUses() { return this.unitUses; }
   async hasVariants(id: string) { return [...this.items.values()].some((i) => i.parentId === id); }
   async save(ingredient: Ingredient) { this.items.set(ingredient.id, ingredient); }
   async delete(id: string) { this.items.delete(id); }

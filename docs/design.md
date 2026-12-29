@@ -149,13 +149,13 @@ A feature folder holds that layer's classes for the feature. For example, `api/r
 |---|---|
 | `RegisterRequest` | email, displayName, password |
 | `LoginRequest` | email, password |
-| `CreateRecipeRequest` | title, instructions?, description?, servings?, totalTimeMinutes?, difficulty?, term?, cuisines?, imageUrl?, ingredients (`RecipeIngredientInput[]`, at least one), steps? (`RecipeStepInput[]`) |
-| `RecipeIngredientInput` | ingredientId, amount?, unit?, note?, isOptional, group? (the order in the array is the lines' position) |
-| `RecipeStepInput` | description, tips?, activeSeconds?, waitingSeconds?, ingredients? (`StepIngredientInput[]`: ingredientId, amount?, unit?) |
+| `CreateRecipeRequest` | title, instructions?, description?, servings?, totalTimeMinutes?, difficulty?, term?, cuisines?, imageUrl?, ingredients (`RecipeIngredientInput[]`, at least one), steps? (`RecipeStepInput[]`), translations? |
+| `RecipeIngredientInput` | ingredientId, amount?, unit?, note?, isOptional, group?, translations? (the order in the array is the lines' position) |
+| `RecipeStepInput` | description, tips?, activeSeconds?, waitingSeconds?, ingredients? (`StepIngredientInput[]`: ingredientId, amount?, unit?), translations? |
 | `UpdateRecipeRequest` | the same fields as `CreateRecipeRequest`, all optional; only the fields sent change, and `ingredients` or `steps`, if sent, replace all of them |
 | `RecipeSearchQuery` | search? (matches the title or an ingredient name), page? (default 1), pageSize? (default 20, at most 100) |
 | `ImportRecipeRequest` | mealDbId (TheMealDB's meal ID) |
-| `CreateIngredientRequest` | name, category?, unit?, parentId?, cuisines?, dietaryClass?, allergens? |
+| `CreateIngredientRequest` | name, category?; from admins also unit?, parentId?, cuisines?, dietaryClass?, allergens?, translations? |
 | `UpdateIngredientRequest` | the same fields, all optional |
 | `RateRecipeRequest` | stars, comment? |
 
@@ -167,10 +167,10 @@ A feature folder holds that layer's classes for the feature. For example, `api/r
 | `AuthResponse` | token, user (`UserDto`) |
 | `AuthorDto` | id, displayName |
 | `RecipeSummaryDto` | id, title, description, servings, totalTimeMinutes, difficulty, imageUrl, author (`AuthorDto`), averageRating, ratingCount |
-| `RecipeDto` | the `RecipeSummaryDto` fields, plus instructions, term, cuisines, ingredients (`RecipeIngredientDto[]`), steps (`RecipeStepDto[]`), createdAt, updatedAt |
-| `RecipeIngredientDto` | ingredient (`IngredientDto`), amount, unit, note, isOptional, group |
-| `RecipeStepDto` | id, description, tips, activeSeconds, waitingSeconds, ingredients (ingredientId, amount, unit) |
-| `IngredientDto` | id, name, category, unit, parentId, cuisines, dietaryClass, allergens |
+| `RecipeDto` | the `RecipeSummaryDto` fields, plus instructions, term, cuisines, ingredients (`RecipeIngredientDto[]`), steps (`RecipeStepDto[]`), translations, createdAt, updatedAt |
+| `RecipeIngredientDto` | ingredient (`IngredientDto`), amount, unit, note, isOptional, group, translations |
+| `RecipeStepDto` | id, description, tips, activeSeconds, waitingSeconds, ingredients (ingredientId, amount, unit), translations |
+| `IngredientDto` | id, name, category, unit, parentId, cuisines, dietaryClass, allergens, translations |
 | `RatingDto` | id, recipeId, author (`AuthorDto`), stars, comment, createdAt, updatedAt |
 | `PagedResponse<T>` | items (`T[]`), page, pageSize, totalItems |
 | `ErrorDto` | error: { code, message } |
@@ -520,8 +520,8 @@ Every URL starts with `/api/v1`. "user" means any logged-in user. Reading is pub
 | PUT | `/api/v1/recipes/{id}/ratings/me` | Set my rating (`me` is the caller, from the token): creates it or replaces my earlier one | user | 200 `RatingDto` | 400, 401, 404 |
 | DELETE | `/api/v1/ratings/{id}` | Remove a rating (moderation) | admin | 204 | 401, 403, 404 |
 | GET | `/api/v1/ingredients?search=` | List or search the shared ingredients | public | 200 `IngredientDto[]` | 400 |
-| POST | `/api/v1/ingredients` | Add a missing ingredient | user | 201 `IngredientDto` | 400, 401, 409 (name taken) |
-| PATCH | `/api/v1/ingredients/{id}` | Curate an ingredient: rename, recategorise, complete its unit and tags, make it a variant | admin | 200 `IngredientDto` | 400, 401, 403, 404, 409 |
+| POST | `/api/v1/ingredients` | Add a missing ingredient (users: name and category; admins: every field) | user | 201 `IngredientDto` | 400, 401, 403, 409 (name taken) |
+| PATCH | `/api/v1/ingredients/{id}` | Curate an ingredient: rename, recategorise, translate, complete its unit and tags, make it a variant | admin | 200 `IngredientDto` | 400, 401, 403, 404, 409 (name taken, or the unit doesn't fit its recipes) |
 | DELETE | `/api/v1/ingredients/{id}` | Delete an ingredient no recipe uses and no variant depends on | admin | 204 | 401, 403, 404, 409 (in use, or has variants) |
 
 **Recipes are the main resource:** list, one item, create, update and delete, plus `register`, `login` and `me`.
@@ -602,14 +602,26 @@ The prototype follows the design's layers, entities and endpoints, with a few sm
 
 Sections 1–7 describe the prototype submitted for the course. Afterwards the backend became the Cookta app's catalog server, so the model above was extended with what the app's catalog needs: an ingredient's default unit, variants and tags, and a recipe's term, cuisines and steps. `GET /api/v1/catalog/recipes` lets the app load every recipe in one request. `npm run seed` loads the app's own catalog (213 ingredients, 9 recipes) with IDs derived from each item's slug, so a fresh database always gets the same IDs. The new fields are optional: ingredients users add and TheMealDB imports stay valid, and the app skips them until an admin completes them.
 
-Only **published** recipes are in the catalog, so the app never shows a recipe no admin has approved. Recipes and their DTOs carry `isPublished`, and two business rules extend the list in section 1:
+Only **published** recipes are in the catalog, so the app never shows a recipe no admin has approved. Recipes and their DTOs carry `isPublished`. Four business rules extend the list in section 1:
 
 4. Only an admin can publish a recipe to the catalog or take it out (`PUT /api/v1/recipes/{id}/publication`). New recipes, whether shared by a user or imported from TheMealDB, start unpublished.
 5. A published recipe stays in the catalog when it is changed, even by an author who isn't an admin. This is for the demo only: before the public release, such a change must need an admin's approval again, because until then an author can put unchecked text into every user's app.
+6. An ingredient's unit can't move to another unit family, or be removed, while recipes hold amounts it can't convert: "5 cloves" would become "5 g". The same rule makes an import keep a measure that doesn't fit the ingredient as a note.
+7. Users add an ingredient with a name and a category. Only admins set the rest, because an ingredient with a unit and a dietary class goes straight into the app's catalog, allergens included.
 
 The seed publishes the catalog's own recipes, including ones a database already holds.
 
-The catalog is also available in Hungarian. The seed holds a Hungarian translation of every English text, and the backend answers in the language the `Accept-Language` header asks for, falling back to English, so the app gets the language of the phone. Searches match names in either language, and the cached recipe lists are kept per language. Translations come only from the seed for now: the API doesn't edit them, so changing an English text through the API leaves its translation as it was, and lines or steps sent in an update replace the old ones without translations.
+The catalog is also available in Hungarian. The seed holds a Hungarian translation of every English text, and the backend answers in the language the `Accept-Language` header asks for, falling back to English, so the app gets the language of the phone. Searches match names in either language, and the cached recipe lists are kept per language. Ingredient names are unique in every language.
+
+Texts are edited in both languages side by side. An editor such as the admin page reads and writes with `Accept-Language: en`: the text fields are then the English texts, and `translations` holds the Hungarian ones, in responses and requests alike:
+
+```json
+{ "name": "Curd cheese", "translations": { "hu": { "name": "Túró" } } }
+```
+
+- A translation that isn't sent stays as it was; `null` removes it. Clearing a text clears it in every language.
+- A client that reads Hungarian edits the Hungarian text it was shown: its `name` or `title` goes into the translation, if there is one, and never overwrites the English.
+- `ingredients` and `steps` replace the whole list, so each item brings its own `translations`. If the stored list is translated, it can only be sent with `Accept-Language: en`; otherwise the answer is 400.
 
 ## Appendix: class diagram (recipes)
 

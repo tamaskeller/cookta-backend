@@ -5,7 +5,7 @@ import { validate } from "../middleware/validate";
 import type { IngredientController } from "./IngredientController";
 import { createIngredientSchema, ingredientSearchSchema, updateIngredientSchema } from "./ingredientSchemas";
 
-/** /api/v1/ingredients: anyone reads, users add, admins rename and delete. */
+/** /api/v1/ingredients: anyone reads, users add (a name and a category), admins curate and delete. */
 export function ingredientRoutes(ingredients: IngredientController, auth: RequestHandler): Router {
   const router = Router();
   router.param("id", uuidParam);

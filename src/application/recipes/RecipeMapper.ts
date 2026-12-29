@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { RecipeContent } from "../../domain/recipes/Recipe";
 import type { Language } from "../../domain/shared/Language";
 import { IngredientMapper } from "../ingredients/IngredientMapper";
+import { mergeTranslations } from "../shared/editTexts";
 import { localized } from "../shared/localize";
 import type { CreateRecipeRequest, RecipeDto, RecipeIngredientInput, RecipeStepInput, RecipeSummaryDto } from "./dto";
 import type { RecipeDetails, RecipeSummary } from "./RecipeReadRepository";
@@ -37,6 +38,7 @@ export const RecipeMapper = {
         note: localized(line.note, "note", line.translations, language),
         isOptional: line.isOptional,
         group: localized(line.group, "group", line.translations, language),
+        translations: line.translations,
       })),
       steps: details.steps.map((step) => ({
         id: step.id,
@@ -49,7 +51,9 @@ export const RecipeMapper = {
           amount: ingredient.amount,
           unit: ingredient.unit,
         })),
+        translations: step.translations ?? {},
       })),
+      translations: details.translations,
       createdAt: details.createdAt.toISOString(),
       updatedAt: details.updatedAt.toISOString(),
     };
@@ -68,6 +72,7 @@ export const RecipeMapper = {
       imageUrl: request.imageUrl ?? null,
       lines: RecipeMapper.toLines(request.ingredients),
       steps: RecipeMapper.toSteps(request.steps ?? []),
+      translations: mergeTranslations(undefined, request.translations),
     };
   },
 
@@ -84,6 +89,7 @@ export const RecipeMapper = {
         amount: ingredient.amount ?? null,
         unit: ingredient.unit ?? null,
       })),
+      translations: mergeTranslations(undefined, input.translations),
     }));
   },
 
@@ -95,6 +101,7 @@ export const RecipeMapper = {
       note: input.note ?? null,
       isOptional: input.isOptional ?? false,
       group: input.group ?? null,
+      translations: mergeTranslations(undefined, input.translations),
     }));
   },
 };
